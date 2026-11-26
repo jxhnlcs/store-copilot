@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Copiloto · Empório Semente</title>
+  <meta name="description" content="Assistente de IA para a operação de uma loja: RAG sobre documentos, ferramentas MCP sobre estoque e vendas, e evals.">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">ES</span>
+      <div>
+        <h1>Empório Semente <span>· copiloto</span></h1>
+        <p>Pergunte sobre regras da loja, estoque e vendas</p>
+      </div>
+    </div>
+    <button type="button" id="reset" class="ghost">Nova conversa</button>
+  </header>
+
+  <div class="layout">
+    <main class="chat">
+      <section id="messages" class="messages" aria-live="polite" aria-label="Conversa">
+        <div id="empty" class="empty">
+          <h2>Bom dia! Em que posso ajudar?</h2>
+          <p>Eu consulto os documentos internos e os dados de estoque e vendas da loja, e digo de onde tirei cada resposta.</p>
+          <div class="suggestions" role="list">
+            <button type="button" role="listitem">O que preciso repor essa semana e quando chega?</button>
+            <button type="button" role="listitem">Cliente quer devolver castanha que já abriu. Posso aceitar?</button>
+            <button type="button" role="listitem">Quero fazer promoção do que está parado. O que entra e o que preciso avisar?</button>
+            <button type="button" role="listitem">Quanto a loja faturou em novembro?</button>
+          </div>
+        </div>
+      </section>
+
+      <form id="form" class="composer">
+        <label for="input" class="sr-only">Sua pergunta</label>
+        <textarea id="input" rows="1" maxlength="500" placeholder="Pergunte algo sobre a loja…" autocomplete="off"></textarea>
+        <button type="submit" id="send" aria-label="Enviar">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5L4 12z" fill="currentColor"/></svg>
+        </button>
+      </form>
+    </main>
+
+    <aside class="about">
+      <details id="about">
+        <summary>Como funciona</summary>
+        <ol class="flow">
+          <li><strong>Agente</strong> O Claude Haiku 5.5 lê a pergunta e decide o que consultar.</li>
+          <li><strong>Ferramentas MCP</strong> Busca nos documentos (RAG híbrido: palavras + significado) e consultas SQL de estoque e vendas.</li>
+          <li><strong>Resposta com fonte</strong> Cada regra vem com o documento e a seção; cada número, com o período.</li>
+        </ol>
+        <div class="stats">
+          <div><span class="big">97%</span><span>de acerto em 37 perguntas de teste</span></div>
+          <div><span class="big">~US$&nbsp;0,0005</span><span>por pergunta</span></div>
+        </div>
+        <p class="note">Loja e dados fictícios. Projeto de portfólio: RAG, MCP, agente com tool use e evals com juiz calibrado.</p>
+      </details>
+    </aside>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

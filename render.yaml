@@ -1,0 +1,14 @@
+# Blueprint do Render (render.com): New > Blueprint > aponte para o repositório.
+services:
+  - type: web
+    name: store-copilot
+    runtime: docker
+    # O servidor usa ~710 MB com o modelo de embeddings carregado (medido localmente).
+    # Planos de 512 MB não aguentam; escolha um com 1 GB ou mais.
+    plan: standard
+    healthCheckPath: /api/health
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false # você digita a chave no painel; ela nunca vai para o Git
+      - key: DAILY_BUDGET_USD
+        value: "1.00"
