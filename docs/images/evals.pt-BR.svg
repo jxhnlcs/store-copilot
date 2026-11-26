@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="pt-BR" viewBox="0 0 1240 470" width="1240" height="470" role="img" aria-labelledby="t d">
+  <title id="t">Resultados dos evals</title>
+  <desc id="d">Left: with the same calibrated judge, the baseline scored 92 percent (95% CI 79 to 97) and the FAQ chunking fix scored 97 percent (CI 86 to 100); the intervals overlap. Right: the same saved answers graded by three judge versions. Judge v1, which only saw the expected facts: baseline 97, fix 95. Judge v2, which demanded a source for every claim: baseline 76, fix 86. Judge v3, which separates facts from reasoning: baseline 92, fix 97.</desc>
+  <style>
+    .t { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; fill: #221f1a; }
+    .h { font-size: 17px; font-weight: 650; }
+    .sub { font-size: 13px; fill: #5f584c; }
+    .ax { font-size: 12px; fill: #8a8275; }
+    .lab { font-size: 14px; font-weight: 600; }
+    .val { font-size: 12.5px; font-weight: 650; fill: #221f1a; }
+    .note { font-size: 12px; fill: #5f584c; }
+    .grid { stroke: #e3d9c5; stroke-width: 1; }
+    .base { fill: #c8693f; stroke: #fffdf8; stroke-width: 2; }
+    .fix { fill: #2f86b8; stroke: #fffdf8; stroke-width: 2; }
+  </style>
+
+  <rect width="1240" height="470" rx="22" fill="#fffdf8" stroke="#e8dfcc"/>
+
+  <!-- legenda -->
+  <g transform="translate(40 34)">
+    <circle class="base" cx="8" cy="0" r="7"/>
+    <text class="t sub" x="22" y="4.5">Antes</text>
+    <circle class="fix" cx="104" cy="0" r="7"/>
+    <text class="t sub" x="118" y="4.5">Correção do FAQ</text>
+    <line x1="252" y1="0" x2="282" y2="0" stroke="#8a8275" stroke-width="2"/>
+    <line x1="252" y1="-5" x2="252" y2="5" stroke="#8a8275" stroke-width="2"/>
+    <line x1="282" y1="-5" x2="282" y2="5" stroke="#8a8275" stroke-width="2"/>
+    <text class="t sub" x="292" y="4.5">intervalo de confiança de 95% (37 casos)</text>
+  </g>
+
+  <!-- ===== painel A ===== -->
+  <g transform="translate(40 70)">
+    <text class="t h" x="0" y="20">Mesmo juiz, antes e depois</text>
+    <text class="t sub" x="0" y="42">Acerto com o juiz v3 · os intervalos se sobrepõem: o ganho está dentro do ruído</text>
+    <g transform="translate(120 0)">
+      <!-- grade: 50..100 em 0..440 px -->
+      <g>
+        <line class="grid" x1="0" y1="70" x2="0" y2="300"/>
+        <line class="grid" x1="88" y1="70" x2="88" y2="300"/>
+        <line class="grid" x1="176" y1="70" x2="176" y2="300"/>
+        <line class="grid" x1="264" y1="70" x2="264" y2="300"/>
+        <line class="grid" x1="352" y1="70" x2="352" y2="300"/>
+        <line class="grid" x1="440" y1="70" x2="440" y2="300"/>
+        <text class="t ax" x="0" y="320" text-anchor="middle">50%</text>
+        <text class="t ax" x="88" y="320" text-anchor="middle">60%</text>
+        <text class="t ax" x="176" y="320" text-anchor="middle">70%</text>
+        <text class="t ax" x="264" y="320" text-anchor="middle">80%</text>
+        <text class="t ax" x="352" y="320" text-anchor="middle">90%</text>
+        <text class="t ax" x="440" y="320" text-anchor="middle">100%</text>
+      </g>
+      <text class="t lab" x="-16" y="146" text-anchor="end">Antes</text>
+      <line x1="255.2" y1="141" x2="413.6" y2="141" stroke="#c8693f" stroke-width="2.5"/>
+      <line x1="255.2" y1="133" x2="255.2" y2="149" stroke="#c8693f" stroke-width="2.5"/>
+      <line x1="413.6" y1="133" x2="413.6" y2="149" stroke="#c8693f" stroke-width="2.5"/>
+      <circle class="base" cx="369.6" cy="141" r="9"/>
+      <text class="t val" x="369.6" y="122" text-anchor="middle">92% · 34/37</text>
+
+      <text class="t lab" x="-16" y="236" text-anchor="end">Correção</text>
+      <line x1="316.8" y1="231" x2="440" y2="231" stroke="#2f86b8" stroke-width="2.5"/>
+      <line x1="316.8" y1="223" x2="316.8" y2="239" stroke="#2f86b8" stroke-width="2.5"/>
+      <line x1="440" y1="223" x2="440" y2="239" stroke="#2f86b8" stroke-width="2.5"/>
+      <circle class="fix" cx="413.6" cy="231" r="9"/>
+      <text class="t val" x="413.6" y="212" text-anchor="middle">97% · 36/37</text>
+
+      <text class="t note" x="0" y="356">A melhoria com causa conhecida: o trecho sobre segurança para celíacos saiu</text>
+      <text class="t note" x="0" y="374">de fora do top 4 da busca para o 1º lugar.</text>
+    </g>
+  </g>
+
+  <line x1="640" y1="90" x2="640" y2="440" stroke="#ece4d3" stroke-width="2"/>
+
+  <!-- ===== painel B ===== -->
+  <g transform="translate(670 70)">
+    <text class="t h" x="0" y="20">Avaliando o avaliador</text>
+    <text class="t sub" x="0" y="42">As mesmas respostas salvas, três versões do juiz</text>
+    <g transform="translate(110 0)">
+      <g>
+        <line class="grid" x1="0" y1="70" x2="0" y2="330"/>
+        <line class="grid" x1="88" y1="70" x2="88" y2="330"/>
+        <line class="grid" x1="176" y1="70" x2="176" y2="330"/>
+        <line class="grid" x1="264" y1="70" x2="264" y2="330"/>
+        <line class="grid" x1="352" y1="70" x2="352" y2="330"/>
+        <line class="grid" x1="440" y1="70" x2="440" y2="330"/>
+        <text class="t ax" x="0" y="350" text-anchor="middle">50%</text>
+        <text class="t ax" x="176" y="350" text-anchor="middle">70%</text>
+        <text class="t ax" x="352" y="350" text-anchor="middle">90%</text>
+        <text class="t ax" x="440" y="350" text-anchor="middle">100%</text>
+      </g>
+
+      <!-- v1 -->
+      <text class="t lab" x="-16" y="110" text-anchor="end">Juiz v1</text>
+      <line x1="413.6" y1="105" x2="431.2" y2="105" stroke="#d9cfbb" stroke-width="3"/>
+      <circle class="fix" cx="413.6" cy="105" r="8"/>
+      <circle class="base" cx="431.2" cy="105" r="8"/>
+      <text class="t val" x="396" y="109" text-anchor="end">correção 95 · antes 97</text>
+      <text class="t note" x="0" y="134">só via os fatos esperados → chamou de invenção um detalhe certo e com fonte</text>
+
+      <!-- v2 -->
+      <text class="t lab" x="-16" y="190" text-anchor="end">Juiz v2</text>
+      <line x1="228.8" y1="185" x2="316.8" y2="185" stroke="#d9cfbb" stroke-width="3"/>
+      <circle class="base" cx="228.8" cy="185" r="8"/>
+      <circle class="fix" cx="316.8" cy="185" r="8"/>
+      <text class="t val" x="210" y="189" text-anchor="end">76</text>
+      <text class="t val" x="334" y="189">86</text>
+      <text class="t note" x="0" y="214">exigia fonte para tudo → reprovou raciocínio correto sobre os dados</text>
+
+      <!-- v3 -->
+      <text class="t lab" x="-16" y="270" text-anchor="end">Juiz v3</text>
+      <line x1="369.6" y1="265" x2="413.6" y2="265" stroke="#d9cfbb" stroke-width="3"/>
+      <circle class="base" cx="369.6" cy="265" r="8"/>
+      <circle class="fix" cx="413.6" cy="265" r="8"/>
+      <text class="t val" x="352" y="269" text-anchor="end">92</text>
+      <text class="t val" x="430" y="269">97</text>
+      <text class="t note" x="0" y="294">fato precisa de fonte; raciocínio só precisa ser coerente com as evidências</text>
+      <text class="t note" x="0" y="310">→ cada falha que sobrou é um erro real do agente</text>
+    </g>
+  </g>
+</svg>

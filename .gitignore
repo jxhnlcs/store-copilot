@@ -9,6 +9,13 @@ wheels/
 # Virtual environments
 .venv
 
-# banco gerado pela ingest„o
+# banco gerado pela ingest√£o
 data/store.db
+
+# segredos
 .env
+.dev.vars
+
+# Cloudflare / Node
+node_modules/
+.wrangler/

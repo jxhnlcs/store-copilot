@@ -1,0 +1,24 @@
+// Deploy na Cloudflare (Worker + Container). Passo a passo no README, seção "Deploying".
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "store-copilot",
+  "main": "cloudflare/worker.ts",
+  "compatibility_date": "2026-11-26",
+  "observability": { "enabled": true },
+  "vars": {
+    "DAILY_BUDGET_USD": "1.00"
+  },
+  "containers": [
+    {
+      "class_name": "StoreCopilotContainer",
+      "scheduling_policy": "durable_object",
+      "images": { "base": { "dockerfile": "./Dockerfile" } }
+    }
+  ],
+  "durable_objects": {
+    "bindings": [{ "name": "STORE_COPILOT", "class_name": "StoreCopilotContainer" }]
+  },
+  "exports": {
+    "StoreCopilotContainer": { "type": "durable-object", "storage": "sqlite" }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "store-copilot-cloudflare",
+  "private": true,
+  "description": "Cloudflare Worker + Container deploy for Store Copilot (the app itself is Python).",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "logs": "wrangler tail"
+  },
+  "devDependencies": {
+    "wrangler": "^4.136.0"
+  }
+}

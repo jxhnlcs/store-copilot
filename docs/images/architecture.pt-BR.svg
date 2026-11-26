@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="pt-BR" viewBox="0 0 1200 660" width="1200" height="660" role="img" aria-labelledby="t d">
+  <title id="t">Arquitetura do Store Copilot</title>
+  <desc id="d">Runtime: staff ask through the web chat, terminal or Claude Code; a Claude Haiku 5.5 agent calls tools on an MCP server; one tool does hybrid retrieval over document chunks, five tools run SQL over products and sales, all stored in one SQLite file. Build time: documents and CSVs are cleaned, chunked by structure and indexed with full-text search and local embeddings. Quality loop: 37 eval cases run through the same agent and a Claude Sonnet 5.5 judge grades each answer against expected facts and the evidence the agent saw.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#8a8275"/>
+    </marker>
+    <style>
+      .t { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; fill: #221f1a; }
+      .h { font-size: 16px; font-weight: 650; }
+      .s { font-size: 12.5px; fill: #5f584c; }
+      .k { font-size: 12px; font-weight: 700; letter-spacing: 1.6px; fill: #8a8275; }
+      .m { font-family: ui-monospace, Consolas, monospace; font-size: 11.5px; fill: #5f584c; }
+      .box { fill: #fffdf8; stroke: #ddd2bd; stroke-width: 1.5; }
+      .ln { fill: none; stroke: #8a8275; stroke-width: 1.8; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="660" rx="22" fill="#f5efe3"/>
+
+  <!-- faixas -->
+  <rect x="20" y="20" width="1160" height="300" rx="16" fill="#efe7d6"/>
+  <rect x="20" y="336" width="1160" height="144" rx="16" fill="#efe7d6"/>
+  <rect x="20" y="496" width="1160" height="144" rx="16" fill="#efe7d6"/>
+  <text class="t k" x="40" y="48">A CADA PERGUNTA</text>
+  <text class="t k" x="40" y="364">PREPARAÇÃO · uv run python -m store_copilot.ingest</text>
+  <text class="t k" x="40" y="524">CICLO DE QUALIDADE · uv run python -m store_copilot.evals</text>
+
+  <!-- runtime -->
+  <rect class="box" x="40" y="110" width="170" height="130" rx="14"/>
+  <text class="t h" x="58" y="140">Funcionários</text>
+  <text class="t s" x="58" y="166">Chat web (FastAPI)</text>
+  <text class="t s" x="58" y="186">Chat no terminal</text>
+  <text class="t s" x="58" y="206">Claude Code</text>
+  <text class="t s" x="58" y="226">via MCP</text>
+
+  <rect x="262" y="96" width="232" height="158" rx="14" fill="#2e5b3c"/>
+  <text class="t h" x="282" y="128" fill="#f5efe3" style="fill:#f5efe3">Loop do agente</text>
+  <text class="t s" x="282" y="152" style="fill:#d9e6d6">Claude Haiku 5.5</text>
+  <text class="t s" x="282" y="176" style="fill:#d9e6d6">• escolhe tools, em paralelo</text>
+  <text class="t s" x="282" y="196" style="fill:#d9e6d6">• limite de passos + cache</text>
+  <text class="t s" x="282" y="216" style="fill:#d9e6d6">• cita arquivo › seção</text>
+  <text class="t s" x="282" y="236" style="fill:#d9e6d6">• custo por pergunta</text>
+
+  <rect class="box" x="548" y="110" width="190" height="130" rx="14" style="stroke:#c8693f;stroke-width:2"/>
+  <text class="t h" x="566" y="140">Servidor MCP</text>
+  <text class="t s" x="566" y="164">6 tools só de leitura</text>
+  <text class="t s" x="566" y="184">stdio ou no processo</text>
+  <text class="t s" x="566" y="204">erros de validação</text>
+  <text class="t s" x="566" y="224">legíveis pelo modelo</text>
+
+  <rect class="box" x="792" y="66" width="232" height="112" rx="14"/>
+  <text class="t h" x="810" y="94">search_documents</text>
+  <text class="t s" x="810" y="118">BM25 (SQLite FTS5)</text>
+  <text class="t s" x="810" y="138">+ vetores (fastembed local)</text>
+  <text class="t s" x="810" y="158">unidos com RRF → top 4</text>
+
+  <rect class="box" x="792" y="192" width="232" height="112" rx="14"/>
+  <text class="t h" x="810" y="220">5 tools SQL</text>
+  <text class="m" x="810" y="244">low_stock · top_sellers</text>
+  <text class="m" x="810" y="262">slow_movers · sales_summary</text>
+  <text class="m" x="810" y="280">search_products</text>
+
+  <!-- cilindro sqlite -->
+  <g transform="translate(1066 118)">
+    <path d="M0 16v112c0 9 22 16 46 16s46-7 46-16V16" fill="#fffdf8" stroke="#ddd2bd" stroke-width="1.5"/>
+    <ellipse cx="46" cy="16" rx="46" ry="16" fill="#ece4d3" stroke="#ddd2bd" stroke-width="1.5"/>
+    <text class="t h" x="46" y="70" text-anchor="middle">SQLite</text>
+    <text class="t s" x="46" y="92" text-anchor="middle">store.db</text>
+    <text class="t s" x="46" y="112" text-anchor="middle">só leitura</text>
+  </g>
+
+  <path class="ln" d="M210 175H258" marker-end="url(#a)"/>
+  <path class="ln" d="M494 165H544" marker-end="url(#a)"/>
+  <path class="ln" d="M544 185H498" marker-end="url(#a)"/>
+  <path class="ln" d="M738 160C760 160 765 122 788 122" marker-end="url(#a)"/>
+  <path class="ln" d="M738 190C760 190 765 248 788 248" marker-end="url(#a)"/>
+  <path class="ln" d="M1024 122C1045 122 1048 150 1062 160" marker-end="url(#a)"/>
+  <path class="ln" d="M1024 248C1045 248 1048 220 1062 210" marker-end="url(#a)"/>
+
+  <!-- build -->
+  <rect class="box" x="40" y="384" width="232" height="80" rx="14"/>
+  <text class="t h" x="58" y="412">Arquivos do cliente</text>
+  <text class="t s" x="58" y="436">.md .txt .pdf: políticas, FAQ,</text>
+  <text class="t s" x="58" y="454">fornecedores · vendas em CSV</text>
+
+  <rect class="box" x="322" y="384" width="250" height="80" rx="14"/>
+  <text class="t h" x="340" y="412">Limpar + dividir por estrutura</text>
+  <text class="t s" x="340" y="436">títulos, cada pergunta do FAQ,</text>
+  <text class="t s" x="340" y="454">sobreposição de parágrafos</text>
+
+  <rect class="box" x="622" y="384" width="250" height="80" rx="14"/>
+  <text class="t h" x="640" y="412">Indexar</text>
+  <text class="t s" x="640" y="436">FTS5 (ignora acentos)</text>
+  <text class="t s" x="640" y="454">+ vetores multilíngues de 384-d</text>
+
+  <path class="ln" d="M272 424H318" marker-end="url(#a)"/>
+  <path class="ln" d="M572 424H618" marker-end="url(#a)"/>
+  <path class="ln" d="M872 424H1112V266" marker-end="url(#a)"/>
+
+  <!-- quality -->
+  <rect class="box" x="40" y="544" width="232" height="80" rx="14"/>
+  <text class="t h" x="58" y="572">37 casos de eval</text>
+  <text class="t s" x="58" y="596">documentos · dados · combinados ·</text>
+  <text class="t s" x="58" y="614">fora do escopo ("não sei")</text>
+
+  <rect class="box" x="322" y="544" width="250" height="80" rx="14"/>
+  <text class="t h" x="340" y="572">Mesmo agente, tools reais</text>
+  <text class="t s" x="340" y="596">respostas e consultas salvas</text>
+  <text class="t s" x="340" y="614">para reavaliar</text>
+
+  <rect x="622" y="544" width="250" height="80" rx="14" fill="#fffdf8" stroke="#2f86b8" stroke-width="2"/>
+  <text class="t h" x="640" y="572">Juiz · Claude Sonnet 5.5</text>
+  <text class="t s" x="640" y="596">fatos esperados + evidências,</text>
+  <text class="t s" x="640" y="614">veredito estruturado</text>
+
+  <rect class="box" x="922" y="544" width="238" height="80" rx="14"/>
+  <text class="t h" x="940" y="572">Acerto ± IC 95%</text>
+  <text class="t s" x="940" y="596">tools certas · custo · tempo</text>
+  <text class="t s" x="940" y="614">por categoria</text>
+
+  <path class="ln" d="M272 584H318" marker-end="url(#a)"/>
+  <path class="ln" d="M572 584H618" marker-end="url(#a)"/>
+  <path class="ln" d="M872 584H918" marker-end="url(#a)"/>
+  <path class="ln" d="M447 544V488H297V262" stroke-dasharray="5 5" marker-end="url(#a)"/>
+  <rect x="306" y="300" width="132" height="22" rx="11" fill="#f5efe3"/>
+  <text class="t s" x="372" y="315" text-anchor="middle">roda o mesmo agente</text>
+</svg>

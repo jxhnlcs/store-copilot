@@ -10,6 +10,8 @@
   <img alt="30 tests" src="https://img.shields.io/badge/tests-30%20passing-5f584c">
 </p>
 
+<p align="center"><b>English</b> · <a href="README.pt-BR.md">Português</a></p>
+
 # Store Copilot
 
 An AI copilot for the day-to-day operation of a small retail store. Staff ask questions in plain
@@ -139,8 +141,22 @@ claude mcp add store-copilot -- uv run --directory /path/to/store-copilot python
 ### Deploying
 
 The `Dockerfile` builds the database and downloads the embedding model at build time. The server
-uses about 710 MB of RAM, so pick an instance with at least 1 GB. `render.yaml` is a ready-made
-Render blueprint; set `ANTHROPIC_API_KEY` in the dashboard and `DAILY_BUDGET_USD` to cap demo spend.
+uses about 710 MB of RAM, so pick an instance with at least 1 GB.
+
+**Cloudflare (Worker + Container).** A plain Worker cannot run this app (Python with native
+libraries and ~710 MB of RAM), so `cloudflare/worker.ts` is a thin Worker that forwards every
+request to a Cloudflare Container built from the same `Dockerfile` (`wrangler.jsonc`). Docker
+must be running locally for `wrangler deploy` to build the image.
+
+```bash
+npm install
+npx wrangler login
+npx wrangler secret put ANTHROPIC_API_KEY
+npx wrangler deploy
+```
+
+**Render.** `render.yaml` is a ready-made blueprint; set `ANTHROPIC_API_KEY` in the dashboard.
+Either way, `DAILY_BUDGET_USD` caps demo spend.
 
 ## Limitations and next steps
 
@@ -152,6 +168,7 @@ Render blueprint; set `ANTHROPIC_API_KEY` in the dashboard and `DAILY_BUDGET_USD
 ## Project layout
 
 ```
+cloudflare/worker.ts  Cloudflare Worker that forwards requests to the container
 data/docs/            internal documents (Markdown, text)
 data/raw/             products and sales CSVs
 evals/cases.yaml      37 eval cases with expected facts

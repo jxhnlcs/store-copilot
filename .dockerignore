@@ -5,3 +5,7 @@
 **/__pycache__
 data/store.db
 evals/results
+node_modules
+.wrangler
+cloudflare
+.dev.vars
