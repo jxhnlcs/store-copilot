@@ -1,3 +1,15 @@
+<p align="center">
+  <img src="docs/images/hero.svg" alt="Store Copilot: an AI copilot for a small natural-foods store" width="100%">
+</p>
+
+<p align="center">
+  <img alt="Python 3.12" src="https://img.shields.io/badge/python-3.12-2e5b3c">
+  <img alt="Claude Haiku 5.5 agent" src="https://img.shields.io/badge/agent-Claude%20Haiku%205.5-2e5b3c">
+  <img alt="MCP server" src="https://img.shields.io/badge/MCP-server-c8693f">
+  <img alt="Eval accuracy 97%" src="https://img.shields.io/badge/evals-36%2F37-2f86b8">
+  <img alt="30 tests" src="https://img.shields.io/badge/tests-30%20passing-5f584c">
+</p>
+
 # Store Copilot
 
 An AI copilot for the day-to-day operation of a small retail store. Staff ask questions in plain
@@ -10,6 +22,12 @@ documents and spreadsheets, connect them to an LLM safely, and **measure** wheth
 
 > The store ("Empório Semente", a natural-foods shop that sells by weight) and all its data are fictional.
 
+<p align="center">
+  <img src="docs/images/demo-chat.png" alt="The web chat answering which slow-moving products to discount, with a table of products, the store rules that apply and the cost of the answer" width="78%">
+  &nbsp;
+  <img src="docs/images/demo-mobile.png" alt="The same chat on a phone, with suggested questions" width="19%">
+</p>
+
 ## What it does
 
 | Question type | Example | How it is answered |
@@ -19,19 +37,13 @@ documents and spreadsheets, connect them to an LLM safely, and **measure** wheth
 | Both | "I want to discount slow movers. What qualifies and what must I tell customers?" | The agent calls both and combines them |
 | Out of scope | "What is our profit margin on cashews?" | Says the data is not available instead of guessing |
 
+### Anatomy of one answer
+
+<img src="docs/images/question-flow.svg" alt="One question: the agent calls slow_movers and search_documents in parallel, then writes one answer with sources, in two model calls for about a tenth of a cent" width="100%">
+
 ## Architecture
 
-```mermaid
-flowchart LR
-    U[Staff: web chat or terminal] --> A[Agent loop<br/>Claude Haiku 5.5]
-    A <-->|tool calls| M[MCP server]
-    M --> R[search_documents<br/>hybrid RAG]
-    M --> S[search_products · low_stock<br/>top_sellers · slow_movers · sales_summary]
-    R --> DB[(SQLite<br/>chunks + FTS5 + vectors)]
-    S --> DB2[(SQLite<br/>products + sales)]
-    E[Eval runner<br/>37 cases] --> A
-    E --> J[Judge<br/>Claude Sonnet 5.5]
-```
+<img src="docs/images/architecture.svg" alt="Architecture: runtime (staff, agent loop, MCP server, hybrid retrieval and SQL tools over SQLite), build time (clean, chunk and index the customer's files) and the quality loop (37 eval cases, the same agent, a Sonnet judge, accuracy with confidence intervals)" width="100%">
 
 1. **Ingestion** (`ingest.py`, `documents.py`): Markdown, text and PDF documents are cleaned and split
    by heading structure (each FAQ question becomes its own chunk), with paragraph overlap for long
@@ -50,6 +62,8 @@ flowchart LR
    what each answer cost, with per-IP rate limiting and a daily spend cap for public demos.
 
 ## Results
+
+<img src="docs/images/evals.svg" alt="Left: with the same judge, baseline 92% (CI 79 to 97) versus FAQ fix 97% (CI 86 to 100). Right: the same answers scored by judge v1 (97 and 95), v2 (76 and 86) and v3 (92 and 97)" width="100%">
 
 | Run | Accuracy | 95% CI | Right tools | Agent cost / question | Avg latency |
 |---|---|---|---|---|---|

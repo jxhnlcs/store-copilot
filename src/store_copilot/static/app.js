@@ -34,8 +34,25 @@ function renderMarkdown(text) {
   let html = "", list = null, para = [];
   const flushPara = () => { if (para.length) { html += `<p>${inline(para.join("<br>"))}</p>`; para = []; } };
   const closeList = () => { if (list) { html += `</${list}>`; list = null; } };
+  let table = null; // linhas de uma tabela Markdown em andamento
+  const flushTable = () => {
+    if (!table) return;
+    const rows = table
+      .filter((r) => !/^\|?\s*:?-{2,}/.test(r)) // descarta a linha |---|---|
+      .map((r) => r.replace(/^\||\|$/g, "").split("|").map((c) => inline(c.trim())));
+    const [head, ...body] = rows;
+    html += `<div class="table"><table><thead><tr>${head.map((c) => `<th>${c}</th>`).join("")}</tr></thead>`
+      + `<tbody>${body.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    table = null;
+  };
   for (const raw of lines) {
     const line = raw.trimEnd();
+    if (/^\s*\|.*\|\s*$/.test(line)) {
+      flushPara(); closeList();
+      (table ||= []).push(line.trim());
+      continue;
+    }
+    flushTable();
     const ul = line.match(/^\s*[-*]\s+(.*)/);
     const ol = line.match(/^\s*\d+[.)]\s+(.*)/);
     const h = line.match(/^#{1,4}\s+(.*)/);
@@ -47,12 +64,12 @@ function renderMarkdown(text) {
     } else if (h) {
       flushPara(); closeList(); html += `<p class="h">${inline(h[1])}</p>`;
     } else if (!line.trim()) {
-      flushPara(); closeList();
+      flushPara(); // linha em branco não fecha a lista: "1." e "2." separados por espaço continuam juntos
     } else {
       closeList(); para.push(line);
     }
   }
-  flushPara(); closeList();
+  flushTable(); flushPara(); closeList();
   return html;
 }
 

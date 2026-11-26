@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 300" width="1240" height="300" role="img" aria-labelledby="t d">
+  <title id="t">Anatomy of one answer</title>
+  <desc id="d">A staff member asks which slow-moving products to discount and what customers must be told. Step 1: the agent calls two tools in parallel, slow_movers and search_documents. Step 2: it combines the numbers and the rules into one answer with sources. Two model calls, about one tenth of a cent.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#8a8275"/>
+    </marker>
+    <style>
+      .t { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; fill: #221f1a; }
+      .h { font-size: 15px; font-weight: 650; }
+      .s { font-size: 12.5px; fill: #5f584c; }
+      .k { font-size: 11.5px; font-weight: 700; letter-spacing: 1.4px; fill: #8a8275; }
+      .m { font-family: ui-monospace, Consolas, monospace; font-size: 12px; fill: #221f1a; }
+      .box { fill: #fffdf8; stroke: #ddd2bd; stroke-width: 1.5; }
+      .ln { fill: none; stroke: #8a8275; stroke-width: 1.8; }
+    </style>
+  </defs>
+  <rect width="1240" height="300" rx="22" fill="#f5efe3"/>
+
+  <text class="t k" x="40" y="44">QUESTION</text>
+  <rect x="40" y="58" width="250" height="96" rx="18" fill="#2e5b3c"/>
+  <text class="t" x="60" y="88" font-size="14" style="fill:#f7f3ea">"I want to discount what isn't</text>
+  <text class="t" x="60" y="108" font-size="14" style="fill:#f7f3ea">selling. What qualifies, and</text>
+  <text class="t" x="60" y="128" font-size="14" style="fill:#f7f3ea">what must customers be told?"</text>
+
+  <text class="t k" x="340" y="44">STEP 1 · TWO TOOLS IN PARALLEL</text>
+  <rect class="box" x="340" y="58" width="300" height="70" rx="14"/>
+  <text class="m" x="358" y="84">slow_movers(days=30)</text>
+  <text class="t s" x="358" y="108">Whey 900g: R$ 899.40 tied up, 0 sales</text>
+  <rect class="box" x="340" y="140" width="300" height="70" rx="14"/>
+  <text class="m" x="358" y="166">search_documents("discount rules")</text>
+  <text class="t s" x="358" y="190">5% cashier limit · clearance = no returns</text>
+
+  <text class="t k" x="690" y="44">STEP 2 · ONE GROUNDED ANSWER</text>
+  <rect class="box" x="690" y="58" width="340" height="152" rx="14"/>
+  <text class="t h" x="708" y="86">Prioritise the whey protein</text>
+  <text class="t s" x="708" y="110">• Over 5% off needs the manager</text>
+  <text class="t s" x="708" y="130">• Orange "clearance" tag: no returns,</text>
+  <text class="t s" x="719" y="148">tell the customer at the till</text>
+  <text class="t s" x="708" y="168">• Not in the documents: whether it</text>
+  <text class="t s" x="719" y="186">stacks with the loyalty discount</text>
+  <text class="t" x="708" y="204" font-size="11" font-weight="600" style="fill:#2e5b3c">↳ manual-do-caixa.md › Desconto · politica-de-trocas.md</text>
+
+  <text class="t k" x="1070" y="44">COST</text>
+  <rect class="box" x="1070" y="58" width="130" height="152" rx="14"/>
+  <text class="t" x="1135" y="104" text-anchor="middle" font-size="26" font-weight="600" font-family="'Iowan Old Style', Georgia, serif" style="fill:#2e5b3c">2</text>
+  <text class="t s" x="1135" y="124" text-anchor="middle">model calls</text>
+  <text class="t" x="1135" y="166" text-anchor="middle" font-size="22" font-weight="600" font-family="'Iowan Old Style', Georgia, serif" style="fill:#2e5b3c">$0.001</text>
+  <text class="t s" x="1135" y="186" text-anchor="middle">Claude Haiku 5.5</text>
+
+  <path class="ln" d="M290 100C315 100 315 93 336 93" marker-end="url(#a)"/>
+  <path class="ln" d="M290 112C318 112 312 175 336 175" marker-end="url(#a)"/>
+  <path class="ln" d="M640 93H686" marker-end="url(#a)"/>
+  <path class="ln" d="M640 175C664 175 662 150 686 150" marker-end="url(#a)"/>
+
+  <text class="t s" x="40" y="258">The agent decides the path itself. Tool errors come back with a readable message ("days must be between 1 and 60"),</text>
+  <text class="t s" x="40" y="278">so it corrects the call and retries: this happened on its own during the eval run.</text>
+</svg>

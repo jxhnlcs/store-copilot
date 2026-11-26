@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 440" width="1280" height="440" role="img" aria-labelledby="t d">
+  <title id="t">Store Copilot</title>
+  <desc id="d">Illustration of a natural-foods store shelf with jars of nuts, grains and tea, next to a chat card where the copilot answers a question citing the store's return policy.</desc>
+  <defs>
+    <pattern id="cashew" width="22" height="18" patternUnits="userSpaceOnUse">
+      <rect width="22" height="18" fill="#efd9b4"/>
+      <path d="M4 12c0-5 6-7 9-4 2 2 0 5-3 4" fill="none" stroke="#c99a5b" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M14 5c3-2 7 0 6 4" fill="none" stroke="#c99a5b" stroke-width="2.2" stroke-linecap="round"/>
+    </pattern>
+    <pattern id="chia" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#cfc6b8"/>
+      <circle cx="3" cy="3" r="1.6" fill="#4a4540"/>
+      <circle cx="8" cy="7" r="1.4" fill="#6b645b"/>
+      <circle cx="2" cy="8.5" r="1.1" fill="#4a4540"/>
+    </pattern>
+    <pattern id="oats" width="16" height="12" patternUnits="userSpaceOnUse">
+      <rect width="16" height="12" fill="#f3e6c8"/>
+      <ellipse cx="5" cy="4" rx="4" ry="2.2" fill="#e2cc9c" transform="rotate(-20 5 4)"/>
+      <ellipse cx="12" cy="9" rx="4" ry="2.2" fill="#d9bf87" transform="rotate(25 12 9)"/>
+    </pattern>
+    <pattern id="tea" width="14" height="12" patternUnits="userSpaceOnUse">
+      <rect width="14" height="12" fill="#7d9a5c"/>
+      <path d="M2 9c3-5 7-6 10-6-1 4-5 7-10 6z" fill="#5c7a3f"/>
+    </pattern>
+    <pattern id="lentil" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#d98a4e"/>
+      <circle cx="4" cy="4" r="3" fill="#c87538"/>
+      <circle cx="10" cy="10" r="2.6" fill="#e39a5f"/>
+    </pattern>
+    <filter id="soft" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#5a4a30" flood-opacity=".16"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="440" rx="24" fill="#f5efe3"/>
+  <circle cx="1130" cy="70" r="140" fill="#ece4d3"/>
+  <circle cx="760" cy="420" r="110" fill="#ece4d3"/>
+
+  <!-- texto -->
+  <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+    <text x="64" y="92" font-size="15" font-weight="600" letter-spacing="2.5" fill="#2e5b3c">AI PORTFOLIO PROJECT</text>
+    <text x="62" y="164" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif" font-size="68" font-weight="600" fill="#221f1a">Store Copilot</text>
+    <text x="64" y="208" font-size="20" fill="#5f584c">An AI copilot for the day-to-day of a small store:</text>
+    <text x="64" y="236" font-size="20" fill="#5f584c">answers grounded in its own documents and data.</text>
+    <g font-size="15" font-weight="600">
+      <rect x="64" y="276" width="124" height="36" rx="18" fill="#2e5b3c"/>
+      <text x="126" y="299" text-anchor="middle" fill="#f5efe3">Hybrid RAG</text>
+      <rect x="198" y="276" width="124" height="36" rx="18" fill="#2e5b3c"/>
+      <text x="260" y="299" text-anchor="middle" fill="#f5efe3">MCP server</text>
+      <rect x="332" y="276" width="142" height="36" rx="18" fill="#2e5b3c"/>
+      <text x="403" y="299" text-anchor="middle" fill="#f5efe3">Tool-use agent</text>
+      <rect x="64" y="322" width="158" height="36" rx="18" fill="#fffdf8" stroke="#2e5b3c" stroke-width="1.5"/>
+      <text x="143" y="345" text-anchor="middle" fill="#2e5b3c">Calibrated evals</text>
+      <rect x="232" y="322" width="120" height="36" rx="18" fill="#fffdf8" stroke="#2e5b3c" stroke-width="1.5"/>
+      <text x="292" y="345" text-anchor="middle" fill="#2e5b3c">97% · 37 cases</text>
+    </g>
+  </g>
+
+  <!-- prateleira -->
+  <g transform="translate(588 70)">
+    <rect x="0" y="0" width="300" height="300" rx="10" fill="#e6d8bd"/>
+    <rect x="-10" y="132" width="320" height="14" rx="4" fill="#a8794b"/>
+    <rect x="-10" y="286" width="320" height="16" rx="4" fill="#a8794b"/>
+    <rect x="-10" y="146" width="320" height="5" fill="#8c6238" opacity=".5"/>
+
+    <!-- potes de cima -->
+    <g>
+      <rect x="18" y="48" width="70" height="84" rx="12" fill="url(#cashew)" stroke="#fffdf8" stroke-width="3"/>
+      <rect x="22" y="34" width="62" height="16" rx="5" fill="#2e5b3c"/>
+      <rect x="30" y="80" width="46" height="22" rx="4" fill="#fffdf8"/>
+      <text x="53" y="95" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#5f584c">CAJU</text>
+
+      <rect x="104" y="62" width="62" height="70" rx="12" fill="url(#chia)" stroke="#fffdf8" stroke-width="3"/>
+      <rect x="108" y="48" width="54" height="16" rx="5" fill="#b0532e"/>
+      <rect x="114" y="88" width="42" height="20" rx="4" fill="#fffdf8"/>
+      <text x="135" y="102" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#5f584c">CHIA</text>
+
+      <rect x="182" y="40" width="96" height="92" rx="14" fill="url(#oats)" stroke="#fffdf8" stroke-width="3"/>
+      <rect x="188" y="26" width="84" height="16" rx="5" fill="#2e5b3c"/>
+      <rect x="204" y="76" width="52" height="22" rx="4" fill="#fffdf8"/>
+      <text x="230" y="91" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#5f584c">AVEIA</text>
+    </g>
+
+    <!-- potes de baixo -->
+    <g>
+      <rect x="20" y="198" width="84" height="88" rx="14" fill="url(#tea)" stroke="#fffdf8" stroke-width="3"/>
+      <rect x="26" y="184" width="72" height="16" rx="5" fill="#b0532e"/>
+      <rect x="38" y="232" width="48" height="22" rx="4" fill="#fffdf8"/>
+      <text x="62" y="247" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#5f584c">CHÁ</text>
+
+      <rect x="120" y="214" width="66" height="72" rx="12" fill="url(#lentil)" stroke="#fffdf8" stroke-width="3"/>
+      <rect x="124" y="200" width="58" height="16" rx="5" fill="#2e5b3c"/>
+
+      <!-- balança -->
+      <rect x="204" y="262" width="84" height="24" rx="6" fill="#5f584c"/>
+      <rect x="218" y="268" width="34" height="12" rx="3" fill="#bfe0c4"/>
+      <text x="235" y="278" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="9" font-weight="700" fill="#2e5b3c">0,500</text>
+      <rect x="240" y="246" width="6" height="16" fill="#5f584c"/>
+      <ellipse cx="243" cy="244" rx="40" ry="7" fill="#8a8275"/>
+    </g>
+  </g>
+
+  <!-- cartão de chat -->
+  <g transform="translate(914 92)" filter="url(#soft)" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <rect x="0" y="0" width="340" height="276" rx="18" fill="#fffdf8" stroke="#ddd2bd"/>
+    <circle cx="30" cy="30" r="14" fill="#2e5b3c"/>
+    <text x="30" y="35" text-anchor="middle" font-family="Georgia, serif" font-size="12" font-weight="600" fill="#f5efe3">ES</text>
+    <text x="54" y="35" font-size="14" font-weight="600" fill="#221f1a">copiloto</text>
+    <line x1="0" y1="56" x2="340" y2="56" stroke="#ece4d3"/>
+
+    <rect x="104" y="72" width="216" height="52" rx="16" fill="#2e5b3c"/>
+    <text x="120" y="94" font-size="13.5" fill="#f7f3ea">Cliente quer devolver</text>
+    <text x="120" y="113" font-size="13.5" fill="#f7f3ea">castanha aberta. Pode?</text>
+
+    <rect x="20" y="140" width="96" height="22" rx="11" fill="#ece4d3"/>
+    <text x="68" y="155" text-anchor="middle" font-size="11.5" fill="#5f584c">documentos</text>
+
+    <rect x="20" y="170" width="300" height="86" rx="14" fill="#f5efe3"/>
+    <text x="36" y="195" font-size="13.5" fill="#221f1a"><tspan font-weight="700">Só com defeito.</tspan> Granel aberto</text>
+    <text x="36" y="214" font-size="13.5" fill="#221f1a">não tem troca (inseto, mofo, peso</text>
+    <text x="36" y="233" font-size="13.5" fill="#221f1a">menor que a etiqueta são exceção).</text>
+    <text x="36" y="249" font-size="11" fill="#2e5b3c" font-weight="600">↳ politica-de-trocas.md › Produtos a granel</text>
+  </g>
+</svg>
