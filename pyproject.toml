@@ -9,6 +9,7 @@ requires-python = ">=3.12"
 dependencies = [
     "anthropic>=2.14.0",
     "fastembed>=0.9.1",
+    "mcp>=2.3.0",
     "numpy>=2.5.5",
     "pypdf>=7.2.0",
     "python-dotenv>=1.2.4",
@@ -17,6 +18,7 @@ dependencies = [
 [project.scripts]
 ingest = "store_copilot.ingest:main"
 ask = "store_copilot.ask:main"
+store-mcp = "store_copilot.mcp_server:main"
 
 [build-system]
 requires = ["uv_build>=0.13.7,<0.14.0"]

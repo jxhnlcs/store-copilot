@@ -10,6 +10,7 @@ from __future__ import annotations
 import csv
 import sqlite3
 from pathlib import Path
+from urllib.parse import quote
 
 import numpy as np
 
@@ -60,8 +61,17 @@ CREATE VIRTUAL TABLE chunks_fts USING fts5(
 """
 
 
-def connect(path: Path) -> sqlite3.Connection:
-    conn = sqlite3.connect(path)
+def connect(path: Path | str, read_only: bool = False) -> sqlite3.Connection:
+    """`read_only=True` é para quem só consulta (o servidor MCP).
+
+    Mesmo que um dia alguém escreva uma ferramenta com bug, o banco
+    não deixa ela alterar nada. Segurança por camadas.
+    """
+    if read_only:
+        uri = "file:///" + quote(Path(path).resolve().as_posix(), safe="/:") + "?mode=ro"
+        conn = sqlite3.connect(uri, uri=True)
+    else:
+        conn = sqlite3.connect(path)
     conn.row_factory = sqlite3.Row  # linhas acessíveis por nome: row["nome"]
     conn.execute("PRAGMA foreign_keys = ON")
     return conn
