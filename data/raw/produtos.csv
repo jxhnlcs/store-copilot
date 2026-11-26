@@ -1,0 +1,21 @@
+id,nome,categoria,unidade_venda,preco,estoque,unidade_estoque,estoque_minimo,fornecedor
+1,Castanha de caju,castanhas,kg,89.90,4200,g,3000,Grãos do Vale
+2,Castanha-do-pará,castanhas,kg,119.90,1800,g,1500,Grãos do Vale
+3,Amêndoa torrada,castanhas,kg,99.90,2600,g,1500,Grãos do Vale
+4,Nozes,castanhas,kg,109.90,900,g,1000,Grãos do Vale
+5,Aveia em flocos,grãos,kg,14.90,12000,g,5000,Moinho Bom Trigo
+6,Farinha de amêndoa,farinhas,kg,79.90,1500,g,1000,Moinho Bom Trigo
+7,Farinha de arroz,farinhas,kg,12.90,6000,g,3000,Moinho Bom Trigo
+8,Quinoa em grão,grãos,kg,39.90,3500,g,2000,Grãos do Vale
+9,Chia,grãos,kg,34.90,2800,g,1500,Grãos do Vale
+10,Granola artesanal,embalados,un,24.90,40,un,15,Grãos do Vale
+11,Chá de camomila,chás,kg,129.90,600,g,300,Ervas da Serra
+12,Chá verde,chás,kg,99.90,250,g,300,Ervas da Serra
+13,Cúrcuma em pó,temperos,kg,59.90,1200,g,500,Ervas da Serra
+14,Páprica defumada,temperos,kg,69.90,800,g,400,Ervas da Serra
+15,Mel silvestre 500g,embalados,un,38.90,22,un,10,Apiário Florada
+16,Própolis verde 30ml,embalados,un,29.90,8,un,10,Apiário Florada
+17,Kombucha gengibre 300ml,refrigerados,un,14.90,30,un,24,Fermenta Bem
+18,Iogurte vegetal coco,refrigerados,un,16.90,12,un,12,Fermenta Bem
+19,Azeite extravirgem 500ml,embalados,un,54.90,18,un,8,Grãos do Vale
+20,Whey vegetal 900g,embalados,un,149.90,6,un,4,Grãos do Vale
