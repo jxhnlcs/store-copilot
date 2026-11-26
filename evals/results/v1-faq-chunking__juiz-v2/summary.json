@@ -1,0 +1,28 @@
+{
+  "cases": 37,
+  "errors": 0,
+  "accuracy": 0.8648648648648649,
+  "accuracy_ci95": [
+    0.72,
+    0.941
+  ],
+  "tools_ok_rate": 1.0,
+  "by_category": {
+    "documentos": "17/18",
+    "fora_do_escopo": "4/4",
+    "dados": "8/9",
+    "combinado": "3/6"
+  },
+  "avg_agent_cost_usd": 0.0005450810810810811,
+  "total_cost_usd": 0.255056,
+  "avg_latency_s": 4.551351351351352,
+  "avg_steps": 2.1621621621621623,
+  "failed": [
+    "dados-abaixo-minimo",
+    "combo-repor-semana",
+    "cliente-gluten",
+    "combo-cha-verde",
+    "combo-iogurte"
+  ],
+  "wrong_tools": []
+}

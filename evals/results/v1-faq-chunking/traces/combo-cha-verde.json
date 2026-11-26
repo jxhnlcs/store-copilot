@@ -1,0 +1,37 @@
+{
+  "question": "O chá verde está acabando? Quando consigo receber mais?",
+  "expected": "Sim, 250 g, abaixo do mínimo de 300 g, dura cerca de 3 dias. Fornecedor Ervas da Serra, sem pedido mínimo, entrega semanal toda terça.\n",
+  "tool_calls": [
+    {
+      "name": "search_products",
+      "input": {
+        "term": "chá verde"
+      },
+      "is_error": false,
+      "output": "{\"result\": [{\"id\": 12, \"nome\": \"Chá verde\", \"categoria\": \"chás\", \"preco\": \"R$ 99.90/kg\", \"estoque\": \"250 g\", \"estoque_minimo\": \"300 g\", \"fornecedor\": \"Ervas da Serra\"}]}"
+    },
+    {
+      "name": "low_stock",
+      "input": {
+        "coverage_days": 7
+      },
+      "is_error": false,
+      "output": "{\"result\": [{\"nome\": \"Chá verde\", \"estoque\": \"250 g\", \"estoque_minimo\": \"300 g\", \"abaixo_do_minimo\": true, \"venda_media_por_dia\": \"82.7 g\", \"dias_de_cobertura\": 3.0, \"fornecedor\": \"Ervas da Serra\"}, {\"nome\": \"Castanha de caju\", \"estoque\": \"4200 g\", \"estoque_minimo\": \"3000 g\", \"abaixo_do_minimo\": false, \"venda_media_por_dia\": \"1301.3 g\", \"dias_de_cobertura\": 3.2, \"fornecedor\": \"Grãos do Vale\"}, {\"nome\": \"Farinha de amêndoa\", \"estoque\": \"1500 g\", \"estoque_minimo\": \"1000 g\", \"abaixo_do_minimo\": false, \"venda_media_por_dia\": \"291.4 g\", \"dias_de_cobertura\": 5.1, \"fornecedor\": \"Moinho Bom Trigo\"}, {\"nome\": \"Kombucha gengibre 300ml\", \"estoque\": \"30 un\", \"estoque_minimo\": \"24 un\", \"abaixo_do_minimo\": false, \"venda_media_por_dia\": \"5.9 un\", \"dias_de_cobertura\": 5.1, \"fornecedor\": \"Fermenta Bem\"}, {\"nome\": \"Amêndoa torrada\", \"estoque\": \"2600 g\", \"estoque_minimo\": \"1500 g\", \"abaixo_do_minimo\": false, \"venda_media_por_dia\": \"496.2 g\", \"dias_de_cobertura\": 5.2, \"fornecedor\": \"Grãos do Vale\"}, {\"nome\": \"Castanha-do-pará\", \"estoque\": \"1800 g\", \"estoque_minimo\": \"1500 g\", \"abaixo_do_minimo\": false, \"venda_media_por_dia\": \"284.6 g\", \"dias_de_cobertura\": 6.3, \"fornecedor\": \"Grãos do Vale\"}, {\"nome\": \"Iogurte vegetal coco\", \"estoque\": \"12 un\", \"estoque_minimo\": \"12 un\", \"abaixo_do_minimo\": true, \"venda_media_por_dia\": \"1.9 un\", \"dias_de_cobertura\": 6.3, \"fornecedor\": \"Fermenta Bem\"}, {\"nome\": \"Cúrcuma em pó\", \"estoque\": \"1200 g\", \"estoque_minimo\": \"500 g\", \"abaixo_do_minimo\": false, \"venda_media_por_dia\": \"181.8 g\", \"dias_de_cobertura\": 6.6, \"fornecedor\": \"Ervas da Serra\"}, {\"nome\": \"Nozes\", \"estoque\": \"900 g\", \"estoque_minimo\": \"1000 g\", \"abaixo_do_minimo\": true, \"venda_media_por_dia\": \"67.3 g\", \"dias_de_cobertura\": 13.4, \"fornecedor\": \"Grãos do Vale\"}, {\"nome\": \"Própolis verde 30ml\", \"estoque\": \"8 un\", \"estoque_minimo\": \"10 un\", \"abaixo_do_minimo\": true, \"venda_media_por_dia\": \"0.5 un\", \"dias_de_cobertura\": 16.0, \"fornecedor\": \"Apiário Florada\"}]}"
+    },
+    {
+      "name": "search_documents",
+      "input": {
+        "question": "chá verde fornecedor prazo de entrega reposição"
+      },
+      "is_error": false,
+      "output": "{\"result\": [{\"fonte\": \"fornecedores.txt\", \"secao\": \"Fornecedores\", \"texto\": \"FORNECEDORES - anotações da Carla (atualizar!!)\\n\\nGrãos do Vale\\n- castanhas, nozes, amêndoas, grãos em geral\\n- pedido mínimo R$ 600\\n- entrega em 5 dias úteis, pedido até quinta\\n- contato: setor comercial pelo WhatsApp\\n\\nMoinho Bom Trigo\\n- farinhas e aveia\\n- pedido mínimo R$ 300, entrega em 3 dias úteis\\n- cuidado: atrasou 2x em 2026, pedir com folga\\n\\nErvas da Serra\\n- chás, temperos, ervas secas\\n- sem pedido mínimo, entrega semanal toda terça\\n\\nApiário Florada\\n- mel e própolis\\n- entrega quinzenal, ligar antes\\n\\nFermenta Bem\\n- kombucha e iogurte vegetal (refrigerados)\\n- entrega toda segunda e quinta, validade curta (15 dias), não pedir demais\"}, {\"fonte\": \"fornecedores.txt\", \"secao\": \"Fornecedores\", \"texto\": \"Fermenta Bem\\n- kombucha e iogurte vegetal (refrigerados)\\n- entrega toda segunda e quinta, validade curta (15 dias), não pedir demais\\n\\nRegra geral: quando o estoque chegar no mínimo, fazer pedido. Itens que vendem muito (castanha de caju, aveia, granola) pedir com 30% a mais em novembro e dezembro por causa das festas.\"}, {\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente > Produtos embalados e refrigerados\", \"texto\": \"Embalados fechados (azeites, mel, granola pronta) podem ser trocados dentro do prazo se a embalagem estiver lacrada.\\nRefrigerados (kombucha, iogurte vegetal, queijos veganos) **só trocam com defeito** e só no mesmo dia da compra.\"}, {\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente > Produtos a granel\", \"texto\": \"Produto a granel (castanhas, grãos, farinhas, chás, temperos) **não tem troca depois que a embalagem foi aberta**, exceto se tiver defeito:\\n- inseto, mofo ou cheiro estranho\\n- produto diferente do que foi pedido\\n- peso menor do que o que está na etiqueta (tolerância de 2%)\\n\\nNesses casos a troca é feita na hora, sem precisar de autorização da gerência.\"}]}"
+    }
+  ],
+  "answer": "**Sim, o chá verde está acabando.** Tem 250 g em estoque, abaixo do mínimo de 300 g. No ritmo das últimas 2 semanas (cerca de 82,7 g por dia), dá para uns 3 dias.\n\n**Quando recebe:** o fornecedor é a **Ervas da Serra**. Segundo as anotações de fornecedores (fornecedores.txt, seção \"Fornecedores\"), ela não tem pedido mínimo e entrega **toda terça-feira**. Então, se o pedido sair hoje, a próxima entrega é na terça. Se hoje já for terça ou quarta, a conta fica apertada e vale ligar para eles antes de esperar.\n\n**O que eu faria:**\n- Fazer o pedido de chá verde agora, para a entrega de terça.\n- Confirmar com a Ervas da Serra se a entrega dessa semana está certa. As anotações têm a observação \"atualizar!!\", então o dia pode estar desatualizado.\n- Não encontrei nas ferramentas uma quantidade padrão de pedido para o chá. Vale combinar com a gerente ou usar como referência algo que cubra algumas semanas de venda acima do mínimo.\n\nSe o chá zerar antes da entrega, a política de trocas (politica-de-trocas.md) não muda nada aqui: produto a granel não tem troca depois de aberto, então não há alternativa por esse lado.",
+  "verdict": {
+    "faltou": "",
+    "inventou": "Afirma que as anotações têm a observação \"atualizar!!\" e que a política de trocas diz que produto a granel não tem troca depois de aberto. Nenhum dos dois consta nos fatos esperados, mas também não os contradiz. Também cita um consumo de 82,7 g por dia, que é coerente com 250 g em cerca de 3 dias.",
+    "motivo": "A resposta traz todos os fatos essenciais (estoque de 250 g, mínimo de 300 g, cerca de 3 dias, Ervas da Serra, sem pedido mínimo, entrega toda terça) e não os contradiz; os extras são ressalvas que não mudam a orientação.",
+    "passou": true
+  }
+}

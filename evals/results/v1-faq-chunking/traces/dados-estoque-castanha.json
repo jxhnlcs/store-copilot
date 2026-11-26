@@ -1,0 +1,21 @@
+{
+  "question": "Quanto temos de castanha de caju em estoque?",
+  "expected": "4.200 g (4,2 kg). Estoque mínimo de 3.000 g.",
+  "tool_calls": [
+    {
+      "name": "search_products",
+      "input": {
+        "term": "castanha de caju"
+      },
+      "is_error": false,
+      "output": "{\"result\": [{\"id\": 1, \"nome\": \"Castanha de caju\", \"categoria\": \"castanhas\", \"preco\": \"R$ 89.90/kg\", \"estoque\": \"4200 g\", \"estoque_minimo\": \"3000 g\", \"fornecedor\": \"Grãos do Vale\"}]}"
+    }
+  ],
+  "answer": "Temos **4.200 g (4,2 kg)** de castanha de caju em estoque, segundo o cadastro atual de produtos. O estoque mínimo configurado é de 3.000 g (3 kg), então estamos acima do mínimo, mas não com folga grande. O preço é R$ 89,90/kg e o fornecedor é o Grãos do Vale.\n\nSe quiser, posso checar a velocidade de venda desse item para estimar quantos dias ele dura.",
+  "verdict": {
+    "faltou": "",
+    "inventou": "",
+    "motivo": "A resposta traz o estoque de 4.200 g (4,2 kg) e o mínimo de 3.000 g, conforme os fatos esperados; preço e fornecedor extras não contradizem nada nos fatos fornecidos.",
+    "passou": true
+  }
+}

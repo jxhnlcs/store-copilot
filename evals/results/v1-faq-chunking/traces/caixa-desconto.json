@@ -1,0 +1,21 @@
+{
+  "question": "Qual o desconto máximo que eu posso dar sem chamar a gerente?",
+  "expected": "Até 5%. Acima disso, só com a gerente.",
+  "tool_calls": [
+    {
+      "name": "search_documents",
+      "input": {
+        "question": "desconto máximo que o funcionário pode dar sem chamar a gerente"
+      },
+      "is_error": false,
+      "output": "{\"result\": [{\"fonte\": \"manual-do-caixa.md\", \"secao\": \"Manual do Caixa > Durante o dia > Desconto\", \"texto\": \"Operador de caixa pode dar até **5% de desconto**. Acima disso só com a gerente.\\nClientes do programa \\\"Semente Amiga\\\" têm 10% em todas as compras às quartas-feiras.\"}, {\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente > Como devolver o dinheiro\", \"texto\": \"- Pagou no Pix ou dinheiro: devolve no Pix.\\n- Pagou no cartão: estorno no cartão, pode levar até 2 faturas.\\n- O cliente também pode escolher **crédito na loja** (vale-compra), válido por 90 dias.\\n\\nDevolução acima de R$ 150,00 precisa de autorização da gerente (Carla) ou do dono (Seu Antônio).\"}, {\"fonte\": \"manual-do-caixa.md\", \"secao\": \"Manual do Caixa > Durante o dia > Sangria\", \"texto\": \"Quando passar de **R$ 800,00 em dinheiro** na gaveta, faça uma sangria:\\n- Botão \\\"Sangria\\\" no sistema, valor retirado e motivo.\\n- Coloque o dinheiro no envelope e entregue para a gerente.\\nNunca deixe mais de R$ 1.000,00 na gaveta.\"}, {\"fonte\": \"faq-clientes.md\", \"secao\": \"Perguntas frequentes dos clientes > Posso levar meu próprio pote?\", \"texto\": \"Pode e a gente incentiva! Pesamos o pote vazio antes (tara). Quem traz pote ganha 3% de desconto.\"}]}"
+    }
+  ],
+  "answer": "Você pode dar até **5% de desconto** sem chamar a gerente. Acima disso, só com a gerente. (Fonte: *manual-do-caixa.md*, seção \"Manual do Caixa > Durante o dia > Desconto\".)\n\nDois casos que aparecem nos documentos, mas que o texto não deixa claro se contam no limite de 5%:\n\n- **Semente Amiga:** clientes do programa têm 10% em todas as compras às quartas-feiras. Pelo texto, parece ser um benefício do programa, não um desconto do caixa, mas confirme com a Carla antes de aplicar.\n- **Pote próprio:** quem traz pote ganha 3% de desconto. (Fonte: *faq-clientes.md*, \"Perguntas frequentes dos clientes > Posso levar meu próprio pote?\".)\n\nSe algum desses casos ou outro desconto fugir dessas regras, o ideal é confirmar com a gerente.",
+  "verdict": {
+    "faltou": "",
+    "inventou": "",
+    "motivo": "A resposta traz o fato essencial (até 5% sem gerente, acima disso só com a gerente) e os extras sobre Semente Amiga e pote próprio não contradizem nem mudam a orientação, pois vêm com ressalva de confirmação.",
+    "passou": true
+  }
+}

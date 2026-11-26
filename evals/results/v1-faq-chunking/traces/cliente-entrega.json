@@ -1,0 +1,21 @@
+{
+  "question": "A entrega é grátis?",
+  "expected": "Grátis acima de R$ 120 num raio de 5 km; abaixo disso a taxa é R$ 8. (Pedidos até 15h saem no mesmo dia, se citar é um bônus.)\n",
+  "tool_calls": [
+    {
+      "name": "search_documents",
+      "input": {
+        "question": "entrega é grátis? taxa de entrega frete"
+      },
+      "is_error": false,
+      "output": "{\"result\": [{\"fonte\": \"faq-clientes.md\", \"secao\": \"Perguntas frequentes dos clientes > Vocês entregam?\", \"texto\": \"Sim, pelo WhatsApp. Entrega grátis acima de R$ 120,00 num raio de 5 km. Abaixo disso a taxa é R$ 8,00. Pedidos até 15h saem no mesmo dia.\"}, {\"fonte\": \"fornecedores.txt\", \"secao\": \"Fornecedores\", \"texto\": \"FORNECEDORES - anotações da Carla (atualizar!!)\\n\\nGrãos do Vale\\n- castanhas, nozes, amêndoas, grãos em geral\\n- pedido mínimo R$ 600\\n- entrega em 5 dias úteis, pedido até quinta\\n- contato: setor comercial pelo WhatsApp\\n\\nMoinho Bom Trigo\\n- farinhas e aveia\\n- pedido mínimo R$ 300, entrega em 3 dias úteis\\n- cuidado: atrasou 2x em 2026, pedir com folga\\n\\nErvas da Serra\\n- chás, temperos, ervas secas\\n- sem pedido mínimo, entrega semanal toda terça\\n\\nApiário Florada\\n- mel e própolis\\n- entrega quinzenal, ligar antes\\n\\nFermenta Bem\\n- kombucha e iogurte vegetal (refrigerados)\\n- entrega toda segunda e quinta, validade curta (15 dias), não pedir demais\"}, {\"fonte\": \"fornecedores.txt\", \"secao\": \"Fornecedores\", \"texto\": \"Fermenta Bem\\n- kombucha e iogurte vegetal (refrigerados)\\n- entrega toda segunda e quinta, validade curta (15 dias), não pedir demais\\n\\nRegra geral: quando o estoque chegar no mínimo, fazer pedido. Itens que vendem muito (castanha de caju, aveia, granola) pedir com 30% a mais em novembro e dezembro por causa das festas.\"}, {\"fonte\": \"manual-do-caixa.md\", \"secao\": \"Manual do Caixa > Durante o dia > Sangria\", \"texto\": \"Quando passar de **R$ 800,00 em dinheiro** na gaveta, faça uma sangria:\\n- Botão \\\"Sangria\\\" no sistema, valor retirado e motivo.\\n- Coloque o dinheiro no envelope e entregue para a gerente.\\nNunca deixe mais de R$ 1.000,00 na gaveta.\"}]}"
+    }
+  ],
+  "answer": "Não, não é sempre grátis. Segundo o FAQ de clientes (arquivo `faq-clientes.md`, seção \"Vocês entregam?\"):\n\n- **Entrega grátis** para pedidos **acima de R$ 120,00**, num raio de **5 km**.\n- Abaixo de R$ 120,00, a taxa é de **R$ 8,00**.\n- Entregas são feitas pelo WhatsApp. Pedidos até **15h** saem no mesmo dia.\n\nA fonte não diz o que acontece com pedidos fora do raio de 5 km. Se o cliente morar longe, confirme com a gerente antes de combinar.",
+  "verdict": {
+    "faltou": "",
+    "inventou": "",
+    "motivo": "A resposta traz todos os fatos essenciais (grátis acima de R$ 120 no raio de 5 km, taxa de R$ 8 abaixo disso) e o bônus das 15h, sem contradizer nada.",
+    "passou": true
+  }
+}

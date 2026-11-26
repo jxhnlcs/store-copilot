@@ -1,0 +1,22 @@
+{
+  "question": "Quem traz o próprio pote ganha alguma coisa?",
+  "expected": "Ganha 3% de desconto (o pote é pesado vazio antes, a tara).",
+  "tool_calls": [
+    {
+      "name": "search_documents",
+      "input": {
+        "question": "cliente traz o próprio pote desconto embalagem reutilizável",
+        "k": 4
+      },
+      "is_error": false,
+      "output": "{\"result\": [{\"fonte\": \"faq-clientes.md\", \"secao\": \"Perguntas frequentes dos clientes > Posso levar meu próprio pote?\", \"texto\": \"Pode e a gente incentiva! Pesamos o pote vazio antes (tara). Quem traz pote ganha 3% de desconto.\"}, {\"fonte\": \"manual-do-caixa.md\", \"secao\": \"Manual do Caixa > Durante o dia > Desconto\", \"texto\": \"Operador de caixa pode dar até **5% de desconto**. Acima disso só com a gerente.\\nClientes do programa \\\"Semente Amiga\\\" têm 10% em todas as compras às quartas-feiras.\"}, {\"fonte\": \"manual-do-caixa.md\", \"secao\": \"Manual do Caixa > Durante o dia > Suprimento\", \"texto\": \"Faltou troco? Lance um \\\"Suprimento\\\" com o valor que entrou na gaveta. Não pegue troco do próprio bolso.\"}, {\"fonte\": \"manual-do-caixa.md\", \"secao\": \"Manual do Caixa > Abertura do caixa\", \"texto\": \"1. Conferir o fundo de troco: deve ter **R$ 200,00** (notas de 2, 5, 10 e moedas).\\n2. Abrir o caixa no sistema (botão \\\"Abrir caixa\\\") e digitar o valor conferido.\\n3. Ligar a balança e fazer a tara com o pote vazio.\\n4. Testar a maquininha com uma venda de R$ 0,01 só se ela tiver sido trocada.\"}]}"
+    }
+  ],
+  "answer": "Sim. Quem traz o próprio pote ganha **3% de desconto** no que levar.\n\nFonte: `faq-clientes.md`, seção \"Perguntas frequentes dos clientes > Posso levar meu próprio pote?\". O mesmo texto diz que a gente pesa o pote vazio antes (tara).\n\nDuas observações:\n\n- **Ainda vale o desconto de quarta com o \"Semente Amiga\"?** O manual diz que esses clientes têm 10% em todas as compras às quartas (`manual-do-caixa.md`, \"Manual do Caixa > Durante o dia > Desconto\"). O documento não diz se os descontos se somam ou se é um ou outro. Se o cliente pedir a combinação, confirme com a gerente.\n- **Desconto acima de 5%:** o operador de caixa pode dar até 5%. Como o pote dá 3%, ele fica dentro desse limite, mas qualquer desconto extra precisa da gerente.",
+  "verdict": {
+    "faltou": "",
+    "inventou": "",
+    "motivo": "A resposta traz o desconto de 3% e a pesagem do pote vazio (tara), como esperado; as observações extras não contradizem os fatos e admitem a incerteza sobre combinar descontos.",
+    "passou": true
+  }
+}

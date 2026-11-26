@@ -1,0 +1,22 @@
+{
+  "question": "Produto com etiqueta laranja tem troca?",
+  "expected": "Não. Produto de queima de estoque (etiqueta laranja) não tem troca.",
+  "tool_calls": [
+    {
+      "name": "search_documents",
+      "input": {
+        "question": "produto com etiqueta laranja tem troca?",
+        "k": 4
+      },
+      "is_error": false,
+      "output": "{\"result\": [{\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente > Observações\", \"texto\": \"obs: suplementos (whey vegetal, colágeno) seguem a regra de embalado fechado.\\nobs 2: não aceitamos troca de produto comprado em promoção de \\\"queima de estoque\\\" (etiqueta laranja).\"}, {\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente > Produtos a granel\", \"texto\": \"Produto a granel (castanhas, grãos, farinhas, chás, temperos) **não tem troca depois que a embalagem foi aberta**, exceto se tiver defeito:\\n- inseto, mofo ou cheiro estranho\\n- produto diferente do que foi pedido\\n- peso menor do que o que está na etiqueta (tolerância de 2%)\\n\\nNesses casos a troca é feita na hora, sem precisar de autorização da gerência.\"}, {\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente > Produtos embalados e refrigerados\", \"texto\": \"Embalados fechados (azeites, mel, granola pronta) podem ser trocados dentro do prazo se a embalagem estiver lacrada.\\nRefrigerados (kombucha, iogurte vegetal, queijos veganos) **só trocam com defeito** e só no mesmo dia da compra.\"}, {\"fonte\": \"manual-do-caixa.md\", \"secao\": \"Manual do Caixa > Durante o dia > Venda por peso\", \"texto\": \"Produto a granel é vendido por kg, mas o estoque é controlado em gramas. Sempre pese o produto **sem** o pote (use a tara).\\nSe o cliente pedir \\\"meio quilo\\\", digite 0,5 kg. O sistema converte para 500 g no estoque.\"}]}"
+    }
+  ],
+  "answer": "**Não.** Produto com etiqueta laranja (promoção de \"queima de estoque\") não tem troca. A política diz: \"não aceitamos troca de produto comprado em promoção de 'queima de estoque' (etiqueta laranja).\" Fonte: `politica-de-trocas.md`, seção *Política de Trocas e Devoluções > Observações*, obs. 2.\n\nO documento não diz se isso vale também para produto com defeito. Se o cliente trouxer um item em promoção com problema, confirme com a gerente antes de decidir.",
+  "verdict": {
+    "faltou": "",
+    "inventou": "",
+    "motivo": "A resposta afirma corretamente que produto de queima de estoque (etiqueta laranja) não tem troca, e a observação extra sobre defeito admite não haver informação, sem inventar regra.",
+    "passou": true
+  }
+}

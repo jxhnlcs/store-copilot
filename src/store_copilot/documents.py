@@ -17,6 +17,9 @@ from pypdf import PdfReader
 
 SUPPORTED = {".md", ".txt", ".pdf"}
 HEADING = re.compile(r"^(#{1,6})\s+(.+?)\s*$")
+# Pergunta de FAQ em negrito numa linha só: "**Vocês entregam?**".
+# Cada pergunta vira uma seção própria (ver eval do caso cliente-gluten).
+FAQ_QUESTION = re.compile(r"^\*\*(.+?\?)\*\*\s*$")
 
 
 @dataclass(frozen=True)
@@ -69,11 +72,15 @@ def split_sections(text: str, fallback_title: str) -> list[tuple[str, str]]:
         buffer.clear()
 
     for line in text.split("\n"):
-        match = HEADING.match(line)
-        if match:
+        heading, question = HEADING.match(line), FAQ_QUESTION.match(line)
+        if heading:
             flush()
-            level = len(match.group(1))
-            path[:] = path[: level - 1] + [match.group(2)]
+            level = len(heading.group(1))
+            path[:] = path[: level - 1] + [heading.group(2)]
+        elif question:
+            # Fica um nível abaixo do título do documento, como um "##".
+            flush()
+            path[:] = path[:1] + [question.group(1)]
         else:
             buffer.append(line)
     flush()

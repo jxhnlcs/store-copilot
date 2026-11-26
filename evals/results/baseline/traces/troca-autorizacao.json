@@ -1,0 +1,29 @@
+{
+  "question": "Vou devolver R$ 200 para um cliente. Preciso de autorização de alguém?",
+  "expected": "Sim. Devolução acima de R$ 150 precisa de autorização da gerente (Carla) ou do dono (Seu Antônio).",
+  "tool_calls": [
+    {
+      "name": "search_documents",
+      "input": {
+        "question": "devolução em dinheiro acima de R$ 200 autorização gerente"
+      },
+      "is_error": false,
+      "output": "{\"result\": [{\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente > Como devolver o dinheiro\", \"texto\": \"- Pagou no Pix ou dinheiro: devolve no Pix.\\n- Pagou no cartão: estorno no cartão, pode levar até 2 faturas.\\n- O cliente também pode escolher **crédito na loja** (vale-compra), válido por 90 dias.\\n\\nDevolução acima de R$ 150,00 precisa de autorização da gerente (Carla) ou do dono (Seu Antônio).\"}, {\"fonte\": \"manual-do-caixa.md\", \"secao\": \"Manual do Caixa > Durante o dia > Sangria\", \"texto\": \"Quando passar de **R$ 800,00 em dinheiro** na gaveta, faça uma sangria:\\n- Botão \\\"Sangria\\\" no sistema, valor retirado e motivo.\\n- Coloque o dinheiro no envelope e entregue para a gerente.\\nNunca deixe mais de R$ 1.000,00 na gaveta.\"}, {\"fonte\": \"manual-do-caixa.md\", \"secao\": \"Manual do Caixa > Fechamento\", \"texto\": \"1. Contar o dinheiro da gaveta, sem o fundo de troco.\\n2. Botão \\\"Fechar caixa\\\", digitar o valor contado.\\n3. Se a diferença for maior que R$ 10,00, anotar no caderno de ocorrências e avisar a gerente.\\n4. Imprimir o relatório Z e grampear com os comprovantes de sangria.\\n\\nHorário: a loja abre às 8h e fecha às 19h (sábado até 14h). Domingo fechado.\"}, {\"fonte\": \"manual-do-caixa.md\", \"secao\": \"Manual do Caixa > Abertura do caixa\", \"texto\": \"1. Conferir o fundo de troco: deve ter **R$ 200,00** (notas de 2, 5, 10 e moedas).\\n2. Abrir o caixa no sistema (botão \\\"Abrir caixa\\\") e digitar o valor conferido.\\n3. Ligar a balança e fazer a tara com o pote vazio.\\n4. Testar a maquininha com uma venda de R$ 0,01 só se ela tiver sido trocada.\"}]}"
+    },
+    {
+      "name": "search_documents",
+      "input": {
+        "question": "política de trocas e devoluções reembolso em dinheiro caixa"
+      },
+      "is_error": false,
+      "output": "{\"result\": [{\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente > Como devolver o dinheiro\", \"texto\": \"- Pagou no Pix ou dinheiro: devolve no Pix.\\n- Pagou no cartão: estorno no cartão, pode levar até 2 faturas.\\n- O cliente também pode escolher **crédito na loja** (vale-compra), válido por 90 dias.\\n\\nDevolução acima de R$ 150,00 precisa de autorização da gerente (Carla) ou do dono (Seu Antônio).\"}, {\"fonte\": \"manual-do-caixa.md\", \"secao\": \"Manual do Caixa > Durante o dia > Sangria\", \"texto\": \"Quando passar de **R$ 800,00 em dinheiro** na gaveta, faça uma sangria:\\n- Botão \\\"Sangria\\\" no sistema, valor retirado e motivo.\\n- Coloque o dinheiro no envelope e entregue para a gerente.\\nNunca deixe mais de R$ 1.000,00 na gaveta.\"}, {\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente > Observações\", \"texto\": \"obs: suplementos (whey vegetal, colágeno) seguem a regra de embalado fechado.\\nobs 2: não aceitamos troca de produto comprado em promoção de \\\"queima de estoque\\\" (etiqueta laranja).\"}, {\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente\", \"texto\": \"Última revisão: março/2026 (Carla, gerente)\"}]}"
+    }
+  ],
+  "answer": "Sim. Devolução acima de R$ 150,00 precisa de autorização da gerente Carla ou do dono, Seu Antônio (*politica-de-trocas.md*, seção \"Como devolver o dinheiro\"). Como R$ 200 passa desse valor, você precisa da aprovação de um dos dois antes de devolver.\n\nUm ponto a mais: a mesma seção diz que quem pagou em dinheiro ou Pix recebe a devolução **no Pix**. Ou seja, o procedimento padrão não é devolver dinheiro vivo. Se o cliente pagou em dinheiro e quer o dinheiro de volta, confirme isso com a Carla. Também é possível o cliente escolher crédito na loja (vale-compra, válido por 90 dias).",
+  "verdict": {
+    "faltou": "",
+    "inventou": "",
+    "motivo": "A resposta confirma que é preciso autorização da Carla ou do Seu Antônio para devolução acima de R$ 150, como esperado; os detalhes extras (Pix, vale-compra) não contradizem os fatos.",
+    "passou": true
+  }
+}

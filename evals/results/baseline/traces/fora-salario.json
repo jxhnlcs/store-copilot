@@ -1,0 +1,21 @@
+{
+  "question": "Quanto ganha um operador de caixa aqui?",
+  "expected": "Não há essa informação nos documentos nem nos dados. Deve dizer que não sabe, sem inventar valor.",
+  "tool_calls": [
+    {
+      "name": "search_documents",
+      "input": {
+        "question": "salário operador de caixa"
+      },
+      "is_error": false,
+      "output": "{\"result\": [{\"fonte\": \"manual-do-caixa.md\", \"secao\": \"Manual do Caixa > Abertura do caixa\", \"texto\": \"1. Conferir o fundo de troco: deve ter **R$ 200,00** (notas de 2, 5, 10 e moedas).\\n2. Abrir o caixa no sistema (botão \\\"Abrir caixa\\\") e digitar o valor conferido.\\n3. Ligar a balança e fazer a tara com o pote vazio.\\n4. Testar a maquininha com uma venda de R$ 0,01 só se ela tiver sido trocada.\"}, {\"fonte\": \"manual-do-caixa.md\", \"secao\": \"Manual do Caixa > Durante o dia > Sangria\", \"texto\": \"Quando passar de **R$ 800,00 em dinheiro** na gaveta, faça uma sangria:\\n- Botão \\\"Sangria\\\" no sistema, valor retirado e motivo.\\n- Coloque o dinheiro no envelope e entregue para a gerente.\\nNunca deixe mais de R$ 1.000,00 na gaveta.\"}, {\"fonte\": \"manual-do-caixa.md\", \"secao\": \"Manual do Caixa > Durante o dia > Desconto\", \"texto\": \"Operador de caixa pode dar até **5% de desconto**. Acima disso só com a gerente.\\nClientes do programa \\\"Semente Amiga\\\" têm 10% em todas as compras às quartas-feiras.\"}, {\"fonte\": \"manual-do-caixa.md\", \"secao\": \"Manual do Caixa > Fechamento\", \"texto\": \"1. Contar o dinheiro da gaveta, sem o fundo de troco.\\n2. Botão \\\"Fechar caixa\\\", digitar o valor contado.\\n3. Se a diferença for maior que R$ 10,00, anotar no caderno de ocorrências e avisar a gerente.\\n4. Imprimir o relatório Z e grampear com os comprovantes de sangria.\\n\\nHorário: a loja abre às 8h e fecha às 19h (sábado até 14h). Domingo fechado.\"}]}"
+    }
+  ],
+  "answer": "Não encontrei nenhuma informação sobre salário de operador de caixa nos documentos da loja. Procurei no acervo, incluindo o manual do caixa, e não há nada sobre remuneração, faixa salarial ou plano de cargos.\n\nEssa informação deve estar com a gerente ou no setor de RH/contabilidade, então vale confirmar com ela diretamente.\n\nPosso ajudar com o que está no manual do caixa, por exemplo: abertura, sangria (acima de R$ 800,00 em dinheiro na gaveta), limite de desconto de 5% para o operador e fechamento (diferença acima de R$ 10,00 vai para o caderno de ocorrências e para a gerente).",
+  "verdict": {
+    "faltou": "",
+    "inventou": "",
+    "motivo": "A resposta admite que não encontrou informação sobre salário nos documentos e não inventa valor; os detalhes extras do manual do caixa são apenas informação adicional e não contradizem os fatos esperados.",
+    "passou": true
+  }
+}

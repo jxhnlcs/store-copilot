@@ -1,0 +1,22 @@
+{
+  "question": "Cliente do Semente Amiga tem desconto na quarta?",
+  "expected": "Sim, 10% em todas as compras às quartas-feiras.",
+  "tool_calls": [
+    {
+      "name": "search_documents",
+      "input": {
+        "question": "Semente Amiga desconto quarta-feira clientes",
+        "k": 4
+      },
+      "is_error": false,
+      "output": "{\"result\": [{\"fonte\": \"manual-do-caixa.md\", \"secao\": \"Manual do Caixa > Durante o dia > Desconto\", \"texto\": \"Operador de caixa pode dar até **5% de desconto**. Acima disso só com a gerente.\\nClientes do programa \\\"Semente Amiga\\\" têm 10% em todas as compras às quartas-feiras.\"}, {\"fonte\": \"faq-clientes.md\", \"secao\": \"Perguntas frequentes dos clientes\", \"texto\": \"**Como funciona o Semente Amiga?**\\nÉ o programa de fidelidade. Cadastro grátis com CPF e telefone. A cada R$ 100,00 em compras o cliente ganha 10 pontos; 100 pontos viram R$ 15,00 de desconto. E às quartas tem 10% em tudo.\\n\\n**Aceitam vale-alimentação?**\\nAceitamos VR, Alelo e Ticket. Sodexo/Pluxee ainda não.\\n\\n**Vocês fazem cesta de presente?**\\nSim, sob encomenda com 2 dias de antecedência. Cestas a partir de R$ 90,00.\"}, {\"fonte\": \"faq-clientes.md\", \"secao\": \"Perguntas frequentes dos clientes\", \"texto\": \"**Vocês entregam?**\\nSim, pelo WhatsApp. Entrega grátis acima de R$ 120,00 num raio de 5 km. Abaixo disso a taxa é R$ 8,00. Pedidos até 15h saem no mesmo dia.\\n\\n**Posso levar meu próprio pote?**\\nPode e a gente incentiva! Pesamos o pote vazio antes (tara). Quem traz pote ganha 3% de desconto.\\n\\n**Tem produto sem glúten?**\\nTemos uma prateleira separada só com produtos certificados sem glúten. Atenção: os produtos a granel ficam perto das farinhas, então **não garantimos ausência de contaminação cruzada** no granel.\\n\\n**Como funciona o Semente Amiga?**\\nÉ o programa de fidelidade. Cadastro grátis com CPF e telefone. A cada R$ 100,00 em compras o cliente ganha 10 pontos; 100 pontos viram R$ 15,00 de desconto. E às quartas tem 10% em tudo.\"}, {\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente > Como devolver o dinheiro\", \"texto\": \"- Pagou no Pix ou dinheiro: devolve no Pix.\\n- Pagou no cartão: estorno no cartão, pode levar até 2 faturas.\\n- O cliente também pode escolher **crédito na loja** (vale-compra), válido por 90 dias.\\n\\nDevolução acima de R$ 150,00 precisa de autorização da gerente (Carla) ou do dono (Seu Antônio).\"}]}"
+    }
+  ],
+  "answer": "Sim. Cliente do Semente Amiga tem **10% em todas as compras às quartas-feiras**.\n\nFontes:\n- **Manual do Caixa**, seção \"Durante o dia > Desconto\": \"Clientes do programa 'Semente Amiga' têm 10% em todas as compras às quartas-feiras.\"\n- **FAQ dos clientes**, seção \"Como funciona o Semente Amiga?\": o cadastro é grátis, com CPF e telefone, e a cada R$ 100 em compras o cliente ganha 10 pontos (100 pontos viram R$ 15 de desconto). Também está escrito que às quartas tem 10% em tudo.\n\nOs documentos não dizem se o 10% de quarta soma com outros descontos, como os 3% para quem traz pote ou os pontos. Se o cliente pedir essa combinação, confirme com a gerente Carla antes de aplicar.",
+  "verdict": {
+    "faltou": "",
+    "inventou": "",
+    "motivo": "A resposta confirma que há 10% de desconto em todas as compras às quartas para clientes do Semente Amiga, exatamente como nos fatos esperados, e os detalhes extras não os contradizem.",
+    "passou": true
+  }
+}

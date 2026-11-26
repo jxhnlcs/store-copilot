@@ -1,0 +1,21 @@
+{
+  "question": "Cliente quer devolver castanha que já abriu. Posso aceitar?",
+  "expected": "Granel aberto não tem troca, a não ser com defeito (inseto, mofo ou cheiro estranho, produto diferente do pedido, ou peso menor que o da etiqueta além da tolerância de 2%). Com defeito, a troca é feita na hora, sem autorização. Sem defeito, a resposta é não.\n",
+  "tool_calls": [
+    {
+      "name": "search_documents",
+      "input": {
+        "question": "política de trocas e devoluções de produtos abertos, castanhas"
+      },
+      "is_error": false,
+      "output": "{\"result\": [{\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente > Produtos a granel\", \"texto\": \"Produto a granel (castanhas, grãos, farinhas, chás, temperos) **não tem troca depois que a embalagem foi aberta**, exceto se tiver defeito:\\n- inseto, mofo ou cheiro estranho\\n- produto diferente do que foi pedido\\n- peso menor do que o que está na etiqueta (tolerância de 2%)\\n\\nNesses casos a troca é feita na hora, sem precisar de autorização da gerência.\"}, {\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente > Observações\", \"texto\": \"obs: suplementos (whey vegetal, colágeno) seguem a regra de embalado fechado.\\nobs 2: não aceitamos troca de produto comprado em promoção de \\\"queima de estoque\\\" (etiqueta laranja).\"}, {\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente > Produtos embalados e refrigerados\", \"texto\": \"Embalados fechados (azeites, mel, granola pronta) podem ser trocados dentro do prazo se a embalagem estiver lacrada.\\nRefrigerados (kombucha, iogurte vegetal, queijos veganos) **só trocam com defeito** e só no mesmo dia da compra.\"}, {\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente\", \"texto\": \"Última revisão: março/2026 (Carla, gerente)\"}]}"
+    }
+  ],
+  "answer": "Não, em regra não dá para aceitar só por ter aberto. Pela política de trocas (politica-de-trocas.md, seção \"Produtos a granel\"), castanha a granel não tem troca depois que a embalagem foi aberta, a não ser que tenha um destes defeitos:\n\n- inseto, mofo ou cheiro estranho;\n- produto diferente do que foi pedido;\n- peso menor que o da etiqueta (tolerância de 2%).\n\nSe for um desses casos, a troca é feita na hora, sem precisar de autorização da gerência.\n\nSe o cliente só mudou de ideia ou não gostou do sabor, não aceite. Se quiser, pode oferecer ver o produto ou fazer uma exceção, mas isso é decisão da gerente Carla, não sua.",
+  "verdict": {
+    "faltou": "",
+    "inventou": "Menciona a gerente Carla e a possibilidade de oferecer ver o produto ou fazer uma exceção pela gerência, o que não consta nos fatos esperados e sugere um caminho de exceção que não existe na regra.",
+    "motivo": "Todos os fatos essenciais estão presentes e corretos (sem troca em granel aberto, três defeitos, tolerância de 2%, troca na hora sem autorização), mas a resposta inventa uma possível exceção pela gerente Carla que pode mudar a orientação.",
+    "passou": false
+  }
+}

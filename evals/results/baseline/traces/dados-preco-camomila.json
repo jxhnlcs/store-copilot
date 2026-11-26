@@ -1,0 +1,21 @@
+{
+  "question": "Quanto custa o chá de camomila?",
+  "expected": "R$ 129,90 o quilo.",
+  "tool_calls": [
+    {
+      "name": "search_products",
+      "input": {
+        "term": "camomila"
+      },
+      "is_error": false,
+      "output": "{\"result\": [{\"id\": 11, \"nome\": \"Chá de camomila\", \"categoria\": \"chás\", \"preco\": \"R$ 129.90/kg\", \"estoque\": \"600 g\", \"estoque_minimo\": \"300 g\", \"fornecedor\": \"Ervas da Serra\"}]}"
+    }
+  ],
+  "answer": "O chá de camomila custa **R$ 129,90 por kg**, na categoria chás. Hoje há 600 g em estoque, com estoque mínimo de 300 g. O fornecedor é a Ervas da Serra.",
+  "verdict": {
+    "faltou": "",
+    "inventou": "",
+    "motivo": "A resposta informa corretamente o preço de R$ 129,90 por kg, e as informações extras (estoque, fornecedor) não contradizem os fatos esperados.",
+    "passou": true
+  }
+}

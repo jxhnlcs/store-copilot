@@ -1,0 +1,31 @@
+{
+  "question": "Quero fazer promoção do que está parado. O que entra e o que preciso avisar?",
+  "expected": "Whey vegetal (R$ 899,40 parados, sem vendas) e Páprica defumada (sem vendas) são os principais. Desconto acima de 5% precisa da gerente. Se for queima de estoque (etiqueta laranja), o produto não tem troca e o cliente precisa saber.\n",
+  "tool_calls": [
+    {
+      "name": "slow_movers",
+      "input": {
+        "days": 30,
+        "limit": 5
+      },
+      "is_error": false,
+      "output": "{\n  \"periodo\": \"2026-10-27 a 2026-11-25\",\n  \"produtos\": [\n    {\n      \"nome\": \"Páprica defumada\",\n      \"faturamento_no_periodo\": \"R$ 0.00\",\n      \"estoque\": \"800 g\",\n      \"valor_parado_em_estoque\": \"R$ 55.92\"\n    },\n    {\n      \"nome\": \"Whey vegetal 900g\",\n      \"faturamento_no_periodo\": \"R$ 0.00\",\n      \"estoque\": \"6 un\",\n      \"valor_parado_em_estoque\": \"R$ 899.40\"\n    },\n    {\n      \"nome\": \"Nozes\",\n      \"faturamento_no_periodo\": \"R$ 182.82\",\n      \"estoque\": \"900 g\",\n      \"valor_parado_em_estoque\": \"R$ 98.91\"\n    },\n    {\n      \"nome\": \"Chá de camomila\",\n      \"faturamento_no_periodo\": \"R$ 201.18\",\n      \"estoque\": \"600 g\",\n      \"valor_parado_em_estoque\": \"R$ 77.94\"\n    },\n    {\n      \"nome\": \"Farinha de arroz\",\n      \"faturamento_no_periodo\": \"R$ 229.11\",\n      \"estoque\": \"6000 g\",\n      \"valor_parado_em_estoque\": \"R$ 77.40\"\n    }\n  ]\n}"
+    },
+    {
+      "name": "search_documents",
+      "input": {
+        "question": "promoção de produtos parados, desconto, validade, política de promoções e avisos obrigatórios",
+        "k": 4
+      },
+      "is_error": false,
+      "output": "{\"result\": [{\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente > Observações\", \"texto\": \"obs: suplementos (whey vegetal, colágeno) seguem a regra de embalado fechado.\\nobs 2: não aceitamos troca de produto comprado em promoção de \\\"queima de estoque\\\" (etiqueta laranja).\"}, {\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente > Produtos a granel\", \"texto\": \"Produto a granel (castanhas, grãos, farinhas, chás, temperos) **não tem troca depois que a embalagem foi aberta**, exceto se tiver defeito:\\n- inseto, mofo ou cheiro estranho\\n- produto diferente do que foi pedido\\n- peso menor do que o que está na etiqueta (tolerância de 2%)\\n\\nNesses casos a troca é feita na hora, sem precisar de autorização da gerência.\"}, {\"fonte\": \"manual-do-caixa.md\", \"secao\": \"Manual do Caixa > Durante o dia > Desconto\", \"texto\": \"Operador de caixa pode dar até **5% de desconto**. Acima disso só com a gerente.\\nClientes do programa \\\"Semente Amiga\\\" têm 10% em todas as compras às quartas-feiras.\"}, {\"fonte\": \"faq-clientes.md\", \"secao\": \"Perguntas frequentes dos clientes\", \"texto\": \"**Vocês entregam?**\\nSim, pelo WhatsApp. Entrega grátis acima de R$ 120,00 num raio de 5 km. Abaixo disso a taxa é R$ 8,00. Pedidos até 15h saem no mesmo dia.\\n\\n**Posso levar meu próprio pote?**\\nPode e a gente incentiva! Pesamos o pote vazio antes (tara). Quem traz pote ganha 3% de desconto.\\n\\n**Tem produto sem glúten?**\\nTemos uma prateleira separada só com produtos certificados sem glúten. Atenção: os produtos a granel ficam perto das farinhas, então **não garantimos ausência de contaminação cruzada** no granel.\\n\\n**Como funciona o Semente Amiga?**\\nÉ o programa de fidelidade. Cadastro grátis com CPF e telefone. A cada R$ 100,00 em compras o cliente ganha 10 pontos; 100 pontos viram R$ 15,00 de desconto. E às quartas tem 10% em tudo.\"}]}"
+    }
+  ],
+  "answer": "Pelos dados dos últimos 30 dias (27/10 a 25/11/2026), estes são os itens parados:\n\n| Produto | Vendas no período | Estoque | Valor parado |\n|---|---|---|---|\n| Whey vegetal 900g | R$ 0,00 | 6 un | R$ 899,40 |\n| Páprica defumada | R$ 0,00 | 800 g | R$ 55,92 |\n| Nozes | R$ 182,82 | 900 g | R$ 98,91 |\n| Chá de camomila | R$ 201,18 | 600 g | R$ 77,94 |\n| Farinha de arroz | R$ 229,11 | 6000 g | R$ 77,40 |\n\nO whey é o maior problema: R$ 899,40 parados e nenhuma venda no mês.\n\n**O que você precisa avisar ou checar**\n\n1. **Desconto no caixa:** o operador pode dar até 5%. Acima disso, só com a gerente (Manual do Caixa › Durante o dia › Desconto). Se a promoção for mais forte que isso, combine com a gerente antes de colocar a etiqueta.\n\n2. **Queima de estoque (etiqueta laranja):** a Política de Trocas (Observações, obs. 2) diz que não se aceita troca de produto comprado em promoção de queima de estoque. Avise o cliente na hora e, se possível, na própria etiqueta.\n\n3. **Granel (nozes, camomila, farinha de arroz, páprica):** pela Política de Trocas (Produtos a granel), depois que a embalagem é aberta não há troca, salvo defeito (inseto, mofo, cheiro estranho, produto errado ou peso 2% abaixo). Vale lembrar isso ao cliente.\n\n4. **Whey vegetal:** segue a regra de embalado fechado (Política de Trocas, Observações, obs. 1). Confira essa regra com a gerente antes de anunciar.\n\n5. **Farinha de arroz:** o FAQ de clientes diz que o granel fica perto das farinhas e que não há garantia de ausência de contaminação cruzada. Se a farinha de arroz for para um cliente celíaco, avise.\n\n6. **Semente Amiga:** às quartas os cadastrados ganham 10%. Os documentos não dizem se esse desconto soma com a promoção. Confirme com a gerente antes de anunciar combinações.\n\n**O que não encontrei nos documentos:** não há um procedimento escrito para promoção de produto parado, como validade da oferta, sinalização obrigatória ou aprovação formal. Confirme isso com a gerente antes de montar a promoção.\n\nSe quiser, eu cruzo esses itens com a reposição (`low_stock`) para não promover algo que já está acabando.",
+  "verdict": {
+    "faltou": "",
+    "inventou": "",
+    "motivo": "A resposta traz Whey vegetal (R$ 899,40 parado) e Páprica defumada sem vendas, o limite de 5% de desconto com aprovação da gerente e a ausência de troca na queima de estoque com aviso ao cliente; os extras não contradizem os fatos esperados.",
+    "passou": true
+  }
+}

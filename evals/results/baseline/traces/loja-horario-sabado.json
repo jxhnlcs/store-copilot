@@ -1,0 +1,21 @@
+{
+  "question": "Que horas a loja fecha no sábado? E domingo abre?",
+  "expected": "Sábado fecha às 14h (abre às 8h). Domingo a loja fica fechada.",
+  "tool_calls": [
+    {
+      "name": "search_documents",
+      "input": {
+        "question": "horário de funcionamento sábado domingo abertura fechamento"
+      },
+      "is_error": false,
+      "output": "{\"result\": [{\"fonte\": \"manual-do-caixa.md\", \"secao\": \"Manual do Caixa > Fechamento\", \"texto\": \"1. Contar o dinheiro da gaveta, sem o fundo de troco.\\n2. Botão \\\"Fechar caixa\\\", digitar o valor contado.\\n3. Se a diferença for maior que R$ 10,00, anotar no caderno de ocorrências e avisar a gerente.\\n4. Imprimir o relatório Z e grampear com os comprovantes de sangria.\\n\\nHorário: a loja abre às 8h e fecha às 19h (sábado até 14h). Domingo fechado.\"}, {\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente > Produtos embalados e refrigerados\", \"texto\": \"Embalados fechados (azeites, mel, granola pronta) podem ser trocados dentro do prazo se a embalagem estiver lacrada.\\nRefrigerados (kombucha, iogurte vegetal, queijos veganos) **só trocam com defeito** e só no mesmo dia da compra.\"}, {\"fonte\": \"faq-clientes.md\", \"secao\": \"Perguntas frequentes dos clientes\", \"texto\": \"**Como funciona o Semente Amiga?**\\nÉ o programa de fidelidade. Cadastro grátis com CPF e telefone. A cada R$ 100,00 em compras o cliente ganha 10 pontos; 100 pontos viram R$ 15,00 de desconto. E às quartas tem 10% em tudo.\\n\\n**Aceitam vale-alimentação?**\\nAceitamos VR, Alelo e Ticket. Sodexo/Pluxee ainda não.\\n\\n**Vocês fazem cesta de presente?**\\nSim, sob encomenda com 2 dias de antecedência. Cestas a partir de R$ 90,00.\"}, {\"fonte\": \"manual-do-caixa.md\", \"secao\": \"Manual do Caixa > Abertura do caixa\", \"texto\": \"1. Conferir o fundo de troco: deve ter **R$ 200,00** (notas de 2, 5, 10 e moedas).\\n2. Abrir o caixa no sistema (botão \\\"Abrir caixa\\\") e digitar o valor conferido.\\n3. Ligar a balança e fazer a tara com o pote vazio.\\n4. Testar a maquininha com uma venda de R$ 0,01 só se ela tiver sido trocada.\"}]}"
+    }
+  ],
+  "answer": "**Sábado:** a loja fecha às 14h. Está no Manual do Caixa, seção \"Manual do Caixa > Fechamento\".\n\n**Domingo:** a loja fica fechada, então não abre. Mesma fonte.\n\nO manual não diz a que horas a loja abre no sábado. Ele só diz que a abertura geral é às 8h. Se o cliente perguntar, confirme com a gerente.",
+  "verdict": {
+    "faltou": "",
+    "inventou": "",
+    "motivo": "A resposta traz sábado fecha às 14h e domingo fechado; a abertura às 8h é bônus e aparece de forma ambígua, sem contradizer os fatos essenciais.",
+    "passou": true
+  }
+}

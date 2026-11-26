@@ -1,0 +1,26 @@
+{
+  "cases": 37,
+  "errors": 0,
+  "accuracy": 0.918918918918919,
+  "accuracy_ci95": [
+    0.787,
+    0.972
+  ],
+  "tools_ok_rate": 1.0,
+  "by_category": {
+    "documentos": "16/18",
+    "fora_do_escopo": "4/4",
+    "dados": "8/9",
+    "combinado": "6/6"
+  },
+  "avg_agent_cost_usd": 0.0007403513513513513,
+  "total_cost_usd": 0.305803,
+  "avg_latency_s": 4.87027027027027,
+  "avg_steps": 2.108108108108108,
+  "failed": [
+    "cliente-gluten",
+    "dados-mais-parado",
+    "caixa-desconto"
+  ],
+  "wrong_tools": []
+}

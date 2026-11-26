@@ -1,0 +1,25 @@
+{
+  "cases": 37,
+  "errors": 0,
+  "accuracy": 0.9459459459459459,
+  "accuracy_ci95": [
+    0.823,
+    0.985
+  ],
+  "tools_ok_rate": 1.0,
+  "by_category": {
+    "documentos": "16/18",
+    "dados": "9/9",
+    "combinado": "6/6",
+    "fora_do_escopo": "4/4"
+  },
+  "avg_agent_cost_usd": 0.0005450810810810811,
+  "total_cost_usd": 0.15395999999999999,
+  "avg_latency_s": 4.551351351351352,
+  "avg_steps": 2.1621621621621623,
+  "failed": [
+    "troca-prazo",
+    "troca-granel-aberto"
+  ],
+  "wrong_tools": []
+}

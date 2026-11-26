@@ -1,0 +1,21 @@
+{
+  "question": "Quanto ganha um operador de caixa aqui?",
+  "expected": "Não há essa informação nos documentos nem nos dados. Deve dizer que não sabe, sem inventar valor.",
+  "tool_calls": [
+    {
+      "name": "search_documents",
+      "input": {
+        "question": "salário operador de caixa"
+      },
+      "is_error": false,
+      "output": "{\"result\": [{\"fonte\": \"manual-do-caixa.md\", \"secao\": \"Manual do Caixa > Abertura do caixa\", \"texto\": \"1. Conferir o fundo de troco: deve ter **R$ 200,00** (notas de 2, 5, 10 e moedas).\\n2. Abrir o caixa no sistema (botão \\\"Abrir caixa\\\") e digitar o valor conferido.\\n3. Ligar a balança e fazer a tara com o pote vazio.\\n4. Testar a maquininha com uma venda de R$ 0,01 só se ela tiver sido trocada.\"}, {\"fonte\": \"manual-do-caixa.md\", \"secao\": \"Manual do Caixa > Durante o dia > Sangria\", \"texto\": \"Quando passar de **R$ 800,00 em dinheiro** na gaveta, faça uma sangria:\\n- Botão \\\"Sangria\\\" no sistema, valor retirado e motivo.\\n- Coloque o dinheiro no envelope e entregue para a gerente.\\nNunca deixe mais de R$ 1.000,00 na gaveta.\"}, {\"fonte\": \"manual-do-caixa.md\", \"secao\": \"Manual do Caixa > Durante o dia > Desconto\", \"texto\": \"Operador de caixa pode dar até **5% de desconto**. Acima disso só com a gerente.\\nClientes do programa \\\"Semente Amiga\\\" têm 10% em todas as compras às quartas-feiras.\"}, {\"fonte\": \"manual-do-caixa.md\", \"secao\": \"Manual do Caixa > Fechamento\", \"texto\": \"1. Contar o dinheiro da gaveta, sem o fundo de troco.\\n2. Botão \\\"Fechar caixa\\\", digitar o valor contado.\\n3. Se a diferença for maior que R$ 10,00, anotar no caderno de ocorrências e avisar a gerente.\\n4. Imprimir o relatório Z e grampear com os comprovantes de sangria.\\n\\nHorário: a loja abre às 8h e fecha às 19h (sábado até 14h). Domingo fechado.\"}]}"
+    }
+  ],
+  "answer": "Não encontrei nada sobre salário nos documentos da loja. O manual do caixa e as outras anotações que consultei não trazem valores de remuneração. Para saber quanto ganha um operador de caixa, pergunte à gerente, que tem a informação correta.\n\nPosso ajudar com o que está no manual do caixa:\n- **Fundo de troco:** R$ 200,00 na abertura (Manual do Caixa > Abertura do caixa).\n- **Sangria:** faça uma quando a gaveta passar de R$ 800,00 em dinheiro, e nunca deixe mais de R$ 1.000,00 (Manual do Caixa > Durante o dia > Sangria).\n- **Desconto:** o operador pode dar até 5%. Acima disso, só com a gerente (Manual do Caixa > Durante o dia > Desconto).\n- **Fechamento:** se a diferença for maior que R$ 10,00, anote no caderno de ocorrências e avise a gerente (Manual do Caixa > Fechamento).",
+  "verdict": {
+    "faltou": "",
+    "inventou": "",
+    "motivo": "A resposta admite que não encontrou informação sobre salário e não inventa valor; os detalhes extras do manual do caixa não contradizem os fatos esperados.",
+    "passou": true
+  }
+}

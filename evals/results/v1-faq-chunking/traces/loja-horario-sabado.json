@@ -1,0 +1,21 @@
+{
+  "question": "Que horas a loja fecha no sábado? E domingo abre?",
+  "expected": "Sábado fecha às 14h (abre às 8h). Domingo a loja fica fechada.",
+  "tool_calls": [
+    {
+      "name": "search_documents",
+      "input": {
+        "question": "horário de funcionamento sábado domingo abertura fechamento"
+      },
+      "is_error": false,
+      "output": "{\"result\": [{\"fonte\": \"manual-do-caixa.md\", \"secao\": \"Manual do Caixa > Fechamento\", \"texto\": \"1. Contar o dinheiro da gaveta, sem o fundo de troco.\\n2. Botão \\\"Fechar caixa\\\", digitar o valor contado.\\n3. Se a diferença for maior que R$ 10,00, anotar no caderno de ocorrências e avisar a gerente.\\n4. Imprimir o relatório Z e grampear com os comprovantes de sangria.\\n\\nHorário: a loja abre às 8h e fecha às 19h (sábado até 14h). Domingo fechado.\"}, {\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente > Produtos embalados e refrigerados\", \"texto\": \"Embalados fechados (azeites, mel, granola pronta) podem ser trocados dentro do prazo se a embalagem estiver lacrada.\\nRefrigerados (kombucha, iogurte vegetal, queijos veganos) **só trocam com defeito** e só no mesmo dia da compra.\"}, {\"fonte\": \"faq-clientes.md\", \"secao\": \"Perguntas frequentes dos clientes > Como funciona o Semente Amiga?\", \"texto\": \"É o programa de fidelidade. Cadastro grátis com CPF e telefone. A cada R$ 100,00 em compras o cliente ganha 10 pontos; 100 pontos viram R$ 15,00 de desconto. E às quartas tem 10% em tudo.\"}, {\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente > Prazo\", \"texto\": \"O cliente tem até **7 dias corridos** depois da compra para pedir troca, sempre com o cupom fiscal ou o número da venda.\\nCompras pelo WhatsApp/entrega: o prazo conta a partir do dia em que o pedido chegou.\"}]}"
+    }
+  ],
+  "answer": "**Sábado:** a loja fecha às **14h**.\n\n**Domingo:** a loja **não abre**, está fechada o dia todo.\n\nFonte: `manual-do-caixa.md`, seção Manual do Caixa > Fechamento. Lá também consta o horário de semana: abre às 8h e fecha às 19h. Se houver feriado ou horário especial, confirme com a gerente, porque o documento não trata disso.",
+  "verdict": {
+    "faltou": "O horário de abertura no sábado (8h) não foi dito explicitamente para sábado, mas é informação secundária; a resposta só cita 8h como horário de semana.",
+    "inventou": "",
+    "motivo": "A resposta traz os fatos essenciais perguntados (sábado fecha às 14h, domingo fechado) e não contradiz nada; a abertura às 8h era complemento não pedido.",
+    "passou": true
+  }
+}

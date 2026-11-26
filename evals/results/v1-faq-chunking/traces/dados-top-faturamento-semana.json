@@ -1,0 +1,23 @@
+{
+  "question": "Qual produto mais faturou nos últimos 7 dias?",
+  "expected": "Castanha de caju, com R$ 758,68 (período de 19 a 25/11/2026).",
+  "tool_calls": [
+    {
+      "name": "top_sellers",
+      "input": {
+        "days": 7,
+        "limit": 5,
+        "order_by": "faturamento"
+      },
+      "is_error": false,
+      "output": "{\n  \"periodo\": \"2026-11-19 a 2026-11-25\",\n  \"produtos\": [\n    {\n      \"nome\": \"Castanha de caju\",\n      \"quantidade\": \"8.44 kg\",\n      \"faturamento\": \"R$ 758.68\"\n    },\n    {\n      \"nome\": \"Kombucha gengibre 300ml\",\n      \"quantidade\": \"36 un\",\n      \"faturamento\": \"R$ 536.40\"\n    },\n    {\n      \"nome\": \"Granola artesanal\",\n      \"quantidade\": \"21 un\",\n      \"faturamento\": \"R$ 522.90\"\n    },\n    {\n      \"nome\": \"Mel silvestre 500g\",\n      \"quantidade\": \"9 un\",\n      \"faturamento\": \"R$ 350.10\"\n    },\n    {\n      \"nome\": \"Azeite extravirgem 500ml\",\n      \"quantidade\": \"6 un\",\n      \"faturamento\": \"R$ 329.40\"\n    }\n  ]\n}"
+    }
+  ],
+  "answer": "O produto que mais faturou nos últimos 7 dias foi a **Castanha de caju**, com **R$ 758,68** em vendas de 8,44 kg.\n\nPeríodo: 19 a 25/11/2026 (fonte: ferramenta de vendas, ranking por faturamento).\n\nLogo atrás vieram a Kombucha gengibre 300ml (R$ 536,40; 36 un) e a Granola artesanal (R$ 522,90; 21 un).",
+  "verdict": {
+    "faltou": "",
+    "inventou": "",
+    "motivo": "A resposta traz Castanha de caju, R$ 758,68 e o período 19 a 25/11/2026, conforme os fatos esperados; os detalhes extras não contradizem nada.",
+    "passou": true
+  }
+}

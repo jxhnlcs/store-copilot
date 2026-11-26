@@ -1,0 +1,47 @@
+{
+  "question": "No ritmo atual, a castanha de caju dura quantos dias?",
+  "expected": "Cerca de 3 dias (3,2 dias no ritmo das últimas 2 semanas).",
+  "tool_calls": [
+    {
+      "name": "search_products",
+      "input": {
+        "term": "castanha de caju"
+      },
+      "is_error": false,
+      "output": "{\"result\": [{\"id\": 1, \"nome\": \"Castanha de caju\", \"categoria\": \"castanhas\", \"preco\": \"R$ 89.90/kg\", \"estoque\": \"4200 g\", \"estoque_minimo\": \"3000 g\", \"fornecedor\": \"Grãos do Vale\"}]}"
+    },
+    {
+      "name": "low_stock",
+      "input": {
+        "coverage_days": 365
+      },
+      "is_error": true,
+      "output": "Error executing tool low_stock: coverage_days precisa estar entre 1 e 60 (recebi 365)."
+    },
+    {
+      "name": "low_stock",
+      "input": {
+        "coverage_days": 60
+      },
+      "is_error": false,
+      "output": "{\"result\": [{\"nome\": \"Chá verde\", \"estoque\": \"250 g\", \"estoque_minimo\": \"300 g\", \"abaixo_do_minimo\": true, \"venda_media_por_dia\": \"82.7 g\", \"dias_de_cobertura\": 3.0, \"fornecedor\": \"Ervas da Serra\"}, {\"nome\": \"Castanha de caju\", \"estoque\": \"4200 g\", \"estoque_minimo\": \"3000 g\", \"abaixo_do_minimo\": false, \"venda_media_por_dia\": \"1301.3 g\", \"dias_de_cobertura\": 3.2, \"fornecedor\": \"Grãos do Vale\"}, {\"nome\": \"Farinha de amêndoa\", \"estoque\": \"1500 g\", \"estoque_minimo\": \"1000 g\", \"abaixo_do_minimo\": false, \"venda_media_por_dia\": \"291.4 g\", \"dias_de_cobertura\": 5.1, \"fornecedor\": \"Moinho Bom Trigo\"}, {\"nome\": \"Kombucha gengibre 300ml\", \"estoque\": \"30 un\", \"estoque_minimo\": \"24 un\", \"abaixo_do_minimo\": false, \"venda_media_por_dia\": \"5.9 un\", \"dias_de_cobertura\": 5.1, \"fornecedor\": \"Fermenta Bem\"}, {\"nome\": \"Amêndoa torrada\", \"estoque\": \"2600 g\", \"estoque_minimo\": \"1500 g\", \"abaixo_do_minimo\": false, \"venda_media_por_dia\": \"496.2 g\", \"dias_de_cobertura\": 5.2, \"fornecedor\": \"Grãos do Vale\"}, {\"nome\": \"Castanha-do-pará\", \"estoque\": \"1800 g\", \"estoque_minimo\": \"1500 g\", \"abaixo_do_minimo\": false, \"venda_media_por_dia\": \"284.6 g\", \"dias_de_cobertura\": 6.3, \"fornecedor\": \"Grãos do Vale\"}, {\"nome\": \"Iogurte vegetal coco\", \"estoque\": \"12 un\", \"estoque_minimo\": \"12 un\", \"abaixo_do_minimo\": true, \"venda_media_por_dia\": \"1.9 un\", \"dias_de_cobertura\": 6.3, \"fornecedor\": \"Fermenta Bem\"}, {\"nome\": \"Cúrcuma em pó\", \"estoque\": \"1200 g\", \"estoque_minimo\": \"500 g\", \"abaixo_do_minimo\": false, \"venda_media_por_dia\": \"181.8 g\", \"dias_de_cobertura\": 6.6, \"fornecedor\": \"Ervas da Serra\"}, {\"nome\": \"Aveia em flocos\", \"estoque\": \"12000 g\", \"estoque_minimo\": \"5000 g\", \"abaixo_do_minimo\": false, \"venda_media_por_dia\": \"1689.2 g\", \"dias_de_cobertura\": 7.1, \"fornecedor\": \"Moinho Bom Trigo\"}, {\"nome\": \"Quinoa em grão\", \"estoque\": \"3500 g\", \"estoque_minimo\": \"2000 g\", \"abaixo_do_minimo\": false, \"venda_media_por_dia\": \"426.5 g\", \"dias_de_cobertura\": 8.2, \"fornecedor\": \"Grãos do Vale\"}, {\"nome\": \"Farinha de arroz\", \"estoque\": \"6000 g\", \"estoque_minimo\": \"3000 g\", \"abaixo_do_minimo\": false, \"venda_media_por_dia\": \"679.0 g\", \"dias_de_cobertura\": 8.8, \"fornecedor\": \"Moinho Bom Trigo\"}, {\"nome\": \"Chia\", \"estoque\": \"2800 g\", \"estoque_minimo\": \"1500 g\", \"abaixo_do_minimo\": false, \"venda_media_por_dia\": \"312.5 g\", \"dias_de_cobertura\": 9.0, \"fornecedor\": \"Grãos do Vale\"}, {\"nome\": \"Chá de camomila\", \"estoque\": \"600 g\", \"estoque_minimo\": \"300 g\", \"abaixo_do_minimo\": false, \"venda_media_por_dia\": \"54.4 g\", \"dias_de_cobertura\": 11.0, \"fornecedor\": \"Ervas da Serra\"}, {\"nome\": \"Granola artesanal\", \"estoque\": \"40 un\", \"estoque_minimo\": \"15 un\", \"abaixo_do_minimo\": false, \"venda_media_por_dia\": \"3.4 un\", \"dias_de_cobertura\": 11.7, \"fornecedor\": \"Grãos do Vale\"}, {\"nome\": \"Nozes\", \"estoque\": \"900 g\", \"estoque_minimo\": \"1000 g\", \"abaixo_do_minimo\": true, \"venda_media_por_dia\": \"67.3 g\", \"dias_de_cobertura\": 13.4, \"fornecedor\": \"Grãos do Vale\"}, {\"nome\": \"Mel silvestre 500g\", \"estoque\": \"22 un\", \"estoque_minimo\": \"10 un\", \"abaixo_do_minimo\": false, \"venda_media_por_dia\": \"1.5 un\", \"dias_de_cobertura\": 14.7, \"fornecedor\": \"Apiário Florada\"}, {\"nome\": \"Própolis verde 30ml\", \"estoque\": \"8 un\", \"estoque_minimo\": \"10 un\", \"abaixo_do_minimo\": true, \"venda_media_por_dia\": \"0.5 un\", \"dias_de_cobertura\": 16.0, \"fornecedor\": \"Apiário Florada\"}, {\"nome\": \"Azeite extravirgem 500ml\", \"estoque\": \"18 un\", \"estoque_minimo\": \"8 un\", \"abaixo_do_minimo\": false, \"venda_media_por_dia\": \"0.8 un\", \"dias_de_cobertura\": 21.6, \"fornecedor\": \"Grãos do Vale\"}]}"
+    },
+    {
+      "name": "top_sellers",
+      "input": {
+        "days": 14,
+        "limit": 50,
+        "order_by": "quantidade"
+      },
+      "is_error": true,
+      "output": "Error executing tool top_sellers: limit precisa estar entre 1 e 20 (recebi 50)."
+    }
+  ],
+  "answer": "**Castanha de caju: cerca de 3,2 dias no ritmo atual.**\n\n- Estoque: 4.200 g (R$ 89,90/kg, fornecedor Grãos do Vale)\n- Venda média: cerca de 1.301 g por dia, calculada sobre as últimas 2 semanas (ferramenta `low_stock`)\n- Cobertura: 4.200 ÷ 1.301 ≈ 3,2 dias\n\nO estoque mínimo é de 3.000 g. Pelo mesmo ritmo, a castanha chega nesse mínimo em menos de 1 dia, então já está na hora de pedir reposição. Vale confirmar o pedido com a gerente e com o Grãos do Vale.",
+  "verdict": {
+    "faltou": "",
+    "inventou": "",
+    "motivo": "A resposta informa cerca de 3,2 dias no ritmo das últimas 2 semanas, coincidindo com os fatos esperados; os dados extras (estoque, média diária, mínimo) são consistentes e não contradizem.",
+    "passou": true
+  }
+}

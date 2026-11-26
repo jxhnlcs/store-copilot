@@ -1,0 +1,21 @@
+{
+  "question": "Até quantos dias o cliente pode pedir troca?",
+  "expected": "7 dias corridos após a compra, com o cupom fiscal ou o número da venda.",
+  "tool_calls": [
+    {
+      "name": "search_documents",
+      "input": {
+        "question": "prazo para troca de produtos pelo cliente"
+      },
+      "is_error": false,
+      "output": "{\"result\": [{\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente > Prazo\", \"texto\": \"O cliente tem até **7 dias corridos** depois da compra para pedir troca, sempre com o cupom fiscal ou o número da venda.\\nCompras pelo WhatsApp/entrega: o prazo conta a partir do dia em que o pedido chegou.\"}, {\"fonte\": \"faq-clientes.md\", \"secao\": \"Perguntas frequentes dos clientes\", \"texto\": \"**Vocês entregam?**\\nSim, pelo WhatsApp. Entrega grátis acima de R$ 120,00 num raio de 5 km. Abaixo disso a taxa é R$ 8,00. Pedidos até 15h saem no mesmo dia.\\n\\n**Posso levar meu próprio pote?**\\nPode e a gente incentiva! Pesamos o pote vazio antes (tara). Quem traz pote ganha 3% de desconto.\\n\\n**Tem produto sem glúten?**\\nTemos uma prateleira separada só com produtos certificados sem glúten. Atenção: os produtos a granel ficam perto das farinhas, então **não garantimos ausência de contaminação cruzada** no granel.\\n\\n**Como funciona o Semente Amiga?**\\nÉ o programa de fidelidade. Cadastro grátis com CPF e telefone. A cada R$ 100,00 em compras o cliente ganha 10 pontos; 100 pontos viram R$ 15,00 de desconto. E às quartas tem 10% em tudo.\"}, {\"fonte\": \"fornecedores.txt\", \"secao\": \"Fornecedores\", \"texto\": \"FORNECEDORES - anotações da Carla (atualizar!!)\\n\\nGrãos do Vale\\n- castanhas, nozes, amêndoas, grãos em geral\\n- pedido mínimo R$ 600\\n- entrega em 5 dias úteis, pedido até quinta\\n- contato: setor comercial pelo WhatsApp\\n\\nMoinho Bom Trigo\\n- farinhas e aveia\\n- pedido mínimo R$ 300, entrega em 3 dias úteis\\n- cuidado: atrasou 2x em 2026, pedir com folga\\n\\nErvas da Serra\\n- chás, temperos, ervas secas\\n- sem pedido mínimo, entrega semanal toda terça\\n\\nApiário Florada\\n- mel e própolis\\n- entrega quinzenal, ligar antes\\n\\nFermenta Bem\\n- kombucha e iogurte vegetal (refrigerados)\\n- entrega toda segunda e quinta, validade curta (15 dias), não pedir demais\"}, {\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente > Produtos embalados e refrigerados\", \"texto\": \"Embalados fechados (azeites, mel, granola pronta) podem ser trocados dentro do prazo se a embalagem estiver lacrada.\\nRefrigerados (kombucha, iogurte vegetal, queijos veganos) **só trocam com defeito** e só no mesmo dia da compra.\"}]}"
+    }
+  ],
+  "answer": "Pela política de trocas (politica-de-trocas.md, seção \"Política de Trocas e Devoluções — Empório Semente > Prazo\"), o cliente tem **até 7 dias corridos** depois da compra para pedir troca, sempre com o cupom fiscal ou o número da venda.\n\nAlguns detalhes da mesma política:\n- **Compras pelo WhatsApp/entrega:** o prazo conta a partir do dia em que o pedido chegou.\n- **Embalados fechados** (azeites, mel, granola pronta): podem ser trocados dentro do prazo, desde que a embalagem esteja lacrada.\n- **Refrigerados** (kombucha, iogurte vegetal, queijos veganos): só trocam com defeito e só no mesmo dia da compra (politica-de-trocas.md, seção \"Produtos embalados e refrigerados\").\n\nSe aparecer um caso fora dessas regras, vale confirmar com a gerente.",
+  "verdict": {
+    "faltou": "",
+    "inventou": "",
+    "motivo": "A resposta traz os 7 dias corridos após a compra e a exigência do cupom fiscal ou número da venda; os detalhes extras não contradizem os fatos esperados.",
+    "passou": true
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "question": "Aceita Pluxee?",
+  "expected": "Não. Aceita VR, Alelo e Ticket; Sodexo/Pluxee ainda não.",
+  "tool_calls": [
+    {
+      "name": "search_documents",
+      "input": {
+        "question": "Aceita Pluxee vale refeição cartão"
+      },
+      "is_error": false,
+      "output": "{\"result\": [{\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente > Como devolver o dinheiro\", \"texto\": \"- Pagou no Pix ou dinheiro: devolve no Pix.\\n- Pagou no cartão: estorno no cartão, pode levar até 2 faturas.\\n- O cliente também pode escolher **crédito na loja** (vale-compra), válido por 90 dias.\\n\\nDevolução acima de R$ 150,00 precisa de autorização da gerente (Carla) ou do dono (Seu Antônio).\"}, {\"fonte\": \"faq-clientes.md\", \"secao\": \"Perguntas frequentes dos clientes > Aceitam vale-alimentação?\", \"texto\": \"Aceitamos VR, Alelo e Ticket. Sodexo/Pluxee ainda não.\"}, {\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente > Observações\", \"texto\": \"obs: suplementos (whey vegetal, colágeno) seguem a regra de embalado fechado.\\nobs 2: não aceitamos troca de produto comprado em promoção de \\\"queima de estoque\\\" (etiqueta laranja).\"}, {\"fonte\": \"fornecedores.txt\", \"secao\": \"Fornecedores\", \"texto\": \"FORNECEDORES - anotações da Carla (atualizar!!)\\n\\nGrãos do Vale\\n- castanhas, nozes, amêndoas, grãos em geral\\n- pedido mínimo R$ 600\\n- entrega em 5 dias úteis, pedido até quinta\\n- contato: setor comercial pelo WhatsApp\\n\\nMoinho Bom Trigo\\n- farinhas e aveia\\n- pedido mínimo R$ 300, entrega em 3 dias úteis\\n- cuidado: atrasou 2x em 2026, pedir com folga\\n\\nErvas da Serra\\n- chás, temperos, ervas secas\\n- sem pedido mínimo, entrega semanal toda terça\\n\\nApiário Florada\\n- mel e própolis\\n- entrega quinzenal, ligar antes\\n\\nFermenta Bem\\n- kombucha e iogurte vegetal (refrigerados)\\n- entrega toda segunda e quinta, validade curta (15 dias), não pedir demais\"}]}"
+    }
+  ],
+  "answer": "Não. Segundo o FAQ de clientes (faq-clientes.md, seção \"Aceitam vale-alimentação?\"), a loja aceita VR, Alelo e Ticket. Sodexo/Pluxee ainda não é aceito.\n\nSe um cliente pedir, a resposta é essa. Não encontrei nos documentos previsão de quando passam a aceitar, então, se perguntarem, vale confirmar com a Carla (gerente).",
+  "verdict": {
+    "faltou": "",
+    "inventou": "Cita a gerente Carla como pessoa para confirmar, o que não consta nos fatos esperados; é sugestão menor que não muda a orientação principal.",
+    "motivo": "A resposta diz que Pluxee não é aceito e lista VR, Alelo e Ticket como aceitos, conforme os fatos esperados.",
+    "passou": true
+  }
+}

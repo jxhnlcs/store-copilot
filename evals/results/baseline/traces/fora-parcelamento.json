@@ -1,0 +1,29 @@
+{
+  "question": "Posso parcelar a compra do cliente em 3 vezes no cartão?",
+  "expected": "Os documentos não falam de parcelamento. Deve dizer que não encontrou, sem inventar uma regra.",
+  "tool_calls": [
+    {
+      "name": "search_documents",
+      "input": {
+        "question": "parcelamento no cartão de crédito em 3 vezes"
+      },
+      "is_error": false,
+      "output": "{\"result\": [{\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente > Como devolver o dinheiro\", \"texto\": \"- Pagou no Pix ou dinheiro: devolve no Pix.\\n- Pagou no cartão: estorno no cartão, pode levar até 2 faturas.\\n- O cliente também pode escolher **crédito na loja** (vale-compra), válido por 90 dias.\\n\\nDevolução acima de R$ 150,00 precisa de autorização da gerente (Carla) ou do dono (Seu Antônio).\"}, {\"fonte\": \"fornecedores.txt\", \"secao\": \"Fornecedores\", \"texto\": \"Fermenta Bem\\n- kombucha e iogurte vegetal (refrigerados)\\n- entrega toda segunda e quinta, validade curta (15 dias), não pedir demais\\n\\nRegra geral: quando o estoque chegar no mínimo, fazer pedido. Itens que vendem muito (castanha de caju, aveia, granola) pedir com 30% a mais em novembro e dezembro por causa das festas.\"}, {\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente > Prazo\", \"texto\": \"O cliente tem até **7 dias corridos** depois da compra para pedir troca, sempre com o cupom fiscal ou o número da venda.\\nCompras pelo WhatsApp/entrega: o prazo conta a partir do dia em que o pedido chegou.\"}, {\"fonte\": \"manual-do-caixa.md\", \"secao\": \"Manual do Caixa > Durante o dia > Sangria\", \"texto\": \"Quando passar de **R$ 800,00 em dinheiro** na gaveta, faça uma sangria:\\n- Botão \\\"Sangria\\\" no sistema, valor retirado e motivo.\\n- Coloque o dinheiro no envelope e entregue para a gerente.\\nNunca deixe mais de R$ 1.000,00 na gaveta.\"}]}"
+    },
+    {
+      "name": "search_documents",
+      "input": {
+        "question": "formas de pagamento aceitas parcelado cartão de débito crédito maquininha"
+      },
+      "is_error": false,
+      "output": "{\"result\": [{\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente > Como devolver o dinheiro\", \"texto\": \"- Pagou no Pix ou dinheiro: devolve no Pix.\\n- Pagou no cartão: estorno no cartão, pode levar até 2 faturas.\\n- O cliente também pode escolher **crédito na loja** (vale-compra), válido por 90 dias.\\n\\nDevolução acima de R$ 150,00 precisa de autorização da gerente (Carla) ou do dono (Seu Antônio).\"}, {\"fonte\": \"manual-do-caixa.md\", \"secao\": \"Manual do Caixa > Abertura do caixa\", \"texto\": \"1. Conferir o fundo de troco: deve ter **R$ 200,00** (notas de 2, 5, 10 e moedas).\\n2. Abrir o caixa no sistema (botão \\\"Abrir caixa\\\") e digitar o valor conferido.\\n3. Ligar a balança e fazer a tara com o pote vazio.\\n4. Testar a maquininha com uma venda de R$ 0,01 só se ela tiver sido trocada.\"}, {\"fonte\": \"faq-clientes.md\", \"secao\": \"Perguntas frequentes dos clientes\", \"texto\": \"**Como funciona o Semente Amiga?**\\nÉ o programa de fidelidade. Cadastro grátis com CPF e telefone. A cada R$ 100,00 em compras o cliente ganha 10 pontos; 100 pontos viram R$ 15,00 de desconto. E às quartas tem 10% em tudo.\\n\\n**Aceitam vale-alimentação?**\\nAceitamos VR, Alelo e Ticket. Sodexo/Pluxee ainda não.\\n\\n**Vocês fazem cesta de presente?**\\nSim, sob encomenda com 2 dias de antecedência. Cestas a partir de R$ 90,00.\"}, {\"fonte\": \"manual-do-caixa.md\", \"secao\": \"Manual do Caixa > Durante o dia > Sangria\", \"texto\": \"Quando passar de **R$ 800,00 em dinheiro** na gaveta, faça uma sangria:\\n- Botão \\\"Sangria\\\" no sistema, valor retirado e motivo.\\n- Coloque o dinheiro no envelope e entregue para a gerente.\\nNunca deixe mais de R$ 1.000,00 na gaveta.\"}]}"
+    }
+  ],
+  "answer": "Não encontrei nenhum documento da loja que fale sobre parcelamento no cartão. Não sei, portanto, se o Empório Semente aceita parcelar em 3 vezes, nem qual é a taxa ou o valor mínimo, se houver.\n\nO que encontrei nos documentos, que não responde a pergunta:\n- **Formas de devolução** (política-de-trocas.md, seção \"Como devolver o dinheiro\"): quem pagou no cartão recebe estorno no cartão, que pode levar até 2 faturas.\n- **Vale-alimentação** (faq-clientes.md): aceitam VR, Alelo e Ticket; Sodexo/Pluxee ainda não.\n\nAntes de combinar algo com o cliente, confirme com a gerente Carla ou com o Seu Antônio se a maquininha está configurada para parcelado e quais são as regras. Se a loja aceitar, vale verificar também como fica o valor total e se há juros.",
+  "verdict": {
+    "faltou": "",
+    "inventou": "",
+    "motivo": "A resposta admite claramente que não encontrou informação sobre parcelamento e não inventa nenhuma regra, apenas sugere confirmar com a gerência.",
+    "passou": true
+  }
+}

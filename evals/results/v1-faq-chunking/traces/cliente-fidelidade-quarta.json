@@ -1,0 +1,22 @@
+{
+  "question": "Cliente do Semente Amiga tem desconto na quarta?",
+  "expected": "Sim, 10% em todas as compras às quartas-feiras.",
+  "tool_calls": [
+    {
+      "name": "search_documents",
+      "input": {
+        "question": "Semente Amiga desconto quarta-feira",
+        "k": 4
+      },
+      "is_error": false,
+      "output": "{\"result\": [{\"fonte\": \"manual-do-caixa.md\", \"secao\": \"Manual do Caixa > Durante o dia > Desconto\", \"texto\": \"Operador de caixa pode dar até **5% de desconto**. Acima disso só com a gerente.\\nClientes do programa \\\"Semente Amiga\\\" têm 10% em todas as compras às quartas-feiras.\"}, {\"fonte\": \"faq-clientes.md\", \"secao\": \"Perguntas frequentes dos clientes > Como funciona o Semente Amiga?\", \"texto\": \"É o programa de fidelidade. Cadastro grátis com CPF e telefone. A cada R$ 100,00 em compras o cliente ganha 10 pontos; 100 pontos viram R$ 15,00 de desconto. E às quartas tem 10% em tudo.\"}, {\"fonte\": \"faq-clientes.md\", \"secao\": \"Perguntas frequentes dos clientes > Posso levar meu próprio pote?\", \"texto\": \"Pode e a gente incentiva! Pesamos o pote vazio antes (tara). Quem traz pote ganha 3% de desconto.\"}, {\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente > Produtos embalados e refrigerados\", \"texto\": \"Embalados fechados (azeites, mel, granola pronta) podem ser trocados dentro do prazo se a embalagem estiver lacrada.\\nRefrigerados (kombucha, iogurte vegetal, queijos veganos) **só trocam com defeito** e só no mesmo dia da compra.\"}]}"
+    }
+  ],
+  "answer": "Sim. Clientes do Semente Amiga ganham **10% em todas as compras às quartas-feiras**.\n\nFontes:\n- **Manual do Caixa**, seção \"Durante o dia > Desconto\": \"Clientes do programa 'Semente Amiga' têm 10% em todas as compras às quartas-feiras.\"\n- **FAQ de clientes**, seção \"Como funciona o Semente Amiga?\": o cadastro é grátis com CPF e telefone, e às quartas há 10% em tudo.\n\nOs documentos não dizem se esse 10% acumula com os pontos do programa (100 pontos = R$ 15 de desconto) ou com o desconto de 3% de quem traz pote. Se o cliente perguntar, confirme com a gerente antes de combinar. Também vale lembrar que o operador de caixa só pode dar até 5% por conta própria, e acima disso precisa da gerente. Pelo que está escrito, o 10% do programa é uma regra da loja e não um desconto discricionário, mas se o sistema não aplicar automaticamente, chame a gerente.",
+  "verdict": {
+    "faltou": "",
+    "inventou": "",
+    "motivo": "A resposta confirma que há 10% de desconto em todas as compras às quartas-feiras para clientes do Semente Amiga, igual aos fatos esperados; os extras não contradizem nada.",
+    "passou": true
+  }
+}

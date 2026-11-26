@@ -1,0 +1,22 @@
+{
+  "question": "Qual produto está parado e com mais dinheiro empatado no estoque?",
+  "expected": "Whey vegetal 900g, sem vendas nos últimos 30 dias, com R$ 899,40 parados (6 unidades).",
+  "tool_calls": [
+    {
+      "name": "slow_movers",
+      "input": {
+        "days": 30,
+        "limit": 5
+      },
+      "is_error": false,
+      "output": "{\n  \"periodo\": \"2026-10-27 a 2026-11-25\",\n  \"produtos\": [\n    {\n      \"nome\": \"Páprica defumada\",\n      \"faturamento_no_periodo\": \"R$ 0.00\",\n      \"estoque\": \"800 g\",\n      \"valor_parado_em_estoque\": \"R$ 55.92\"\n    },\n    {\n      \"nome\": \"Whey vegetal 900g\",\n      \"faturamento_no_periodo\": \"R$ 0.00\",\n      \"estoque\": \"6 un\",\n      \"valor_parado_em_estoque\": \"R$ 899.40\"\n    },\n    {\n      \"nome\": \"Nozes\",\n      \"faturamento_no_periodo\": \"R$ 182.82\",\n      \"estoque\": \"900 g\",\n      \"valor_parado_em_estoque\": \"R$ 98.91\"\n    },\n    {\n      \"nome\": \"Chá de camomila\",\n      \"faturamento_no_periodo\": \"R$ 201.18\",\n      \"estoque\": \"600 g\",\n      \"valor_parado_em_estoque\": \"R$ 77.94\"\n    },\n    {\n      \"nome\": \"Farinha de arroz\",\n      \"faturamento_no_periodo\": \"R$ 229.11\",\n      \"estoque\": \"6000 g\",\n      \"valor_parado_em_estoque\": \"R$ 77.40\"\n    }\n  ]\n}"
+    }
+  ],
+  "answer": "O produto com mais dinheiro parado é o **Whey vegetal 900g**: **R$ 899,40** em estoque (6 unidades, cerca de R$ 149,90 cada) e **R$ 0,00** de venda no período de 27/10/2026 a 25/11/2026 (30 dias).\n\nEle também é o maior caso de capital parado da lista. Em segundo aparece a Nozes, com R$ 98,91 parados e R$ 182,82 vendidos no mesmo período.\n\nVale avaliar se o Whey deve entrar em promoção ou se há algum motivo para mantê-lo, como encomenda ou validade. Se quiser, eu confiro o histórico de vendas mais longo antes de decidir.",
+  "verdict": {
+    "faltou": "",
+    "inventou": "",
+    "motivo": "A resposta identifica o Whey vegetal 900g com R$ 899,40 parados, 6 unidades e sem vendas nos 30 dias, conforme os fatos esperados; os detalhes extras (R$ 149,90 por unidade, Nozes em segundo) são coerentes e não contradizem.",
+    "passou": true
+  }
+}

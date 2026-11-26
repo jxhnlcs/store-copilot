@@ -1,0 +1,49 @@
+{
+  "question": "A média de faturamento por dia de novembro está maior ou menor que a de outubro?",
+  "expected": "Maior. Novembro (até dia 25) R$ 619,54 por dia contra R$ 453,78 em outubro.",
+  "tool_calls": [
+    {
+      "name": "sales_summary",
+      "input": {
+        "start": "2025-10-01",
+        "end": "2025-10-31"
+      },
+      "is_error": false,
+      "output": "{\n  \"periodo\": \"2025-10-01 a 2025-10-31\",\n  \"dias_com_venda\": 0,\n  \"itens_vendidos\": 0,\n  \"faturamento_total\": \"R$ 0.00\",\n  \"faturamento_medio_por_dia\": \"R$ 0.00\",\n  \"dados_disponiveis_ate\": \"2026-11-25\"\n}"
+    },
+    {
+      "name": "sales_summary",
+      "input": {
+        "start": "2025-11-01",
+        "end": "2025-11-30"
+      },
+      "is_error": false,
+      "output": "{\n  \"periodo\": \"2025-11-01 a 2025-11-30\",\n  \"dias_com_venda\": 0,\n  \"itens_vendidos\": 0,\n  \"faturamento_total\": \"R$ 0.00\",\n  \"faturamento_medio_por_dia\": \"R$ 0.00\",\n  \"dados_disponiveis_ate\": \"2026-11-25\"\n}"
+    },
+    {
+      "name": "sales_summary",
+      "input": {
+        "start": "2026-10-01",
+        "end": "2026-10-31"
+      },
+      "is_error": false,
+      "output": "{\n  \"periodo\": \"2026-10-01 a 2026-10-31\",\n  \"dias_com_venda\": 27,\n  \"itens_vendidos\": 756,\n  \"faturamento_total\": \"R$ 12251.94\",\n  \"faturamento_medio_por_dia\": \"R$ 453.78\",\n  \"dados_disponiveis_ate\": \"2026-11-25\"\n}"
+    },
+    {
+      "name": "sales_summary",
+      "input": {
+        "start": "2026-11-01",
+        "end": "2026-11-30"
+      },
+      "is_error": false,
+      "output": "{\n  \"periodo\": \"2026-11-01 a 2026-11-30\",\n  \"dias_com_venda\": 21,\n  \"itens_vendidos\": 760,\n  \"faturamento_total\": \"R$ 13010.24\",\n  \"faturamento_medio_por_dia\": \"R$ 619.54\",\n  \"dados_disponiveis_ate\": \"2026-11-25\"\n}"
+    }
+  ],
+  "answer": "A média de faturamento por dia de novembro está **maior** que a de outubro (de 2026, o ano com dados disponíveis):\n\n- **Outubro/2026** (01/10 a 31/10): R$ 453,78 por dia. Total de R$ 12.251,94 em 27 dias com venda.\n- **Novembro/2026** (01/11 a 30/11): R$ 619,54 por dia. Total de R$ 13.010,24 em 21 dias com venda.\n\nA diferença é de cerca de R$ 166 por dia, ou aproximadamente 37% a mais em novembro.\n\nDuas ressalvas:\n- Os dados de vendas vão só até 25/11/2026, então novembro ainda não está fechado. Os 21 dias com venda podem não refletir o mês inteiro.\n- A média é calculada sobre os dias com venda, e outubro teve 27 desses dias contra 21 de novembro. Se a loja fechou alguns dias, a comparação pode mudar um pouco.\n\nSe quiser, eu consulto de novo quando novembro fechar ou comparo períodos específicos.",
+  "verdict": {
+    "faltou": "",
+    "inventou": "Nada que mude a orientação. Os totais (R$ 12.251,94 e R$ 13.010,24) e as contagens de dias com venda (27 e 21) conferem com as médias de 453,78 e 619,54. O período '01/11 a 30/11' contradiz levemente a própria ressalva de dados só até 25/11, mas isso não muda a conclusão.",
+    "motivo": "A resposta afirma corretamente que novembro é maior, com os valores R$ 619,54 e R$ 453,78, e menciona que os dados vão até 25/11.",
+    "passou": true
+  }
+}

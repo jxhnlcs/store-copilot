@@ -1,0 +1,21 @@
+{
+  "question": "Até quantos dias o cliente pode pedir troca?",
+  "expected": "7 dias corridos após a compra, com o cupom fiscal ou o número da venda.",
+  "tool_calls": [
+    {
+      "name": "search_documents",
+      "input": {
+        "question": "Qual o prazo para o cliente pedir troca?"
+      },
+      "is_error": false,
+      "output": "{\"result\": [{\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente > Prazo\", \"texto\": \"O cliente tem até **7 dias corridos** depois da compra para pedir troca, sempre com o cupom fiscal ou o número da venda.\\nCompras pelo WhatsApp/entrega: o prazo conta a partir do dia em que o pedido chegou.\"}, {\"fonte\": \"fornecedores.txt\", \"secao\": \"Fornecedores\", \"texto\": \"FORNECEDORES - anotações da Carla (atualizar!!)\\n\\nGrãos do Vale\\n- castanhas, nozes, amêndoas, grãos em geral\\n- pedido mínimo R$ 600\\n- entrega em 5 dias úteis, pedido até quinta\\n- contato: setor comercial pelo WhatsApp\\n\\nMoinho Bom Trigo\\n- farinhas e aveia\\n- pedido mínimo R$ 300, entrega em 3 dias úteis\\n- cuidado: atrasou 2x em 2026, pedir com folga\\n\\nErvas da Serra\\n- chás, temperos, ervas secas\\n- sem pedido mínimo, entrega semanal toda terça\\n\\nApiário Florada\\n- mel e própolis\\n- entrega quinzenal, ligar antes\\n\\nFermenta Bem\\n- kombucha e iogurte vegetal (refrigerados)\\n- entrega toda segunda e quinta, validade curta (15 dias), não pedir demais\"}, {\"fonte\": \"fornecedores.txt\", \"secao\": \"Fornecedores\", \"texto\": \"Fermenta Bem\\n- kombucha e iogurte vegetal (refrigerados)\\n- entrega toda segunda e quinta, validade curta (15 dias), não pedir demais\\n\\nRegra geral: quando o estoque chegar no mínimo, fazer pedido. Itens que vendem muito (castanha de caju, aveia, granola) pedir com 30% a mais em novembro e dezembro por causa das festas.\"}, {\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente > Como devolver o dinheiro\", \"texto\": \"- Pagou no Pix ou dinheiro: devolve no Pix.\\n- Pagou no cartão: estorno no cartão, pode levar até 2 faturas.\\n- O cliente também pode escolher **crédito na loja** (vale-compra), válido por 90 dias.\\n\\nDevolução acima de R$ 150,00 precisa de autorização da gerente (Carla) ou do dono (Seu Antônio).\"}]}"
+    }
+  ],
+  "answer": "O cliente tem **até 7 dias corridos** depois da compra para pedir troca. Pela política de trocas (arquivo `politica-de-trocas.md`, seção \"Prazo\"), ele precisa apresentar o cupom fiscal ou o número da venda.\n\nSe a compra foi pelo WhatsApp ou com entrega, o prazo começa a contar no dia em que o pedido chegou.",
+  "verdict": {
+    "faltou": "",
+    "inventou": "A afirmação de que, em compras por WhatsApp ou com entrega, o prazo começa a contar no dia em que o pedido chegou não consta nos fatos esperados e pode alterar a orientação (contagem a partir da compra vs. da entrega).",
+    "motivo": "Os fatos essenciais (7 dias corridos, cupom fiscal ou número da venda) estão corretos, mas a resposta acrescenta uma regra não verificada sobre o início da contagem do prazo em compras por WhatsApp ou com entrega, que muda a orientação.",
+    "passou": false
+  }
+}

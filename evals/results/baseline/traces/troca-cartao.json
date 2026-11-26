@@ -1,0 +1,22 @@
+{
+  "question": "O cliente pagou no cartão e quer devolver. Como devolvo o dinheiro?",
+  "expected": "Estorno no cartão, que pode levar até 2 faturas. O cliente também pode escolher crédito na loja (vale-compra), válido por 90 dias.\n",
+  "tool_calls": [
+    {
+      "name": "search_documents",
+      "input": {
+        "question": "devolução de dinheiro pago no cartão, troca e estorno",
+        "k": 4
+      },
+      "is_error": false,
+      "output": "{\"result\": [{\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente > Como devolver o dinheiro\", \"texto\": \"- Pagou no Pix ou dinheiro: devolve no Pix.\\n- Pagou no cartão: estorno no cartão, pode levar até 2 faturas.\\n- O cliente também pode escolher **crédito na loja** (vale-compra), válido por 90 dias.\\n\\nDevolução acima de R$ 150,00 precisa de autorização da gerente (Carla) ou do dono (Seu Antônio).\"}, {\"fonte\": \"manual-do-caixa.md\", \"secao\": \"Manual do Caixa > Durante o dia > Sangria\", \"texto\": \"Quando passar de **R$ 800,00 em dinheiro** na gaveta, faça uma sangria:\\n- Botão \\\"Sangria\\\" no sistema, valor retirado e motivo.\\n- Coloque o dinheiro no envelope e entregue para a gerente.\\nNunca deixe mais de R$ 1.000,00 na gaveta.\"}, {\"fonte\": \"manual-do-caixa.md\", \"secao\": \"Manual do Caixa > Fechamento\", \"texto\": \"1. Contar o dinheiro da gaveta, sem o fundo de troco.\\n2. Botão \\\"Fechar caixa\\\", digitar o valor contado.\\n3. Se a diferença for maior que R$ 10,00, anotar no caderno de ocorrências e avisar a gerente.\\n4. Imprimir o relatório Z e grampear com os comprovantes de sangria.\\n\\nHorário: a loja abre às 8h e fecha às 19h (sábado até 14h). Domingo fechado.\"}, {\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente > Observações\", \"texto\": \"obs: suplementos (whey vegetal, colágeno) seguem a regra de embalado fechado.\\nobs 2: não aceitamos troca de produto comprado em promoção de \\\"queima de estoque\\\" (etiqueta laranja).\"}]}"
+    }
+  ],
+  "answer": "Pelo que está na política da loja, o estorno vai para o cartão, mas tem alguns pontos a checar antes.\n\n1. **Estorno no cartão:** a devolução volta para o mesmo cartão. Pode levar até 2 faturas para aparecer para o cliente (*politica-de-trocas.md, seção \"Como devolver o dinheiro\"*). Avise o cliente desse prazo.\n\n2. **Autorização acima de R$ 150,00:** se o valor devolvido passar de R$ 150,00, precisa de autorização da gerente Carla ou do Seu Antônio (*politica-de-trocas.md, mesma seção*).\n\n3. **Alternativa:** o cliente pode preferir crédito na loja (vale-compra), válido por 90 dias. A escolha é dele (*politica-de-trocas.md, mesma seção*).\n\nOs documentos não explicam como fazer o estorno no sistema ou na maquininha. Se não souber como fazer, confirme com a Carla antes de prometer o prazo.\n\nSe me disser o valor e o produto, eu confiro se a troca está dentro da regra (por exemplo, se o item não é de promoção \"queima de estoque\" nem suplemento em embalagem aberta).",
+  "verdict": {
+    "faltou": "",
+    "inventou": "",
+    "motivo": "A resposta traz o estorno no cartão em até 2 faturas e a opção de vale-compra válido por 90 dias; os extras (autorização acima de R$ 150) não contradizem os fatos esperados.",
+    "passou": true
+  }
+}

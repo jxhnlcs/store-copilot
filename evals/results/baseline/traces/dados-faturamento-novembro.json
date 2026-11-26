@@ -1,0 +1,31 @@
+{
+  "question": "Quanto a loja faturou em novembro até agora?",
+  "expected": "R$ 13.010,24 de 01 a 25/11/2026 (dados vão até dia 25), média de R$ 619,54 por dia.",
+  "tool_calls": [
+    {
+      "name": "sales_summary",
+      "input": {
+        "start": "2025-11-01",
+        "end": "2025-11-30"
+      },
+      "is_error": false,
+      "output": "{\n  \"periodo\": \"2025-11-01 a 2025-11-30\",\n  \"dias_com_venda\": 0,\n  \"itens_vendidos\": 0,\n  \"faturamento_total\": \"R$ 0.00\",\n  \"faturamento_medio_por_dia\": \"R$ 0.00\",\n  \"dados_disponiveis_ate\": \"2026-11-25\"\n}"
+    },
+    {
+      "name": "sales_summary",
+      "input": {
+        "start": "2026-11-01",
+        "end": "2026-11-25"
+      },
+      "is_error": false,
+      "output": "{\n  \"periodo\": \"2026-11-01 a 2026-11-25\",\n  \"dias_com_venda\": 21,\n  \"itens_vendidos\": 760,\n  \"faturamento_total\": \"R$ 13010.24\",\n  \"faturamento_medio_por_dia\": \"R$ 619.54\",\n  \"dados_disponiveis_ate\": \"2026-11-25\"\n}"
+    }
+  ],
+  "answer": "A loja faturou **R$ 13.010,24** em novembro até agora, de 01/11/2026 a 25/11/2026. Foram 21 dias com venda, 760 itens vendidos e média de **R$ 619,54 por dia**.\n\nUsei 2026 porque é o último período com dados no sistema (vão até 25/11/2026). Em 2025 não há venda registrada para novembro. Se o número precisar bater com outro período ou com o fechamento do caixa, confirme com a gerente.",
+  "verdict": {
+    "faltou": "",
+    "inventou": "",
+    "motivo": "A resposta traz o faturamento de R$ 13.010,24 de 01 a 25/11/2026 e a média de R$ 619,54 por dia, conforme os fatos esperados; os detalhes extras (21 dias com venda, 760 itens) não contradizem nada.",
+    "passou": true
+  }
+}

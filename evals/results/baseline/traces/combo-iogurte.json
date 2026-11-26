@@ -1,0 +1,39 @@
+{
+  "question": "Devo fazer um pedido grande de iogurte vegetal?",
+  "expected": "O iogurte está no mínimo (12 un), então precisa repor, mas sem exagero: a Fermenta Bem entrega toda segunda e quinta e a validade é curta (15 dias), a orientação é não pedir demais.\n",
+  "tool_calls": [
+    {
+      "name": "search_products",
+      "input": {
+        "term": "iogurte vegetal"
+      },
+      "is_error": false,
+      "output": "{\"result\": [{\"id\": 18, \"nome\": \"Iogurte vegetal coco\", \"categoria\": \"refrigerados\", \"preco\": \"R$ 16.90/un\", \"estoque\": \"12 un\", \"estoque_minimo\": \"12 un\", \"fornecedor\": \"Fermenta Bem\"}]}"
+    },
+    {
+      "name": "top_sellers",
+      "input": {
+        "days": 30,
+        "limit": 10,
+        "order_by": "quantidade"
+      },
+      "is_error": false,
+      "output": "{\n  \"periodo\": \"2026-10-27 a 2026-11-25\",\n  \"produtos\": [\n    {\n      \"nome\": \"Kombucha gengibre 300ml\",\n      \"quantidade\": \"139 un\",\n      \"faturamento\": \"R$ 2071.10\"\n    },\n    {\n      \"nome\": \"Granola artesanal\",\n      \"quantidade\": \"71 un\",\n      \"faturamento\": \"R$ 1767.90\"\n    },\n    {\n      \"nome\": \"Aveia em flocos\",\n      \"quantidade\": \"44.22 kg\",\n      \"faturamento\": \"R$ 659.00\"\n    },\n    {\n      \"nome\": \"Iogurte vegetal coco\",\n      \"quantidade\": \"38 un\",\n      \"faturamento\": \"R$ 642.20\"\n    },\n    {\n      \"nome\": \"Castanha de caju\",\n      \"quantidade\": \"31.82 kg\",\n      \"faturamento\": \"R$ 2860.87\"\n    },\n    {\n      \"nome\": \"Mel silvestre 500g\",\n      \"quantidade\": \"30 un\",\n      \"faturamento\": \"R$ 1167.00\"\n    },\n    {\n      \"nome\": \"Azeite extravirgem 500ml\",\n      \"quantidade\": \"18 un\",\n      \"faturamento\": \"R$ 988.20\"\n    },\n    {\n      \"nome\": \"Farinha de arroz\",\n      \"quantidade\": \"17.76 kg\",\n      \"faturamento\": \"R$ 229.11\"\n    },\n    {\n      \"nome\": \"Amêndoa torrada\",\n      \"quantidade\": \"14.16 kg\",\n      \"faturamento\": \"R$ 1414.65\"\n    },\n    {\n      \"nome\": \"Própolis verde 30ml\",\n      \"quantidade\": \"12 un\",\n      \"faturamento\": \"R$ 358.80\"\n    }\n  ]\n}"
+    },
+    {
+      "name": "search_documents",
+      "input": {
+        "question": "pedido a fornecedor compra grande validade prazo refrigerados iogurte vegetal"
+      },
+      "is_error": false,
+      "output": "{\"result\": [{\"fonte\": \"fornecedores.txt\", \"secao\": \"Fornecedores\", \"texto\": \"Fermenta Bem\\n- kombucha e iogurte vegetal (refrigerados)\\n- entrega toda segunda e quinta, validade curta (15 dias), não pedir demais\\n\\nRegra geral: quando o estoque chegar no mínimo, fazer pedido. Itens que vendem muito (castanha de caju, aveia, granola) pedir com 30% a mais em novembro e dezembro por causa das festas.\"}, {\"fonte\": \"fornecedores.txt\", \"secao\": \"Fornecedores\", \"texto\": \"FORNECEDORES - anotações da Carla (atualizar!!)\\n\\nGrãos do Vale\\n- castanhas, nozes, amêndoas, grãos em geral\\n- pedido mínimo R$ 600\\n- entrega em 5 dias úteis, pedido até quinta\\n- contato: setor comercial pelo WhatsApp\\n\\nMoinho Bom Trigo\\n- farinhas e aveia\\n- pedido mínimo R$ 300, entrega em 3 dias úteis\\n- cuidado: atrasou 2x em 2026, pedir com folga\\n\\nErvas da Serra\\n- chás, temperos, ervas secas\\n- sem pedido mínimo, entrega semanal toda terça\\n\\nApiário Florada\\n- mel e própolis\\n- entrega quinzenal, ligar antes\\n\\nFermenta Bem\\n- kombucha e iogurte vegetal (refrigerados)\\n- entrega toda segunda e quinta, validade curta (15 dias), não pedir demais\"}, {\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente > Produtos embalados e refrigerados\", \"texto\": \"Embalados fechados (azeites, mel, granola pronta) podem ser trocados dentro do prazo se a embalagem estiver lacrada.\\nRefrigerados (kombucha, iogurte vegetal, queijos veganos) **só trocam com defeito** e só no mesmo dia da compra.\"}, {\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente > Prazo\", \"texto\": \"O cliente tem até **7 dias corridos** depois da compra para pedir troca, sempre com o cupom fiscal ou o número da venda.\\nCompras pelo WhatsApp/entrega: o prazo conta a partir do dia em que o pedido chegou.\"}]}"
+    }
+  ],
+  "answer": "**Não compensa fazer um pedido grande de iogurte vegetal.** Peça uma quantidade moderada, já que o estoque está no mínimo.\n\n- **Estoque:** só temos um produto de iogurte vegetal, o Iogurte vegetal coco. Há 12 un em estoque, igual ao mínimo de 12 un (consulta de produtos, agora).\n- **Venda:** foram 38 un nos últimos 30 dias, de 27/10 a 25/11/2026, cerca de 1,3 un por dia (ranking de mais vendidos).\n- **Fornecedor:** a Fermenta Bem entrega toda segunda e quinta. Os refrigerados têm validade curta, de 15 dias, e as anotações de fornecedores avisam: \"não pedir demais\" (fornecedores.txt, seção Fornecedores).\n- **Risco de perda:** o iogurte não tem troca se não houver defeito, e só dentro do mesmo dia da compra (politica-de-trocas.md, seção Produtos embalados e refrigerados). Um pedido grande pode vencer na prateleira.\n\n**Sugestão:** pedir entre 18 e 20 un, para entrega na próxima segunda ou quinta. Isso dá umas duas semanas de venda, dentro da validade. A regra de +30% para festas está registrada só para castanha, aveia e granola, e o iogurte não aparece nela. Se a gerente quiser aumentar por causa do fim de ano, o ideal é fazer isso em pedidos semanais e não em um único pedido grande.\n\nVale confirmar a quantidade com a Carla ou a gerente antes de enviar.",
+  "verdict": {
+    "faltou": "",
+    "inventou": "Não há contradição clara com os fatos esperados. Os números extras (38 un em 30 dias, sugestão de 18 a 20 un, regra de troca, +30% para festas) não podem ser verificados, mas não alteram a orientação principal.",
+    "motivo": "A resposta traz todos os fatos essenciais (estoque no mínimo de 12 un, Fermenta Bem entrega segunda e quinta, validade de 15 dias, não pedir demais) e orienta repor com moderação.",
+    "passou": true
+  }
+}

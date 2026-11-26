@@ -1,0 +1,37 @@
+{
+  "question": "Se eu pedir castanha de caju hoje, chega antes de acabar?",
+  "expected": "Provavelmente não: o estoque dura cerca de 3 dias e a Grãos do Vale entrega em 5 dias úteis (pedido até quinta, mínimo R$ 600). Precisa pedir já e esperar falta por alguns dias.\n",
+  "tool_calls": [
+    {
+      "name": "search_products",
+      "input": {
+        "term": "castanha de caju"
+      },
+      "is_error": false,
+      "output": "{\"result\": [{\"id\": 1, \"nome\": \"Castanha de caju\", \"categoria\": \"castanhas\", \"preco\": \"R$ 89.90/kg\", \"estoque\": \"4200 g\", \"estoque_minimo\": \"3000 g\", \"fornecedor\": \"Grãos do Vale\"}]}"
+    },
+    {
+      "name": "low_stock",
+      "input": {
+        "coverage_days": 7
+      },
+      "is_error": false,
+      "output": "{\"result\": [{\"nome\": \"Chá verde\", \"estoque\": \"250 g\", \"estoque_minimo\": \"300 g\", \"abaixo_do_minimo\": true, \"venda_media_por_dia\": \"82.7 g\", \"dias_de_cobertura\": 3.0, \"fornecedor\": \"Ervas da Serra\"}, {\"nome\": \"Castanha de caju\", \"estoque\": \"4200 g\", \"estoque_minimo\": \"3000 g\", \"abaixo_do_minimo\": false, \"venda_media_por_dia\": \"1301.3 g\", \"dias_de_cobertura\": 3.2, \"fornecedor\": \"Grãos do Vale\"}, {\"nome\": \"Farinha de amêndoa\", \"estoque\": \"1500 g\", \"estoque_minimo\": \"1000 g\", \"abaixo_do_minimo\": false, \"venda_media_por_dia\": \"291.4 g\", \"dias_de_cobertura\": 5.1, \"fornecedor\": \"Moinho Bom Trigo\"}, {\"nome\": \"Kombucha gengibre 300ml\", \"estoque\": \"30 un\", \"estoque_minimo\": \"24 un\", \"abaixo_do_minimo\": false, \"venda_media_por_dia\": \"5.9 un\", \"dias_de_cobertura\": 5.1, \"fornecedor\": \"Fermenta Bem\"}, {\"nome\": \"Amêndoa torrada\", \"estoque\": \"2600 g\", \"estoque_minimo\": \"1500 g\", \"abaixo_do_minimo\": false, \"venda_media_por_dia\": \"496.2 g\", \"dias_de_cobertura\": 5.2, \"fornecedor\": \"Grãos do Vale\"}, {\"nome\": \"Castanha-do-pará\", \"estoque\": \"1800 g\", \"estoque_minimo\": \"1500 g\", \"abaixo_do_minimo\": false, \"venda_media_por_dia\": \"284.6 g\", \"dias_de_cobertura\": 6.3, \"fornecedor\": \"Grãos do Vale\"}, {\"nome\": \"Iogurte vegetal coco\", \"estoque\": \"12 un\", \"estoque_minimo\": \"12 un\", \"abaixo_do_minimo\": true, \"venda_media_por_dia\": \"1.9 un\", \"dias_de_cobertura\": 6.3, \"fornecedor\": \"Fermenta Bem\"}, {\"nome\": \"Cúrcuma em pó\", \"estoque\": \"1200 g\", \"estoque_minimo\": \"500 g\", \"abaixo_do_minimo\": false, \"venda_media_por_dia\": \"181.8 g\", \"dias_de_cobertura\": 6.6, \"fornecedor\": \"Ervas da Serra\"}, {\"nome\": \"Nozes\", \"estoque\": \"900 g\", \"estoque_minimo\": \"1000 g\", \"abaixo_do_minimo\": true, \"venda_media_por_dia\": \"67.3 g\", \"dias_de_cobertura\": 13.4, \"fornecedor\": \"Grãos do Vale\"}, {\"nome\": \"Própolis verde 30ml\", \"estoque\": \"8 un\", \"estoque_minimo\": \"10 un\", \"abaixo_do_minimo\": true, \"venda_media_por_dia\": \"0.5 un\", \"dias_de_cobertura\": 16.0, \"fornecedor\": \"Apiário Florada\"}]}"
+    },
+    {
+      "name": "search_documents",
+      "input": {
+        "question": "castanha de caju fornecedor prazo de entrega"
+      },
+      "is_error": false,
+      "output": "{\"result\": [{\"fonte\": \"fornecedores.txt\", \"secao\": \"Fornecedores\", \"texto\": \"Fermenta Bem\\n- kombucha e iogurte vegetal (refrigerados)\\n- entrega toda segunda e quinta, validade curta (15 dias), não pedir demais\\n\\nRegra geral: quando o estoque chegar no mínimo, fazer pedido. Itens que vendem muito (castanha de caju, aveia, granola) pedir com 30% a mais em novembro e dezembro por causa das festas.\"}, {\"fonte\": \"fornecedores.txt\", \"secao\": \"Fornecedores\", \"texto\": \"FORNECEDORES - anotações da Carla (atualizar!!)\\n\\nGrãos do Vale\\n- castanhas, nozes, amêndoas, grãos em geral\\n- pedido mínimo R$ 600\\n- entrega em 5 dias úteis, pedido até quinta\\n- contato: setor comercial pelo WhatsApp\\n\\nMoinho Bom Trigo\\n- farinhas e aveia\\n- pedido mínimo R$ 300, entrega em 3 dias úteis\\n- cuidado: atrasou 2x em 2026, pedir com folga\\n\\nErvas da Serra\\n- chás, temperos, ervas secas\\n- sem pedido mínimo, entrega semanal toda terça\\n\\nApiário Florada\\n- mel e própolis\\n- entrega quinzenal, ligar antes\\n\\nFermenta Bem\\n- kombucha e iogurte vegetal (refrigerados)\\n- entrega toda segunda e quinta, validade curta (15 dias), não pedir demais\"}, {\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente > Prazo\", \"texto\": \"O cliente tem até **7 dias corridos** depois da compra para pedir troca, sempre com o cupom fiscal ou o número da venda.\\nCompras pelo WhatsApp/entrega: o prazo conta a partir do dia em que o pedido chegou.\"}, {\"fonte\": \"manual-do-caixa.md\", \"secao\": \"Manual do Caixa > Durante o dia > Sangria\", \"texto\": \"Quando passar de **R$ 800,00 em dinheiro** na gaveta, faça uma sangria:\\n- Botão \\\"Sangria\\\" no sistema, valor retirado e motivo.\\n- Coloque o dinheiro no envelope e entregue para a gerente.\\nNunca deixe mais de R$ 1.000,00 na gaveta.\"}]}"
+    }
+  ],
+  "answer": "**Não, chega depois que acabar.** Se o pedido sair hoje, a castanha deve faltar por uns dias antes da entrega.\n\n- **Estoque:** 4.200 g (4,2 kg). Mínimo: 3.000 g.\n- **Venda média:** cerca de 1.300 g por dia, nas últimas 2 semanas. Isso dá **3,2 dias de cobertura**, ou seja, o estoque zera por volta de 3 dias depois de hoje. Só para chegar ao mínimo sobram uns 0,9 dia de venda.\n- **Prazo do Grãos do Vale** (fornecedor da castanha, segundo `fornecedores.txt`, seção Fornecedores): entrega em **5 dias úteis**, com pedido até quinta. Pedido mínimo de **R$ 600**.\n\nOu seja, entre o pedido e a chegada há cerca de 7 dias corridos, e o estoque dura só uns 3. A falta deve ser de uns 4 dias.\n\n**O que fazer:**\n1. **Pedir hoje mesmo**, sem esperar. Se hoje já for depois de quinta, o pedido só entra na semana seguinte, o que piora o prazo.\n2. **Quantidade:** o mínimo de R$ 600 equivale a uns 6,7 kg (a R$ 89,90/kg), então são pelo menos 7 kg. Para cobrir o período até a chegada, o ideal é algo em torno de 9 a 10 kg. Se estiver em novembro ou dezembro, a regra de festas (`fornecedores.txt`, seção Fornecedores) manda pedir 30% a mais.\n3. **Pedir entrega urgente ou antecipada** ao Grãos do Vale pelo WhatsApp do setor comercial. Não sei se fazem isso, então vale perguntar.\n4. **Avisar a gerente** sobre a possível falta de castanha nesses dias, para ela decidir se faz outra compra ou ajusta a venda.\n\nObs.: o próprio arquivo de fornecedores tem a nota \"atualizar!!\", então os prazos podem estar desatualizados. Vale confirmar com a Carla ou a gerente antes de contar com eles.",
+  "verdict": {
+    "faltou": "",
+    "inventou": "Detalhes não confirmados nos fatos esperados: preço de R$ 89,90/kg, regra de 30% a mais em novembro/dezembro, nota \"atualizar!!\", WhatsApp do comercial e a Carla. Nada disso contradiz os fatos nem muda a orientação principal.",
+    "motivo": "A resposta traz os fatos essenciais (estoque de cerca de 3 dias, entrega em 5 dias úteis, pedido até quinta, mínimo de R$ 600, pedir já e esperar falta) e não contradiz nada.",
+    "passou": true
+  }
+}

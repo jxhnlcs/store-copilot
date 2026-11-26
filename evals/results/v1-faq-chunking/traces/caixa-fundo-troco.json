@@ -1,0 +1,21 @@
+{
+  "question": "Quanto de troco tem que ter na abertura do caixa?",
+  "expected": "R$ 200,00 de fundo de troco.",
+  "tool_calls": [
+    {
+      "name": "search_documents",
+      "input": {
+        "question": "Quanto de troco deve ter na abertura do caixa?"
+      },
+      "is_error": false,
+      "output": "{\"result\": [{\"fonte\": \"manual-do-caixa.md\", \"secao\": \"Manual do Caixa > Abertura do caixa\", \"texto\": \"1. Conferir o fundo de troco: deve ter **R$ 200,00** (notas de 2, 5, 10 e moedas).\\n2. Abrir o caixa no sistema (botão \\\"Abrir caixa\\\") e digitar o valor conferido.\\n3. Ligar a balança e fazer a tara com o pote vazio.\\n4. Testar a maquininha com uma venda de R$ 0,01 só se ela tiver sido trocada.\"}, {\"fonte\": \"manual-do-caixa.md\", \"secao\": \"Manual do Caixa > Fechamento\", \"texto\": \"1. Contar o dinheiro da gaveta, sem o fundo de troco.\\n2. Botão \\\"Fechar caixa\\\", digitar o valor contado.\\n3. Se a diferença for maior que R$ 10,00, anotar no caderno de ocorrências e avisar a gerente.\\n4. Imprimir o relatório Z e grampear com os comprovantes de sangria.\\n\\nHorário: a loja abre às 8h e fecha às 19h (sábado até 14h). Domingo fechado.\"}, {\"fonte\": \"manual-do-caixa.md\", \"secao\": \"Manual do Caixa > Durante o dia > Suprimento\", \"texto\": \"Faltou troco? Lance um \\\"Suprimento\\\" com o valor que entrou na gaveta. Não pegue troco do próprio bolso.\"}, {\"fonte\": \"manual-do-caixa.md\", \"secao\": \"Manual do Caixa > Durante o dia > Sangria\", \"texto\": \"Quando passar de **R$ 800,00 em dinheiro** na gaveta, faça uma sangria:\\n- Botão \\\"Sangria\\\" no sistema, valor retirado e motivo.\\n- Coloque o dinheiro no envelope e entregue para a gerente.\\nNunca deixe mais de R$ 1.000,00 na gaveta.\"}]}"
+    }
+  ],
+  "answer": "Na abertura, o fundo de troco tem que ter **R$ 200,00** (notas de 2, 5, 10 e moedas). Fonte: `manual-do-caixa.md`, seção \"Manual do Caixa > Abertura do caixa\".\n\nPassos da abertura, pela mesma seção:\n1. Conferir o fundo de R$ 200,00.\n2. Abrir o caixa no sistema (botão \"Abrir caixa\") e digitar o valor conferido.\n3. Ligar a balança e fazer a tara com o pote vazio.\n4. Testar a maquininha com uma venda de R$ 0,01, só se ela tiver sido trocada.\n\nEsse fundo fica de fora na hora do fechamento (seção \"Fechamento\": conte a gaveta sem o fundo). Se faltar troco durante o dia, lance um \"Suprimento\" e não use dinheiro do próprio bolso (seção \"Durante o dia > Suprimento\").",
+  "verdict": {
+    "faltou": "",
+    "inventou": "",
+    "motivo": "A resposta informa corretamente o fundo de troco de R$ 200,00; os detalhes extras (composição das notas, passos de abertura) não contradizem os fatos esperados e não alteram a orientação.",
+    "passou": true
+  }
+}

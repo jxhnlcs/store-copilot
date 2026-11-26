@@ -1,0 +1,22 @@
+{
+  "cases": 6,
+  "errors": 0,
+  "accuracy": 1.0,
+  "accuracy_ci95": [
+    0.61,
+    1.0
+  ],
+  "tools_ok_rate": 1.0,
+  "by_category": {
+    "documentos": "2/2",
+    "dados": "1/1",
+    "combinado": "2/2",
+    "fora_do_escopo": "1/1"
+  },
+  "avg_agent_cost_usd": 0.0009839999999999998,
+  "total_cost_usd": 0.033084,
+  "avg_latency_s": 9.116666666666667,
+  "avg_steps": 2.0,
+  "failed": [],
+  "wrong_tools": []
+}

@@ -1,0 +1,29 @@
+{
+  "question": "Se eu pedir farinha hoje, quando chega?",
+  "expected": "Moinho Bom Trigo entrega em 3 dias úteis (pedido mínimo R$ 300). Já atrasou em 2026, então é bom pedir com folga.\n",
+  "tool_calls": [
+    {
+      "name": "search_documents",
+      "input": {
+        "question": "prazo de entrega fornecedor farinha pedido"
+      },
+      "is_error": false,
+      "output": "{\"result\": [{\"fonte\": \"fornecedores.txt\", \"secao\": \"Fornecedores\", \"texto\": \"FORNECEDORES - anotações da Carla (atualizar!!)\\n\\nGrãos do Vale\\n- castanhas, nozes, amêndoas, grãos em geral\\n- pedido mínimo R$ 600\\n- entrega em 5 dias úteis, pedido até quinta\\n- contato: setor comercial pelo WhatsApp\\n\\nMoinho Bom Trigo\\n- farinhas e aveia\\n- pedido mínimo R$ 300, entrega em 3 dias úteis\\n- cuidado: atrasou 2x em 2026, pedir com folga\\n\\nErvas da Serra\\n- chás, temperos, ervas secas\\n- sem pedido mínimo, entrega semanal toda terça\\n\\nApiário Florada\\n- mel e própolis\\n- entrega quinzenal, ligar antes\\n\\nFermenta Bem\\n- kombucha e iogurte vegetal (refrigerados)\\n- entrega toda segunda e quinta, validade curta (15 dias), não pedir demais\"}, {\"fonte\": \"fornecedores.txt\", \"secao\": \"Fornecedores\", \"texto\": \"Fermenta Bem\\n- kombucha e iogurte vegetal (refrigerados)\\n- entrega toda segunda e quinta, validade curta (15 dias), não pedir demais\\n\\nRegra geral: quando o estoque chegar no mínimo, fazer pedido. Itens que vendem muito (castanha de caju, aveia, granola) pedir com 30% a mais em novembro e dezembro por causa das festas.\"}, {\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente > Prazo\", \"texto\": \"O cliente tem até **7 dias corridos** depois da compra para pedir troca, sempre com o cupom fiscal ou o número da venda.\\nCompras pelo WhatsApp/entrega: o prazo conta a partir do dia em que o pedido chegou.\"}, {\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente > Produtos embalados e refrigerados\", \"texto\": \"Embalados fechados (azeites, mel, granola pronta) podem ser trocados dentro do prazo se a embalagem estiver lacrada.\\nRefrigerados (kombucha, iogurte vegetal, queijos veganos) **só trocam com defeito** e só no mesmo dia da compra.\"}]}"
+    },
+    {
+      "name": "search_products",
+      "input": {
+        "term": "farinha"
+      },
+      "is_error": false,
+      "output": "{\"result\": [{\"id\": 6, \"nome\": \"Farinha de amêndoa\", \"categoria\": \"farinhas\", \"preco\": \"R$ 79.90/kg\", \"estoque\": \"1500 g\", \"estoque_minimo\": \"1000 g\", \"fornecedor\": \"Moinho Bom Trigo\"}, {\"id\": 7, \"nome\": \"Farinha de arroz\", \"categoria\": \"farinhas\", \"preco\": \"R$ 12.90/kg\", \"estoque\": \"6000 g\", \"estoque_minimo\": \"3000 g\", \"fornecedor\": \"Moinho Bom Trigo\"}]}"
+    }
+  ],
+  "answer": "Se você pedir farinha hoje, ela deve chegar em **3 dias úteis**. A farinha vem do **Moinho Bom Trigo**, que tem pedido mínimo de **R$ 300**. Como não sei qual é o dia da semana, não consigo dizer a data exata. Conte 3 dias úteis a partir de hoje, pulando fim de semana e feriado.\n\nEsse prazo não é garantido. Nas anotações de fornecedores, a Carla avisa que o Moinho **atrasou 2 vezes em 2026** e recomenda pedir com folga. Também vale saber que o arquivo está marcado \"atualizar!!\", então o prazo pode estar desatualizado. Confirme com a gerente ou com a Carla antes de contar com a data.\n\nEstoque atual (dados da ferramenta de produtos, sem período de venda):\n- Farinha de arroz: 6000 g, mínimo 3000 g\n- Farinha de amêndoa: 1500 g, mínimo 1000 g\n\nNenhuma das duas está no mínimo agora. Se for pedir, dá para esperar um pouco, mas a amêndoa tem folga pequena.\n\nFonte: fornecedores.txt, seção \"Fornecedores\" (anotações da Carla).",
+  "verdict": {
+    "faltou": "",
+    "inventou": "Afirma que o Moinho atrasou \"2 vezes\" em 2026; os fatos dizem apenas que já atrasou em 2026, sem número. Também cita a Carla, o arquivo marcado \"atualizar!!\" e dados de estoque que não constam nos fatos, mas não mudam a orientação.",
+    "motivo": "A resposta traz o prazo de 3 dias úteis, o pedido mínimo de R$ 300 e o aviso de atraso em 2026 com recomendação de pedir com folga; os detalhes extras não contradizem os fatos esperados.",
+    "passou": true
+  }
+}

@@ -52,3 +52,7 @@ def main() -> None:
         for i, c in enumerate(result.citations, start=1):
             print(f'  [{i}] {c.source} | {c.section}: "{c.quote}"')
     print(f"\nTokens: {result.input_tokens} entrada, {result.output_tokens} saída, ~US$ {result.cost_usd:.5f}")
+
+
+if __name__ == "__main__":
+    main()

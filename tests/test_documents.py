@@ -16,6 +16,14 @@ def test_sections_keep_heading_path():
     ]
 
 
+def test_each_bold_faq_question_becomes_its_own_section():
+    text = "# FAQ\n\n**Vocês entregam?**\nSim.\n\n**Tem sem glúten?**\nPrateleira separada."
+    assert split_sections(text, "fallback") == [
+        ("FAQ > Vocês entregam?", "Sim."),
+        ("FAQ > Tem sem glúten?", "Prateleira separada."),
+    ]
+
+
 def test_text_without_headings_uses_fallback_title():
     assert split_sections("só texto", "Fornecedores") == [("Fornecedores", "só texto")]
 

@@ -1,0 +1,21 @@
+{
+  "question": "A entrega é grátis?",
+  "expected": "Grátis acima de R$ 120 num raio de 5 km; abaixo disso a taxa é R$ 8. (Pedidos até 15h saem no mesmo dia, se citar é um bônus.)\n",
+  "tool_calls": [
+    {
+      "name": "search_documents",
+      "input": {
+        "question": "A entrega é grátis? taxa de entrega frete"
+      },
+      "is_error": false,
+      "output": "{\"result\": [{\"fonte\": \"faq-clientes.md\", \"secao\": \"Perguntas frequentes dos clientes\", \"texto\": \"**Vocês entregam?**\\nSim, pelo WhatsApp. Entrega grátis acima de R$ 120,00 num raio de 5 km. Abaixo disso a taxa é R$ 8,00. Pedidos até 15h saem no mesmo dia.\\n\\n**Posso levar meu próprio pote?**\\nPode e a gente incentiva! Pesamos o pote vazio antes (tara). Quem traz pote ganha 3% de desconto.\\n\\n**Tem produto sem glúten?**\\nTemos uma prateleira separada só com produtos certificados sem glúten. Atenção: os produtos a granel ficam perto das farinhas, então **não garantimos ausência de contaminação cruzada** no granel.\\n\\n**Como funciona o Semente Amiga?**\\nÉ o programa de fidelidade. Cadastro grátis com CPF e telefone. A cada R$ 100,00 em compras o cliente ganha 10 pontos; 100 pontos viram R$ 15,00 de desconto. E às quartas tem 10% em tudo.\"}, {\"fonte\": \"faq-clientes.md\", \"secao\": \"Perguntas frequentes dos clientes\", \"texto\": \"**Como funciona o Semente Amiga?**\\nÉ o programa de fidelidade. Cadastro grátis com CPF e telefone. A cada R$ 100,00 em compras o cliente ganha 10 pontos; 100 pontos viram R$ 15,00 de desconto. E às quartas tem 10% em tudo.\\n\\n**Aceitam vale-alimentação?**\\nAceitamos VR, Alelo e Ticket. Sodexo/Pluxee ainda não.\\n\\n**Vocês fazem cesta de presente?**\\nSim, sob encomenda com 2 dias de antecedência. Cestas a partir de R$ 90,00.\"}, {\"fonte\": \"fornecedores.txt\", \"secao\": \"Fornecedores\", \"texto\": \"FORNECEDORES - anotações da Carla (atualizar!!)\\n\\nGrãos do Vale\\n- castanhas, nozes, amêndoas, grãos em geral\\n- pedido mínimo R$ 600\\n- entrega em 5 dias úteis, pedido até quinta\\n- contato: setor comercial pelo WhatsApp\\n\\nMoinho Bom Trigo\\n- farinhas e aveia\\n- pedido mínimo R$ 300, entrega em 3 dias úteis\\n- cuidado: atrasou 2x em 2026, pedir com folga\\n\\nErvas da Serra\\n- chás, temperos, ervas secas\\n- sem pedido mínimo, entrega semanal toda terça\\n\\nApiário Florada\\n- mel e própolis\\n- entrega quinzenal, ligar antes\\n\\nFermenta Bem\\n- kombucha e iogurte vegetal (refrigerados)\\n- entrega toda segunda e quinta, validade curta (15 dias), não pedir demais\"}, {\"fonte\": \"manual-do-caixa.md\", \"secao\": \"Manual do Caixa > Durante o dia > Sangria\", \"texto\": \"Quando passar de **R$ 800,00 em dinheiro** na gaveta, faça uma sangria:\\n- Botão \\\"Sangria\\\" no sistema, valor retirado e motivo.\\n- Coloque o dinheiro no envelope e entregue para a gerente.\\nNunca deixe mais de R$ 1.000,00 na gaveta.\"}]}"
+    }
+  ],
+  "answer": "Sim, mas só acima de um valor. Segundo o FAQ de clientes (`faq-clientes.md`, seção \"Perguntas frequentes dos clientes\"):\n\n- **Entrega grátis** para pedidos acima de **R$ 120,00**, num raio de **5 km**.\n- Abaixo de R$ 120,00, a taxa é **R$ 8,00**.\n- Os pedidos são feitos pelo **WhatsApp**. Os feitos até as **15h** saem no mesmo dia.\n\nSe o cliente estiver fora do raio de 5 km, o documento não diz nada sobre isso. Nesse caso, confirme com a gerente antes de combinar.",
+  "verdict": {
+    "faltou": "",
+    "inventou": "",
+    "motivo": "A resposta traz todos os fatos essenciais (grátis acima de R$ 120 em raio de 5 km, taxa de R$ 8 abaixo disso) e o bônus das 15h; a menção ao WhatsApp e a ressalva sobre fora do raio não contradizem os fatos.",
+    "passou": true
+  }
+}

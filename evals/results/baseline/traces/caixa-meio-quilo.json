@@ -1,0 +1,29 @@
+{
+  "question": "O cliente pediu meio quilo de aveia, como lanço no sistema?",
+  "expected": "Digitar 0,5 kg (o sistema converte para 500 g no estoque), pesando sem o pote (usar a tara).",
+  "tool_calls": [
+    {
+      "name": "search_documents",
+      "input": {
+        "question": "como lançar venda de produto a granel por peso no sistema (aveia, meio quilo)"
+      },
+      "is_error": false,
+      "output": "{\"result\": [{\"fonte\": \"manual-do-caixa.md\", \"secao\": \"Manual do Caixa > Durante o dia > Venda por peso\", \"texto\": \"Produto a granel é vendido por kg, mas o estoque é controlado em gramas. Sempre pese o produto **sem** o pote (use a tara).\\nSe o cliente pedir \\\"meio quilo\\\", digite 0,5 kg. O sistema converte para 500 g no estoque.\"}, {\"fonte\": \"manual-do-caixa.md\", \"secao\": \"Manual do Caixa > Abertura do caixa\", \"texto\": \"1. Conferir o fundo de troco: deve ter **R$ 200,00** (notas de 2, 5, 10 e moedas).\\n2. Abrir o caixa no sistema (botão \\\"Abrir caixa\\\") e digitar o valor conferido.\\n3. Ligar a balança e fazer a tara com o pote vazio.\\n4. Testar a maquininha com uma venda de R$ 0,01 só se ela tiver sido trocada.\"}, {\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente > Produtos a granel\", \"texto\": \"Produto a granel (castanhas, grãos, farinhas, chás, temperos) **não tem troca depois que a embalagem foi aberta**, exceto se tiver defeito:\\n- inseto, mofo ou cheiro estranho\\n- produto diferente do que foi pedido\\n- peso menor do que o que está na etiqueta (tolerância de 2%)\\n\\nNesses casos a troca é feita na hora, sem precisar de autorização da gerência.\"}, {\"fonte\": \"manual-do-caixa.md\", \"secao\": \"Manual do Caixa > Durante o dia > Sangria\", \"texto\": \"Quando passar de **R$ 800,00 em dinheiro** na gaveta, faça uma sangria:\\n- Botão \\\"Sangria\\\" no sistema, valor retirado e motivo.\\n- Coloque o dinheiro no envelope e entregue para a gerente.\\nNunca deixe mais de R$ 1.000,00 na gaveta.\"}]}"
+    },
+    {
+      "name": "search_products",
+      "input": {
+        "term": "aveia"
+      },
+      "is_error": false,
+      "output": "{\"result\": [{\"id\": 5, \"nome\": \"Aveia em flocos\", \"categoria\": \"grãos\", \"preco\": \"R$ 14.90/kg\", \"estoque\": \"12000 g\", \"estoque_minimo\": \"5000 g\", \"fornecedor\": \"Moinho Bom Trigo\"}]}"
+    }
+  ],
+  "answer": "Lança como **0,5 kg** no sistema. O sistema converte para 500 g no estoque.\n\n- **Produto:** Aveia em flocos (grãos), R$ 14,90/kg. Meio quilo dá **R$ 7,45**.\n- **Pesagem:** pese só a aveia, com a tara feita no pote vazio. Se for pesar com o pote, a balança tem que estar tarada antes.\n- **Estoque:** há 12.000 g, acima do mínimo de 5.000 g.\n\nFonte: Manual do Caixa, seção \"Durante o dia > Venda por peso\". O preço e o estoque vêm da consulta de produtos na base atual.",
+  "verdict": {
+    "faltou": "",
+    "inventou": "",
+    "motivo": "A resposta traz os dois fatos essenciais: lançar 0,5 kg com conversão para 500 g no estoque, e pesar sem o pote usando a tara. Os dados extras de preço e estoque não contradizem os fatos esperados.",
+    "passou": true
+  }
+}

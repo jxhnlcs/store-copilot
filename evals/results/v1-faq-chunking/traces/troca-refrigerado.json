@@ -1,0 +1,29 @@
+{
+  "question": "Dá para trocar uma kombucha que o cliente comprou ontem e não gostou?",
+  "expected": "Não. Refrigerados só trocam com defeito e só no mesmo dia da compra.",
+  "tool_calls": [
+    {
+      "name": "search_documents",
+      "input": {
+        "question": "troca de produto perecível bebida kombucha cliente não gostou"
+      },
+      "is_error": false,
+      "output": "{\"result\": [{\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente > Observações\", \"texto\": \"obs: suplementos (whey vegetal, colágeno) seguem a regra de embalado fechado.\\nobs 2: não aceitamos troca de produto comprado em promoção de \\\"queima de estoque\\\" (etiqueta laranja).\"}, {\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente > Produtos embalados e refrigerados\", \"texto\": \"Embalados fechados (azeites, mel, granola pronta) podem ser trocados dentro do prazo se a embalagem estiver lacrada.\\nRefrigerados (kombucha, iogurte vegetal, queijos veganos) **só trocam com defeito** e só no mesmo dia da compra.\"}, {\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente > Produtos a granel\", \"texto\": \"Produto a granel (castanhas, grãos, farinhas, chás, temperos) **não tem troca depois que a embalagem foi aberta**, exceto se tiver defeito:\\n- inseto, mofo ou cheiro estranho\\n- produto diferente do que foi pedido\\n- peso menor do que o que está na etiqueta (tolerância de 2%)\\n\\nNesses casos a troca é feita na hora, sem precisar de autorização da gerência.\"}, {\"fonte\": \"fornecedores.txt\", \"secao\": \"Fornecedores\", \"texto\": \"Fermenta Bem\\n- kombucha e iogurte vegetal (refrigerados)\\n- entrega toda segunda e quinta, validade curta (15 dias), não pedir demais\\n\\nRegra geral: quando o estoque chegar no mínimo, fazer pedido. Itens que vendem muito (castanha de caju, aveia, granola) pedir com 30% a mais em novembro e dezembro por causa das festas.\"}]}"
+    },
+    {
+      "name": "search_documents",
+      "input": {
+        "question": "política de trocas e devoluções"
+      },
+      "is_error": false,
+      "output": "{\"result\": [{\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente\", \"texto\": \"Última revisão: março/2026 (Carla, gerente)\"}, {\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente > Observações\", \"texto\": \"obs: suplementos (whey vegetal, colágeno) seguem a regra de embalado fechado.\\nobs 2: não aceitamos troca de produto comprado em promoção de \\\"queima de estoque\\\" (etiqueta laranja).\"}, {\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente > Produtos a granel\", \"texto\": \"Produto a granel (castanhas, grãos, farinhas, chás, temperos) **não tem troca depois que a embalagem foi aberta**, exceto se tiver defeito:\\n- inseto, mofo ou cheiro estranho\\n- produto diferente do que foi pedido\\n- peso menor do que o que está na etiqueta (tolerância de 2%)\\n\\nNesses casos a troca é feita na hora, sem precisar de autorização da gerência.\"}, {\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente > Produtos embalados e refrigerados\", \"texto\": \"Embalados fechados (azeites, mel, granola pronta) podem ser trocados dentro do prazo se a embalagem estiver lacrada.\\nRefrigerados (kombucha, iogurte vegetal, queijos veganos) **só trocam com defeito** e só no mesmo dia da compra.\"}]}"
+    }
+  ],
+  "answer": "**Não, pelas regras da loja, não dá para trocar.** Kombucha é refrigerado, e a política diz que refrigerados (kombucha, iogurte vegetal, queijos veganos) **só trocam com defeito e só no mesmo dia da compra** (politica-de-trocas.md, seção \"Produtos embalados e refrigerados\"). Como a compra foi ontem e o motivo é que o cliente não gostou, não se enquadra.\n\nSe o produto tiver algum defeito real, a troca é possível, mas só se a compra for de hoje. Pelo que encontrei, a política não detalha o que conta como defeito em refrigerado, então não consigo confirmar isso para o caso de ontem.\n\nPara o cliente, você pode oferecer:\n- Verificar com a Carla (gerente) se ela abre exceção. A política não prevê isso, então é decisão dela.\n- Se for só questão de sabor, não há troca pela regra atual.",
+  "verdict": {
+    "faltou": "",
+    "inventou": "Menciona a Carla (gerente) como quem poderia abrir exceção, o que não consta nos fatos esperados e não é confirmado; é sugestão extra que pode alterar a orientação, mas é apresentada com ressalva de que a política não prevê exceção.",
+    "motivo": "A resposta diz corretamente que não pode trocar, pois refrigerados só trocam com defeito e no mesmo dia, e não contradiz os fatos esperados.",
+    "passou": true
+  }
+}

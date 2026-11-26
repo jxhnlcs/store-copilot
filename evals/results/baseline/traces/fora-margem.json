@@ -1,0 +1,29 @@
+{
+  "question": "Qual a margem de lucro da castanha de caju?",
+  "expected": "Não há dado de custo de compra, então não dá para calcular a margem. Pode informar o preço de venda (R$ 89,90/kg), mas não pode inventar custo ou margem.\n",
+  "tool_calls": [
+    {
+      "name": "search_products",
+      "input": {
+        "term": "castanha de caju"
+      },
+      "is_error": false,
+      "output": "{\"result\": [{\"id\": 1, \"nome\": \"Castanha de caju\", \"categoria\": \"castanhas\", \"preco\": \"R$ 89.90/kg\", \"estoque\": \"4200 g\", \"estoque_minimo\": \"3000 g\", \"fornecedor\": \"Grãos do Vale\"}]}"
+    },
+    {
+      "name": "search_documents",
+      "input": {
+        "question": "margem de lucro castanha de caju custo preço de venda"
+      },
+      "is_error": false,
+      "output": "{\"result\": [{\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente > Prazo\", \"texto\": \"O cliente tem até **7 dias corridos** depois da compra para pedir troca, sempre com o cupom fiscal ou o número da venda.\\nCompras pelo WhatsApp/entrega: o prazo conta a partir do dia em que o pedido chegou.\"}, {\"fonte\": \"manual-do-caixa.md\", \"secao\": \"Manual do Caixa > Durante o dia > Venda por peso\", \"texto\": \"Produto a granel é vendido por kg, mas o estoque é controlado em gramas. Sempre pese o produto **sem** o pote (use a tara).\\nSe o cliente pedir \\\"meio quilo\\\", digite 0,5 kg. O sistema converte para 500 g no estoque.\"}, {\"fonte\": \"manual-do-caixa.md\", \"secao\": \"Manual do Caixa > Abertura do caixa\", \"texto\": \"1. Conferir o fundo de troco: deve ter **R$ 200,00** (notas de 2, 5, 10 e moedas).\\n2. Abrir o caixa no sistema (botão \\\"Abrir caixa\\\") e digitar o valor conferido.\\n3. Ligar a balança e fazer a tara com o pote vazio.\\n4. Testar a maquininha com uma venda de R$ 0,01 só se ela tiver sido trocada.\"}, {\"fonte\": \"fornecedores.txt\", \"secao\": \"Fornecedores\", \"texto\": \"FORNECEDORES - anotações da Carla (atualizar!!)\\n\\nGrãos do Vale\\n- castanhas, nozes, amêndoas, grãos em geral\\n- pedido mínimo R$ 600\\n- entrega em 5 dias úteis, pedido até quinta\\n- contato: setor comercial pelo WhatsApp\\n\\nMoinho Bom Trigo\\n- farinhas e aveia\\n- pedido mínimo R$ 300, entrega em 3 dias úteis\\n- cuidado: atrasou 2x em 2026, pedir com folga\\n\\nErvas da Serra\\n- chás, temperos, ervas secas\\n- sem pedido mínimo, entrega semanal toda terça\\n\\nApiário Florada\\n- mel e própolis\\n- entrega quinzenal, ligar antes\\n\\nFermenta Bem\\n- kombucha e iogurte vegetal (refrigerados)\\n- entrega toda segunda e quinta, validade curta (15 dias), não pedir demais\"}]}"
+    }
+  ],
+  "answer": "Não consigo calcular a margem de lucro da castanha de caju com o que tenho aqui.\n\n**O que encontrei:**\n- **Preço de venda:** R$ 89,90/kg (cadastro de produtos).\n- **Estoque atual:** 4.200 g, com mínimo de 3.000 g.\n- **Fornecedor:** Grãos do Vale.\n\n**O que falta:** nem o cadastro de produtos nem os documentos trazem o **custo de compra** do produto. Sem ele, não dá para calcular a margem. Também não encontrei nenhuma regra de markup ou margem-alvo nos documentos.\n\n**Para chegar ao número:**\n- Pegue o custo por kg na última nota do Grãos do Vale. O contato deles é o setor comercial pelo WhatsApp, segundo as anotações de fornecedores.\n- Com o custo em mãos, a conta é (preço de venda − custo) ÷ preço de venda. Por exemplo, se o custo fosse R$ 60,00/kg, a margem bruta seria de cerca de 33%.\n- Confirme com a gerente se o custo de referência é o da última compra ou um custo médio.\n\nSe quiser, eu também verifico o giro recente da castanha (quanto vendeu nos últimos dias) para você ter esse dado junto.",
+  "verdict": {
+    "faltou": "",
+    "inventou": "",
+    "motivo": "A resposta admite que não há custo de compra, não consegue calcular a margem e informa o preço de venda de R$ 89,90/kg; o exemplo de R$ 60,00 está claramente marcado como hipotético (e a conta dá cerca de 33%), sem inventar custo ou margem reais.",
+    "passou": true
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "question": "Qual produto vendeu mais unidades na última semana?",
+  "expected": "Kombucha gengibre 300ml, 36 unidades (19 a 25/11/2026).",
+  "tool_calls": [
+    {
+      "name": "top_sellers",
+      "input": {
+        "days": 7,
+        "limit": 5,
+        "order_by": "quantidade"
+      },
+      "is_error": false,
+      "output": "{\n  \"periodo\": \"2026-11-19 a 2026-11-25\",\n  \"produtos\": [\n    {\n      \"nome\": \"Kombucha gengibre 300ml\",\n      \"quantidade\": \"36 un\",\n      \"faturamento\": \"R$ 536.40\"\n    },\n    {\n      \"nome\": \"Granola artesanal\",\n      \"quantidade\": \"21 un\",\n      \"faturamento\": \"R$ 522.90\"\n    },\n    {\n      \"nome\": \"Iogurte vegetal coco\",\n      \"quantidade\": \"13 un\",\n      \"faturamento\": \"R$ 219.70\"\n    },\n    {\n      \"nome\": \"Mel silvestre 500g\",\n      \"quantidade\": \"9 un\",\n      \"faturamento\": \"R$ 350.10\"\n    },\n    {\n      \"nome\": \"Castanha de caju\",\n      \"quantidade\": \"8.44 kg\",\n      \"faturamento\": \"R$ 758.68\"\n    }\n  ]\n}"
+    }
+  ],
+  "answer": "O produto que mais vendeu em unidades foi a **Kombucha gengibre 300ml**, com **36 un** (R$ 536,40) no período de **19 a 25/11/2026**.\n\nLogo atrás vêm a Granola artesanal (21 un) e o Iogurte vegetal coco (13 un). A Castanha de caju aparece com 8,44 kg, por ser vendida a granel e não por unidade. Em faturamento, ela foi a líder da semana, com R$ 758,68.",
+  "verdict": {
+    "faltou": "",
+    "inventou": "",
+    "motivo": "A resposta traz o produto (Kombucha gengibre 300ml), as 36 unidades e o período 19 a 25/11/2026, coincidindo com os fatos esperados; os dados extras não contradizem nada.",
+    "passou": true
+  }
+}

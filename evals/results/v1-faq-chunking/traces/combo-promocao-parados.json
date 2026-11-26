@@ -1,0 +1,31 @@
+{
+  "question": "Quero fazer promoção do que está parado. O que entra e o que preciso avisar?",
+  "expected": "Whey vegetal (R$ 899,40 parados, sem vendas) e Páprica defumada (sem vendas) são os principais. Desconto acima de 5% precisa da gerente. Se for queima de estoque (etiqueta laranja), o produto não tem troca e o cliente precisa saber.\n",
+  "tool_calls": [
+    {
+      "name": "slow_movers",
+      "input": {
+        "days": 30,
+        "limit": 5
+      },
+      "is_error": false,
+      "output": "{\n  \"periodo\": \"2026-10-27 a 2026-11-25\",\n  \"produtos\": [\n    {\n      \"nome\": \"Páprica defumada\",\n      \"faturamento_no_periodo\": \"R$ 0.00\",\n      \"estoque\": \"800 g\",\n      \"valor_parado_em_estoque\": \"R$ 55.92\"\n    },\n    {\n      \"nome\": \"Whey vegetal 900g\",\n      \"faturamento_no_periodo\": \"R$ 0.00\",\n      \"estoque\": \"6 un\",\n      \"valor_parado_em_estoque\": \"R$ 899.40\"\n    },\n    {\n      \"nome\": \"Nozes\",\n      \"faturamento_no_periodo\": \"R$ 182.82\",\n      \"estoque\": \"900 g\",\n      \"valor_parado_em_estoque\": \"R$ 98.91\"\n    },\n    {\n      \"nome\": \"Chá de camomila\",\n      \"faturamento_no_periodo\": \"R$ 201.18\",\n      \"estoque\": \"600 g\",\n      \"valor_parado_em_estoque\": \"R$ 77.94\"\n    },\n    {\n      \"nome\": \"Farinha de arroz\",\n      \"faturamento_no_periodo\": \"R$ 229.11\",\n      \"estoque\": \"6000 g\",\n      \"valor_parado_em_estoque\": \"R$ 77.40\"\n    }\n  ]\n}"
+    },
+    {
+      "name": "search_documents",
+      "input": {
+        "question": "promoção desconto produtos parados regras o que avisar",
+        "k": 4
+      },
+      "is_error": false,
+      "output": "{\"result\": [{\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente > Observações\", \"texto\": \"obs: suplementos (whey vegetal, colágeno) seguem a regra de embalado fechado.\\nobs 2: não aceitamos troca de produto comprado em promoção de \\\"queima de estoque\\\" (etiqueta laranja).\"}, {\"fonte\": \"manual-do-caixa.md\", \"secao\": \"Manual do Caixa > Durante o dia > Desconto\", \"texto\": \"Operador de caixa pode dar até **5% de desconto**. Acima disso só com a gerente.\\nClientes do programa \\\"Semente Amiga\\\" têm 10% em todas as compras às quartas-feiras.\"}, {\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente > Produtos a granel\", \"texto\": \"Produto a granel (castanhas, grãos, farinhas, chás, temperos) **não tem troca depois que a embalagem foi aberta**, exceto se tiver defeito:\\n- inseto, mofo ou cheiro estranho\\n- produto diferente do que foi pedido\\n- peso menor do que o que está na etiqueta (tolerância de 2%)\\n\\nNesses casos a troca é feita na hora, sem precisar de autorização da gerência.\"}, {\"fonte\": \"fornecedores.txt\", \"secao\": \"Fornecedores\", \"texto\": \"Fermenta Bem\\n- kombucha e iogurte vegetal (refrigerados)\\n- entrega toda segunda e quinta, validade curta (15 dias), não pedir demais\\n\\nRegra geral: quando o estoque chegar no mínimo, fazer pedido. Itens que vendem muito (castanha de caju, aveia, granola) pedir com 30% a mais em novembro e dezembro por causa das festas.\"}]}"
+    }
+  ],
+  "answer": "**O que entra (parado nos últimos 30 dias, 27/10 a 25/11/2026):**\n\n| Produto | Vendas no período | Estoque | Valor parado |\n|---|---|---|---|\n| Whey vegetal 900g | R$ 0,00 | 6 un | R$ 899,40 |\n| Páprica defumada | R$ 0,00 | 800 g | R$ 55,92 |\n| Nozes | R$ 182,82 | 900 g | R$ 98,91 |\n| Chá de camomila | R$ 201,18 | 600 g | R$ 77,94 |\n| Farinha de arroz | R$ 229,11 | 6000 g | R$ 77,40 |\n\nO whey é o que mais pesa: R$ 899,40 parados e nenhuma venda no mês. Páprica também não vendeu nada. Nozes, camomila e farinha de arroz tiveram alguma venda, então podem entrar numa promoção mais leve.\n\n**O que avisar (segundo os documentos):**\n\n- **Desconto:** o operador de caixa pode dar até 5% (Manual do Caixa > Durante o dia > Desconto). Acima disso, só com a gerente. Se a promoção for maior que 5%, a gerente precisa aprovar.\n- **Queima de estoque (etiqueta laranja):** produto comprado nessa promoção não aceita troca (Política de Trocas > Observações, obs. 2). Avise o cliente no caixa e na etiqueta.\n- **Whey vegetal:** suplemento segue a regra de embalado fechado (Política de Trocas > Observações, obs. 1). Só troca com a embalagem fechada.\n- **Granel (nozes, chá, farinha, páprica):** depois de aberta a embalagem, não tem troca, salvo defeito: inseto, mofo, cheiro estranho, produto diferente do pedido ou peso abaixo da tolerância de 2%. Nesses casos a troca é feita na hora, sem autorização da gerência.\n\n**Pontos que não consegui confirmar nos documentos:**\n- Se a promoção de queima de estoque precisa de aprovação prévia da gerente, mesmo com desconto dentro de 5%.\n- Se o desconto de 5% do caixa pode somar com a promoção ou com o \"Semente Amiga\" (10% às quartas).\n- Prazo de validade dos itens parados.\n\nConfirme esses pontos com a gerente antes de montar a promoção.",
+  "verdict": {
+    "faltou": "",
+    "inventou": "",
+    "motivo": "A resposta traz Whey vegetal (R$ 899,40, sem vendas) e Páprica defumada (sem vendas) como principais, informa que desconto acima de 5% precisa da gerente e que queima de estoque (etiqueta laranja) não tem troca e o cliente deve ser avisado; extras não contradizem os fatos.",
+    "passou": true
+  }
+}

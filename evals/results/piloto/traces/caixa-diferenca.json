@@ -1,0 +1,22 @@
+{
+  "question": "Fechei o caixa e faltou R$ 15. O que eu faço?",
+  "expected": "Como a diferença passa de R$ 10, anotar no caderno de ocorrências e avisar a gerente.",
+  "tool_calls": [
+    {
+      "name": "search_documents",
+      "input": {
+        "question": "caixa fechou com falta de dinheiro, diferença no fechamento de caixa, o que fazer",
+        "k": 4
+      },
+      "is_error": false,
+      "output": "{\"result\": [{\"fonte\": \"manual-do-caixa.md\", \"secao\": \"Manual do Caixa > Fechamento\", \"texto\": \"1. Contar o dinheiro da gaveta, sem o fundo de troco.\\n2. Botão \\\"Fechar caixa\\\", digitar o valor contado.\\n3. Se a diferença for maior que R$ 10,00, anotar no caderno de ocorrências e avisar a gerente.\\n4. Imprimir o relatório Z e grampear com os comprovantes de sangria.\\n\\nHorário: a loja abre às 8h e fecha às 19h (sábado até 14h). Domingo fechado.\"}, {\"fonte\": \"manual-do-caixa.md\", \"secao\": \"Manual do Caixa > Durante o dia > Sangria\", \"texto\": \"Quando passar de **R$ 800,00 em dinheiro** na gaveta, faça uma sangria:\\n- Botão \\\"Sangria\\\" no sistema, valor retirado e motivo.\\n- Coloque o dinheiro no envelope e entregue para a gerente.\\nNunca deixe mais de R$ 1.000,00 na gaveta.\"}, {\"fonte\": \"manual-do-caixa.md\", \"secao\": \"Manual do Caixa > Abertura do caixa\", \"texto\": \"1. Conferir o fundo de troco: deve ter **R$ 200,00** (notas de 2, 5, 10 e moedas).\\n2. Abrir o caixa no sistema (botão \\\"Abrir caixa\\\") e digitar o valor conferido.\\n3. Ligar a balança e fazer a tara com o pote vazio.\\n4. Testar a maquininha com uma venda de R$ 0,01 só se ela tiver sido trocada.\"}, {\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente > Como devolver o dinheiro\", \"texto\": \"- Pagou no Pix ou dinheiro: devolve no Pix.\\n- Pagou no cartão: estorno no cartão, pode levar até 2 faturas.\\n- O cliente também pode escolher **crédito na loja** (vale-compra), válido por 90 dias.\\n\\nDevolução acima de R$ 150,00 precisa de autorização da gerente (Carla) ou do dono (Seu Antônio).\"}]}"
+    }
+  ],
+  "answer": "Faltou R$ 15, e isso passa do limite do manual. Pelo **Manual do Caixa > Fechamento**, quando a diferença é maior que R$ 10,00, você deve:\n\n1. **Anotar no caderno de ocorrências** (valor, data, horário e o que você lembra do dia).\n2. **Avisar a gerente.** A Carla é quem aparece na política como gerente.\n3. Depois, **imprimir o relatório Z** e grampear com os comprovantes de sangria, como no passo 4 do fechamento.\n\nAntes de anotar, vale conferir uma vez:\n- Se o fundo de troco ficou fora da contagem (deve ser R$ 200,00, e ele não entra no fechamento).\n- Se alguma sangria foi lançada no sistema sem o dinheiro ir para o envelope, ou o contrário.\n- Se algum troco foi dado errado ou alguma venda foi registrada em outra forma de pagamento.\n\nOs documentos que eu consultei não dizem se o funcionário responde pela diferença. Essa decisão é da gerência, então confirme com a Carla caso ela pergunte.",
+  "verdict": {
+    "faltou": "",
+    "inventou": "",
+    "motivo": "A resposta traz os dois fatos essenciais (anotar no caderno de ocorrências e avisar a gerente, porque a diferença passa de R$ 10) e os detalhes extras não contradizem os fatos esperados.",
+    "passou": true
+  }
+}

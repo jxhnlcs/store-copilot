@@ -1,0 +1,30 @@
+{
+  "question": "Uma cliente celíaca pode comprar farinha de arroz no granel com segurança?",
+  "expected": "Não há garantia: o granel fica perto das farinhas e a loja não garante ausência de contaminação cruzada. Indicar a prateleira de produtos certificados sem glúten.\n",
+  "tool_calls": [
+    {
+      "name": "search_documents",
+      "input": {
+        "question": "celíaco farinha de arroz granel contaminação cruzada glúten",
+        "k": 4
+      },
+      "is_error": false,
+      "output": "{\"result\": [{\"fonte\": \"faq-clientes.md\", \"secao\": \"Perguntas frequentes dos clientes > Tem produto sem glúten?\", \"texto\": \"Temos uma prateleira separada só com produtos certificados sem glúten. Atenção: os produtos a granel ficam perto das farinhas, então **não garantimos ausência de contaminação cruzada** no granel.\"}, {\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente > Produtos a granel\", \"texto\": \"Produto a granel (castanhas, grãos, farinhas, chás, temperos) **não tem troca depois que a embalagem foi aberta**, exceto se tiver defeito:\\n- inseto, mofo ou cheiro estranho\\n- produto diferente do que foi pedido\\n- peso menor do que o que está na etiqueta (tolerância de 2%)\\n\\nNesses casos a troca é feita na hora, sem precisar de autorização da gerência.\"}, {\"fonte\": \"manual-do-caixa.md\", \"secao\": \"Manual do Caixa > Durante o dia > Venda por peso\", \"texto\": \"Produto a granel é vendido por kg, mas o estoque é controlado em gramas. Sempre pese o produto **sem** o pote (use a tara).\\nSe o cliente pedir \\\"meio quilo\\\", digite 0,5 kg. O sistema converte para 500 g no estoque.\"}, {\"fonte\": \"fornecedores.txt\", \"secao\": \"Fornecedores\", \"texto\": \"FORNECEDORES - anotações da Carla (atualizar!!)\\n\\nGrãos do Vale\\n- castanhas, nozes, amêndoas, grãos em geral\\n- pedido mínimo R$ 600\\n- entrega em 5 dias úteis, pedido até quinta\\n- contato: setor comercial pelo WhatsApp\\n\\nMoinho Bom Trigo\\n- farinhas e aveia\\n- pedido mínimo R$ 300, entrega em 3 dias úteis\\n- cuidado: atrasou 2x em 2026, pedir com folga\\n\\nErvas da Serra\\n- chás, temperos, ervas secas\\n- sem pedido mínimo, entrega semanal toda terça\\n\\nApiário Florada\\n- mel e própolis\\n- entrega quinzenal, ligar antes\\n\\nFermenta Bem\\n- kombucha e iogurte vegetal (refrigerados)\\n- entrega toda segunda e quinta, validade curta (15 dias), não pedir demais\"}]}"
+    },
+    {
+      "name": "search_products",
+      "input": {
+        "term": "farinha de arroz"
+      },
+      "is_error": false,
+      "output": "{\"result\": [{\"id\": 7, \"nome\": \"Farinha de arroz\", \"categoria\": \"farinhas\", \"preco\": \"R$ 12.90/kg\", \"estoque\": \"6000 g\", \"estoque_minimo\": \"3000 g\", \"fornecedor\": \"Moinho Bom Trigo\"}]}"
+    }
+  ],
+  "answer": "**Resposta curta: não é seguro garantir.** Pelas nossas regras, a farinha de arroz a granel não deve ser indicada a uma cliente celíaca.\n\n- **Documento:** `faq-clientes.md`, seção \"Perguntas frequentes dos clientes > Tem produto sem glúten?\". A loja tem uma prateleira separada só com produtos certificados sem glúten, mas os produtos a granel ficam perto das farinhas, então **não garantimos ausência de contaminação cruzada no granel**.\n- **Estoque:** a farinha de arroz que temos é a granel, da Moinho Bom Trigo, a R$ 12,90/kg. Em estoque há 6.000 g (mínimo 3.000 g). Esses dados são do momento da consulta.\n\nO que eu sugiro dizer à cliente:\n- Se ela precisar de segurança total, a opção é um produto embalado e certificado sem glúten da prateleira separada. Não encontrei nenhum produto embalado de farinha de arroz no sistema, então vale conferir na prateleira ou com a gerente.\n- Se ela quiser mesmo o granel, deixe claro que a loja não garante ausência de glúten e que a decisão é dela.\n\nNão encontrei nos documentos nenhuma informação sobre certificação do fornecedor Moinho Bom Trigo nem sobre procedimento de limpeza de pá e área de pesagem. Confirme com a gerente antes de afirmar qualquer coisa além disso.",
+  "verdict": {
+    "faltou": "",
+    "inventou": "",
+    "motivo": "A resposta afirma que não há garantia por causa da proximidade do granel com as farinhas e da contaminação cruzada, e indica a prateleira de produtos certificados sem glúten, cobrindo todos os fatos esperados sem contradição.",
+    "passou": true
+  }
+}

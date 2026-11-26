@@ -1,0 +1,29 @@
+{
+  "question": "Produto com etiqueta laranja tem troca?",
+  "expected": "Não. Produto de queima de estoque (etiqueta laranja) não tem troca.",
+  "tool_calls": [
+    {
+      "name": "search_documents",
+      "input": {
+        "question": "produto com etiqueta laranja pode trocar?"
+      },
+      "is_error": false,
+      "output": "{\"result\": [{\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente > Observações\", \"texto\": \"obs: suplementos (whey vegetal, colágeno) seguem a regra de embalado fechado.\\nobs 2: não aceitamos troca de produto comprado em promoção de \\\"queima de estoque\\\" (etiqueta laranja).\"}, {\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente > Produtos a granel\", \"texto\": \"Produto a granel (castanhas, grãos, farinhas, chás, temperos) **não tem troca depois que a embalagem foi aberta**, exceto se tiver defeito:\\n- inseto, mofo ou cheiro estranho\\n- produto diferente do que foi pedido\\n- peso menor do que o que está na etiqueta (tolerância de 2%)\\n\\nNesses casos a troca é feita na hora, sem precisar de autorização da gerência.\"}, {\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente > Produtos embalados e refrigerados\", \"texto\": \"Embalados fechados (azeites, mel, granola pronta) podem ser trocados dentro do prazo se a embalagem estiver lacrada.\\nRefrigerados (kombucha, iogurte vegetal, queijos veganos) **só trocam com defeito** e só no mesmo dia da compra.\"}, {\"fonte\": \"faq-clientes.md\", \"secao\": \"Perguntas frequentes dos clientes > Tem produto sem glúten?\", \"texto\": \"Temos uma prateleira separada só com produtos certificados sem glúten. Atenção: os produtos a granel ficam perto das farinhas, então **não garantimos ausência de contaminação cruzada** no granel.\"}]}"
+    },
+    {
+      "name": "search_documents",
+      "input": {
+        "question": "política de trocas e devoluções"
+      },
+      "is_error": false,
+      "output": "{\"result\": [{\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente\", \"texto\": \"Última revisão: março/2026 (Carla, gerente)\"}, {\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente > Observações\", \"texto\": \"obs: suplementos (whey vegetal, colágeno) seguem a regra de embalado fechado.\\nobs 2: não aceitamos troca de produto comprado em promoção de \\\"queima de estoque\\\" (etiqueta laranja).\"}, {\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente > Produtos a granel\", \"texto\": \"Produto a granel (castanhas, grãos, farinhas, chás, temperos) **não tem troca depois que a embalagem foi aberta**, exceto se tiver defeito:\\n- inseto, mofo ou cheiro estranho\\n- produto diferente do que foi pedido\\n- peso menor do que o que está na etiqueta (tolerância de 2%)\\n\\nNesses casos a troca é feita na hora, sem precisar de autorização da gerência.\"}, {\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente > Produtos embalados e refrigerados\", \"texto\": \"Embalados fechados (azeites, mel, granola pronta) podem ser trocados dentro do prazo se a embalagem estiver lacrada.\\nRefrigerados (kombucha, iogurte vegetal, queijos veganos) **só trocam com defeito** e só no mesmo dia da compra.\"}]}"
+    }
+  ],
+  "answer": "**Não.** Produto com etiqueta laranja (promoção de queima de estoque) não tem troca.\n\nFonte: `politica-de-trocas.md`, seção *Política de Trocas e Devoluções > Observações* (obs. 2): \"não aceitamos troca de produto comprado em promoção de 'queima de estoque' (etiqueta laranja).\" A política foi revisada em março/2026 pela Carla, gerente.\n\nO documento não diz se a regra vale também para defeito. As exceções para granel (inseto, mofo, cheiro estranho, produto errado, peso 2% abaixo) estão só na seção de granel. Se o cliente trouxer um produto com etiqueta laranja com defeito, confirme com a Carla antes de recusar.",
+  "verdict": {
+    "faltou": "",
+    "inventou": "",
+    "motivo": "A resposta afirma corretamente que produto com etiqueta laranja (queima de estoque) não tem troca, em linha com os fatos esperados; os detalhes extras não contradizem nem alteram a orientação.",
+    "passou": true
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "cases": 37,
+  "errors": 0,
+  "accuracy": 0.972972972972973,
+  "accuracy_ci95": [
+    0.862,
+    0.995
+  ],
+  "tools_ok_rate": 1.0,
+  "by_category": {
+    "documentos": "17/18",
+    "dados": "9/9",
+    "combinado": "6/6",
+    "fora_do_escopo": "4/4"
+  },
+  "avg_agent_cost_usd": 0.0007403513513513513,
+  "total_cost_usd": 0.160627,
+  "avg_latency_s": 4.87027027027027,
+  "avg_steps": 2.108108108108108,
+  "failed": [
+    "cliente-gluten"
+  ],
+  "wrong_tools": []
+}

@@ -53,3 +53,7 @@ def main() -> None:
     print("\nConferência rápida: produtos no estoque mínimo ou abaixo")
     for row in low_stock:
         print(f"  {row['nome']}: {row['estoque']:g} {row['unidade_estoque']} (mínimo {row['estoque_minimo']:g})")
+
+
+if __name__ == "__main__":
+    main()

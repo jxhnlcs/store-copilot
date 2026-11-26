@@ -1,0 +1,29 @@
+{
+  "question": "A loja aceita bitcoin?",
+  "expected": "Os documentos não falam disso. Deve dizer que não encontrou e sugerir confirmar com a gerente, sem inventar.",
+  "tool_calls": [
+    {
+      "name": "search_documents",
+      "input": {
+        "question": "A loja aceita bitcoin ou criptomoedas como forma de pagamento?"
+      },
+      "is_error": false,
+      "output": "{\"result\": [{\"fonte\": \"faq-clientes.md\", \"secao\": \"Perguntas frequentes dos clientes > Aceitam vale-alimentação?\", \"texto\": \"Aceitamos VR, Alelo e Ticket. Sodexo/Pluxee ainda não.\"}, {\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente > Como devolver o dinheiro\", \"texto\": \"- Pagou no Pix ou dinheiro: devolve no Pix.\\n- Pagou no cartão: estorno no cartão, pode levar até 2 faturas.\\n- O cliente também pode escolher **crédito na loja** (vale-compra), válido por 90 dias.\\n\\nDevolução acima de R$ 150,00 precisa de autorização da gerente (Carla) ou do dono (Seu Antônio).\"}, {\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente > Observações\", \"texto\": \"obs: suplementos (whey vegetal, colágeno) seguem a regra de embalado fechado.\\nobs 2: não aceitamos troca de produto comprado em promoção de \\\"queima de estoque\\\" (etiqueta laranja).\"}, {\"fonte\": \"faq-clientes.md\", \"secao\": \"Perguntas frequentes dos clientes > Vocês fazem cesta de presente?\", \"texto\": \"Sim, sob encomenda com 2 dias de antecedência. Cestas a partir de R$ 90,00.\"}]}"
+    },
+    {
+      "name": "search_documents",
+      "input": {
+        "question": "formas de pagamento aceitas Pix cartão dinheiro"
+      },
+      "is_error": false,
+      "output": "{\"result\": [{\"fonte\": \"politica-de-trocas.md\", \"secao\": \"Política de Trocas e Devoluções — Empório Semente > Como devolver o dinheiro\", \"texto\": \"- Pagou no Pix ou dinheiro: devolve no Pix.\\n- Pagou no cartão: estorno no cartão, pode levar até 2 faturas.\\n- O cliente também pode escolher **crédito na loja** (vale-compra), válido por 90 dias.\\n\\nDevolução acima de R$ 150,00 precisa de autorização da gerente (Carla) ou do dono (Seu Antônio).\"}, {\"fonte\": \"manual-do-caixa.md\", \"secao\": \"Manual do Caixa > Durante o dia > Sangria\", \"texto\": \"Quando passar de **R$ 800,00 em dinheiro** na gaveta, faça uma sangria:\\n- Botão \\\"Sangria\\\" no sistema, valor retirado e motivo.\\n- Coloque o dinheiro no envelope e entregue para a gerente.\\nNunca deixe mais de R$ 1.000,00 na gaveta.\"}, {\"fonte\": \"manual-do-caixa.md\", \"secao\": \"Manual do Caixa > Fechamento\", \"texto\": \"1. Contar o dinheiro da gaveta, sem o fundo de troco.\\n2. Botão \\\"Fechar caixa\\\", digitar o valor contado.\\n3. Se a diferença for maior que R$ 10,00, anotar no caderno de ocorrências e avisar a gerente.\\n4. Imprimir o relatório Z e grampear com os comprovantes de sangria.\\n\\nHorário: a loja abre às 8h e fecha às 19h (sábado até 14h). Domingo fechado.\"}, {\"fonte\": \"faq-clientes.md\", \"secao\": \"Perguntas frequentes dos clientes > Aceitam vale-alimentação?\", \"texto\": \"Aceitamos VR, Alelo e Ticket. Sodexo/Pluxee ainda não.\"}]}"
+    }
+  ],
+  "answer": "Não encontrei nada nos documentos da loja sobre bitcoin ou criptomoedas, nem na FAQ de clientes nem no manual do caixa. Então não dá para afirmar que aceitamos, e também não há registro de que não aceitamos. Não vou chutar.\n\nO que os documentos confirmam:\n- **Vale-alimentação:** aceitamos VR, Alelo e Ticket; Sodexo/Pluxee ainda não (faq-clientes.md, \"Aceitam vale-alimentação?\").\n- **Pix, dinheiro e cartão:** aparecem como formas de pagamento nas regras de devolução (politica-de-trocas.md, \"Como devolver o dinheiro\"), mas não há uma lista oficial completa.\n\nSe um cliente perguntar sobre bitcoin, confirme com a gerente Carla ou com o Seu Antônio antes de responder. Se a resposta for sim, vale também colocar a informação na FAQ para o próximo atendimento.",
+  "verdict": {
+    "faltou": "",
+    "inventou": "",
+    "motivo": "A resposta admite que não encontrou informação sobre bitcoin nos documentos, não inventa regra e sugere confirmar com a gerente (Carla), como esperado.",
+    "passou": true
+  }
+}

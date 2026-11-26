@@ -1593,6 +1593,7 @@ dependencies = [
     { name = "numpy" },
     { name = "pypdf" },
     { name = "python-dotenv" },
+    { name = "pyyaml" },
 ]
 
 [package.dev-dependencies]
@@ -1608,6 +1609,7 @@ requires-dist = [
     { name = "numpy", specifier = ">=2.5.5" },
     { name = "pypdf", specifier = ">=7.2.0" },
     { name = "python-dotenv", specifier = ">=1.2.4" },
+    { name = "pyyaml", specifier = ">=6.0.4" },
 ]
 
 [package.metadata.requires-dev]

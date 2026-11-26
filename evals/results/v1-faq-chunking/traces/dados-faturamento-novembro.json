@@ -1,0 +1,40 @@
+{
+  "question": "Quanto a loja faturou em novembro até agora?",
+  "expected": "R$ 13.010,24 de 01 a 25/11/2026 (dados vão até dia 25), média de R$ 619,54 por dia.",
+  "tool_calls": [
+    {
+      "name": "sales_summary",
+      "input": {
+        "start": "2025-11-01",
+        "end": "2025-11-30"
+      },
+      "is_error": false,
+      "output": "{\n  \"periodo\": \"2025-11-01 a 2025-11-30\",\n  \"dias_com_venda\": 0,\n  \"itens_vendidos\": 0,\n  \"faturamento_total\": \"R$ 0.00\",\n  \"faturamento_medio_por_dia\": \"R$ 0.00\",\n  \"dados_disponiveis_ate\": \"2026-11-25\"\n}"
+    },
+    {
+      "name": "sales_summary",
+      "input": {
+        "start": "2024-11-01",
+        "end": "2024-11-30"
+      },
+      "is_error": false,
+      "output": "{\n  \"periodo\": \"2024-11-01 a 2024-11-30\",\n  \"dias_com_venda\": 0,\n  \"itens_vendidos\": 0,\n  \"faturamento_total\": \"R$ 0.00\",\n  \"faturamento_medio_por_dia\": \"R$ 0.00\",\n  \"dados_disponiveis_ate\": \"2026-11-25\"\n}"
+    },
+    {
+      "name": "sales_summary",
+      "input": {
+        "start": "2026-11-01",
+        "end": "2026-11-25"
+      },
+      "is_error": false,
+      "output": "{\n  \"periodo\": \"2026-11-01 a 2026-11-25\",\n  \"dias_com_venda\": 21,\n  \"itens_vendidos\": 760,\n  \"faturamento_total\": \"R$ 13010.24\",\n  \"faturamento_medio_por_dia\": \"R$ 619.54\",\n  \"dados_disponiveis_ate\": \"2026-11-25\"\n}"
+    }
+  ],
+  "answer": "Em novembro de 2026, de 01/11 até 25/11 (último dia com dados disponíveis), a loja faturou **R$ 13.010,24**.\n\n- Dias com venda: 21\n- Itens vendidos: 760\n- Média por dia com venda: R$ 619,54\n\nOs dados vão só até 25/11/2026, então esse é o número \"até agora\" que consigo confirmar. Se a loja já tiver vendido depois disso, esse valor não inclui. Vale conferir com a gerente ou no caixa antes de passar o número adiante.",
+  "verdict": {
+    "faltou": "",
+    "inventou": "",
+    "motivo": "A resposta traz o faturamento de R$ 13.010,24 de 01 a 25/11/2026 e a média de R$ 619,54, ambos corretos; os dias com venda (21) e os itens (760) são extras que não contradizem nada, e 13.010,24/21 = 619,54 confere.",
+    "passou": true
+  }
+}
