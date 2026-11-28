@@ -48,6 +48,40 @@ e a v2 teria escondido um sistema bom atrás de uma nota baixa.
 - `baseline` `caixa-desconto`: inventou que descontos do Semente Amiga e do pote ficam fora do limite de 5%.
 - `baseline` `cliente-gluten`: não achou a regra (falha de busca, corrigida na v1).
 
+## Nota da busca, separada da nota da resposta
+
+Ideia que veio de um comentário no LinkedIn: dar uma nota para a busca e outra para a
+resposta, para saber em qual etapa mexer quando algo falha, sem reler tudo.
+
+Os 24 casos que dependem de documento ganharam o campo `passages`: o arquivo e uma frase
+do trecho que a busca precisa trazer. A frase é procurada no texto, não no id do chunk,
+então a anotação vale para qualquer forma de dividir os documentos. Um teste confere que
+cada frase anotada existe de fato no arquivo. Nada disso chama a API.
+
+**No que o agente realmente recebeu** (`retrieval_eval --run`, traces das rodadas salvas):
+
+| Rodada | Agente recebeu o trecho certo | Erros da busca | Erros com o trecho em mãos |
+|---|---|---|---|
+| Antes | 23/24 (96%) | `cliente-gluten` | `caixa-desconto` |
+| Correção do FAQ | 24/24 (100%) | nenhum | `fornecedor-farinha` |
+
+A tabela confirma, sem reler nada, o que levou uma tarde para descobrir na mão: a falha da
+celíaca era da busca e a correção do FAQ resolveu. As duas falhas que sobraram são do
+modelo (inventou uma exceção ao desconto; não sabe a data de hoje), então mexer na busca
+não ajudaria.
+
+**Só a busca, com a pergunta original** (`retrieval_eval`, roda em segundos): 22/24 no
+top 4, MRR 0,81. Os dois erros mostram que o agente compensa a busca reescrevendo a pergunta:
+
+- `troca-granel-aberto` ("devolver castanha que já abriu"): o trecho só aparece em 8º,
+  porque o documento fala em "troca" e "embalagem aberta". O agente busca com outras
+  palavras e acha.
+- `combo-promocao-parados`: a regra de queima de estoque vem em 2º, mas a do limite de
+  desconto do caixa fica fora do top 10. O agente faz uma busca específica para isso.
+
+Ou seja, a busca sozinha tem um ponto fraco com sinônimos que hoje está escondido pelo
+agente. É o primeiro lugar para olhar se trocarmos o modelo por um que reescreva menos.
+
 ## Próximas melhorias candidatas
 
 - Saber a data de hoje (passar no system prompt) para perguntas de prazo.

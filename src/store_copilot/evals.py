@@ -3,6 +3,7 @@
 Para cada caso de evals/cases.yaml:
   1. roda a pergunta no agente de verdade (mesmo código do chat)
   2. confere por código se ele chamou as ferramentas certas (grátis, exato)
+     e se a busca trouxe os trechos anotados (nota da busca, retrieval_eval.py)
   3. pede a um JUIZ (outro modelo) para comparar a resposta com os fatos
      esperados. Texto livre tem mil formas certas de escrever; um juiz
      com critérios objetivos lida com isso melhor que comparar strings.
@@ -34,6 +35,7 @@ from dotenv import load_dotenv
 
 from .agent import StoreAgent, mcp_tools_to_claude
 from .ingest import ROOT
+from .retrieval_eval import docs_from_calls, retrieval_ok
 
 CASES = ROOT / "evals" / "cases.yaml"
 RESULTS = ROOT / "evals" / "results"
@@ -184,6 +186,7 @@ async def run_case(case, mcp_client, tools, client, semaphore, out_dir: Path, ca
         "passed": verdict["passou"],
         "tools_ok": tools_ok(case, called),
         "tools_called": called,
+        "retrieval_ok": retrieval_ok(case, docs_from_calls(calls)),
         "verdict": verdict,
         "answer": result.text,
         "stopped_early": result.stopped_early,
@@ -208,6 +211,8 @@ def summarize(rows: list[dict]) -> dict:
     passed = sum(r["passed"] for r in ok)
     low, high = wilson(passed, len(ok))
     tool_rows = [r for r in ok if r["tools_ok"] is not None]
+    # Rodadas antigas não têm a nota da busca; só entra quem tem.
+    search_rows = [r for r in ok if r.get("retrieval_ok") is not None]
     by_category = defaultdict(lambda: [0, 0])
     for r in ok:
         by_category[r["category"]][0] += r["passed"]
@@ -219,6 +224,7 @@ def summarize(rows: list[dict]) -> dict:
         "accuracy": passed / n,
         "accuracy_ci95": [round(low, 3), round(high, 3)],
         "tools_ok_rate": sum(r["tools_ok"] for r in tool_rows) / (len(tool_rows) or 1),
+        "retrieval_ok_rate": sum(r["retrieval_ok"] for r in search_rows) / len(search_rows) if search_rows else None,
         "by_category": {k: f"{p}/{t}" for k, (p, t) in by_category.items()},
         "avg_agent_cost_usd": sum(r["agent_cost_usd"] for r in ok) / n,
         "total_cost_usd": sum(r["agent_cost_usd"] + r["judge_cost_usd"] for r in ok),
@@ -226,6 +232,10 @@ def summarize(rows: list[dict]) -> dict:
         "avg_steps": sum(r["steps"] for r in ok) / n,
         "failed": [r["id"] for r in ok if not r["passed"]],
         "wrong_tools": [r["id"] for r in tool_rows if not r["tools_ok"]],
+        # Resposta errada com o trecho certo em mãos: o problema é do modelo/prompt.
+        # Resposta errada sem o trecho: o problema é da busca.
+        "failed_with_passage": [r["id"] for r in search_rows if not r["passed"] and r["retrieval_ok"]],
+        "failed_without_passage": [r["id"] for r in search_rows if not r["passed"] and not r["retrieval_ok"]],
     }
 
 
@@ -234,6 +244,8 @@ def print_summary(label: str, s: dict) -> None:
     print(f"\n===== {label} =====")
     print(f"Acerto: {s['accuracy']:.0%}  (IC 95%: {low:.0%} a {high:.0%})  em {s['cases'] - s['errors']} casos, {s['errors']} erros")
     print(f"Ferramentas certas: {s['tools_ok_rate']:.0%}")
+    if s.get("retrieval_ok_rate") is not None:
+        print(f"Busca trouxe o trecho certo: {s['retrieval_ok_rate']:.0%}")
     print("Por categoria: " + ", ".join(f"{k} {v}" for k, v in s["by_category"].items()))
     print(f"Custo médio do agente: US$ {s['avg_agent_cost_usd']:.4f}/pergunta | total da rodada com juiz: US$ {s['total_cost_usd']:.3f}")
     print(f"Tempo médio: {s['avg_latency_s']:.1f} s | passos médios: {s['avg_steps']:.1f}")
@@ -241,6 +253,10 @@ def print_summary(label: str, s: dict) -> None:
         print(f"Erraram: {', '.join(s['failed'])}")
     if s["wrong_tools"]:
         print(f"Ferramentas erradas: {', '.join(s['wrong_tools'])}")
+    if s.get("failed_with_passage"):
+        print(f"Erraram COM o trecho certo (modelo/prompt): {', '.join(s['failed_with_passage'])}")
+    if s.get("failed_without_passage"):
+        print(f"Erraram SEM o trecho certo (busca): {', '.join(s['failed_without_passage'])}")
 
 
 async def run(label: str, ids: list[str] | None, concurrency: int) -> None:
@@ -302,7 +318,13 @@ async def regrade(label: str, concurrency: int) -> None:
         async with semaphore:
             evidence = evidence_from(trace["tool_calls"], catalog)
             verdict, usage = await judge(client, cases[row["id"]], row["answer"], evidence)
-        return {**row, "passed": verdict["passou"], "verdict": verdict, "judge_cost_usd": round(judge_cost(usage), 6)}
+        return {
+            **row,
+            "passed": verdict["passou"],
+            "verdict": verdict,
+            "judge_cost_usd": round(judge_cost(usage), 6),
+            "retrieval_ok": retrieval_ok(cases[row["id"]], docs_from_calls(trace["tool_calls"])),
+        }
 
     new_rows = await asyncio.gather(*(regrade_row(r) for r in rows))
     out_dir = RESULTS / f"{label}__juiz-{JUDGE_VERSION}"

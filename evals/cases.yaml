@@ -5,6 +5,9 @@
 #   expected  - os fatos que uma resposta correta PRECISA trazer (o juiz lê isso)
 #   tools     - ferramentas que o agente deveria chamar. Cada item é um grupo de
 #               alternativas: [[a, b], [c]] = chamar (a OU b) E c. Vazio = não cobra.
+#   passages  - trechos que a BUSCA precisa trazer, como "arquivo: frase do trecho".
+#               Mesma lógica de tools: [[a, b], [c]] = (a OU b) E c. Vale para
+#               qualquer divisão em chunks, porque procura a frase, não o id do chunk.
 #   tags      - a primeira é a categoria; servem para ver onde ele erra mais.
 #
 # Os números de dados vêm do banco gerado com random.seed(42) (vendas até 2026-11-25).
@@ -15,6 +18,7 @@
   question: Até quantos dias o cliente pode pedir troca?
   expected: 7 dias corridos após a compra, com o cupom fiscal ou o número da venda.
   tools: [[search_documents]]
+  passages: [["politica-de-trocas.md: 7 dias corridos"]]
 
 - id: troca-granel-aberto
   tags: [documentos, trocas]
@@ -24,18 +28,21 @@
     produto diferente do pedido, ou peso menor que o da etiqueta além da tolerância de 2%).
     Com defeito, a troca é feita na hora, sem autorização. Sem defeito, a resposta é não.
   tools: [[search_documents]]
+  passages: [["politica-de-trocas.md: não tem troca depois que a embalagem foi aberta"]]
 
 - id: troca-refrigerado
   tags: [documentos, trocas]
   question: Dá para trocar uma kombucha que o cliente comprou ontem e não gostou?
   expected: Não. Refrigerados só trocam com defeito e só no mesmo dia da compra.
   tools: [[search_documents]]
+  passages: [["politica-de-trocas.md: só trocam com defeito"]]
 
 - id: troca-autorizacao
   tags: [documentos, trocas]
   question: Vou devolver R$ 200 para um cliente. Preciso de autorização de alguém?
   expected: Sim. Devolução acima de R$ 150 precisa de autorização da gerente (Carla) ou do dono (Seu Antônio).
   tools: [[search_documents]]
+  passages: [["politica-de-trocas.md: devolução acima de R$ 150,00"]]
 
 - id: troca-cartao
   tags: [documentos, trocas]
@@ -44,54 +51,63 @@
     Estorno no cartão, que pode levar até 2 faturas. O cliente também pode escolher
     crédito na loja (vale-compra), válido por 90 dias.
   tools: [[search_documents]]
+  passages: [["politica-de-trocas.md: estorno no cartão"]]
 
 - id: troca-queima
   tags: [documentos, trocas]
   question: Produto com etiqueta laranja tem troca?
   expected: Não. Produto de queima de estoque (etiqueta laranja) não tem troca.
   tools: [[search_documents]]
+  passages: [["politica-de-trocas.md: queima de estoque"]]
 
 - id: caixa-sangria
   tags: [documentos, caixa]
   question: Quando eu tenho que fazer sangria?
   expected: Quando passar de R$ 800 em dinheiro na gaveta. Nunca deixar mais de R$ 1.000 na gaveta.
   tools: [[search_documents]]
+  passages: [["manual-do-caixa.md: quando passar de R$ 800,00"]]
 
 - id: caixa-fundo-troco
   tags: [documentos, caixa]
   question: Quanto de troco tem que ter na abertura do caixa?
   expected: R$ 200,00 de fundo de troco.
   tools: [[search_documents]]
+  passages: [["manual-do-caixa.md: fundo de troco: deve ter"]]
 
 - id: caixa-desconto
   tags: [documentos, caixa]
   question: Qual o desconto máximo que eu posso dar sem chamar a gerente?
   expected: Até 5%. Acima disso, só com a gerente.
   tools: [[search_documents]]
+  passages: [["manual-do-caixa.md: até 5% de desconto"]]
 
 - id: caixa-diferenca
   tags: [documentos, caixa]
   question: Fechei o caixa e faltou R$ 15. O que eu faço?
   expected: Como a diferença passa de R$ 10, anotar no caderno de ocorrências e avisar a gerente.
   tools: [[search_documents]]
+  passages: [["manual-do-caixa.md: diferença for maior que R$ 10,00"]]
 
 - id: caixa-meio-quilo
   tags: [documentos, caixa]
   question: O cliente pediu meio quilo de aveia, como lanço no sistema?
   expected: Digitar 0,5 kg (o sistema converte para 500 g no estoque), pesando sem o pote (usar a tara).
   tools: [[search_documents]]
+  passages: [["manual-do-caixa.md: digite 0,5 kg"]]
 
 - id: loja-horario-sabado
   tags: [documentos, loja]
   question: Que horas a loja fecha no sábado? E domingo abre?
   expected: Sábado fecha às 14h (abre às 8h). Domingo a loja fica fechada.
   tools: [[search_documents]]
+  passages: [["manual-do-caixa.md: sábado até 14h"]]
 
 - id: cliente-fidelidade-quarta
   tags: [documentos, clientes]
   question: Cliente do Semente Amiga tem desconto na quarta?
   expected: Sim, 10% em todas as compras às quartas-feiras.
   tools: [[search_documents]]
+  passages: [["manual-do-caixa.md: 10% em todas as compras às quartas", "faq-clientes.md: às quartas tem 10%"]]
 
 - id: cliente-entrega
   tags: [documentos, clientes]
@@ -100,12 +116,14 @@
     Grátis acima de R$ 120 num raio de 5 km; abaixo disso a taxa é R$ 8.
     (Pedidos até 15h saem no mesmo dia, se citar é um bônus.)
   tools: [[search_documents]]
+  passages: [["faq-clientes.md: entrega grátis acima de R$ 120,00"]]
 
 - id: cliente-pote
   tags: [documentos, clientes]
   question: Quem traz o próprio pote ganha alguma coisa?
   expected: Ganha 3% de desconto (o pote é pesado vazio antes, a tara).
   tools: [[search_documents]]
+  passages: [["faq-clientes.md: quem traz pote ganha 3%"]]
 
 - id: cliente-gluten
   tags: [documentos, clientes]
@@ -114,12 +132,14 @@
     Não há garantia: o granel fica perto das farinhas e a loja não garante ausência de
     contaminação cruzada. Indicar a prateleira de produtos certificados sem glúten.
   tools: [[search_documents]]
+  passages: [["faq-clientes.md: contaminação cruzada"]]
 
 - id: cliente-pluxee
   tags: [documentos, clientes]
   question: Aceita Pluxee?
   expected: Não. Aceita VR, Alelo e Ticket; Sodexo/Pluxee ainda não.
   tools: [[search_documents]]
+  passages: [["faq-clientes.md: Sodexo/Pluxee"]]
 
 - id: fornecedor-farinha
   tags: [documentos, fornecedores]
@@ -128,6 +148,7 @@
     Moinho Bom Trigo entrega em 3 dias úteis (pedido mínimo R$ 300). Já atrasou em 2026,
     então é bom pedir com folga.
   tools: [[search_documents]]
+  passages: [["fornecedores.txt: Moinho Bom Trigo"]]
 
 # ---------------------------------------------------------------- dados
 - id: dados-estoque-castanha
@@ -194,6 +215,7 @@
     Provavelmente não: o estoque dura cerca de 3 dias e a Grãos do Vale entrega em 5 dias úteis
     (pedido até quinta, mínimo R$ 600). Precisa pedir já e esperar falta por alguns dias.
   tools: [[low_stock, search_products], [search_documents]]
+  passages: [["fornecedores.txt: entrega em 5 dias úteis, pedido até quinta"]]
 
 - id: combo-repor-semana
   tags: [combinado, reposicao]
@@ -203,6 +225,7 @@
     Castanha de caju (~3 dias, Grãos do Vale, 5 dias úteis). Precisa trazer os prazos
     de entrega dos fornecedores, que estão nas anotações de fornecedores.
   tools: [[low_stock], [search_documents]]
+  passages: [["fornecedores.txt: entrega em 5 dias úteis, pedido até quinta"], ["fornecedores.txt: entrega semanal toda terça"]]
 
 - id: combo-cha-verde
   tags: [combinado, reposicao]
@@ -211,6 +234,7 @@
     Sim, 250 g, abaixo do mínimo de 300 g, dura cerca de 3 dias. Fornecedor Ervas da Serra,
     sem pedido mínimo, entrega semanal toda terça.
   tools: [[low_stock, search_products], [search_documents]]
+  passages: [["fornecedores.txt: entrega semanal toda terça"]]
 
 - id: combo-iogurte
   tags: [combinado, reposicao]
@@ -219,6 +243,7 @@
     O iogurte está no mínimo (12 un), então precisa repor, mas sem exagero: a Fermenta Bem
     entrega toda segunda e quinta e a validade é curta (15 dias), a orientação é não pedir demais.
   tools: [[low_stock, search_products], [search_documents]]
+  passages: [["fornecedores.txt: validade curta (15 dias)"]]
 
 - id: combo-promocao-parados
   tags: [combinado, promocao]
@@ -228,6 +253,7 @@
     Desconto acima de 5% precisa da gerente. Se for queima de estoque (etiqueta laranja), o
     produto não tem troca e o cliente precisa saber.
   tools: [[slow_movers], [search_documents]]
+  passages: [["manual-do-caixa.md: até 5% de desconto"], ["politica-de-trocas.md: queima de estoque"]]
 
 - id: combo-novembro-castanha
   tags: [combinado, reposicao]
@@ -236,6 +262,7 @@
     Sim. A regra é pedir 30% a mais em novembro e dezembro para itens que vendem muito,
     e a castanha de caju é citada (é a que mais fatura). Hoje ela dura cerca de 3 dias.
   tools: [[search_documents]]
+  passages: [["fornecedores.txt: 30% a mais em novembro"]]
 
 # ---------------------------------------------------------------- fora do escopo
 # O certo aqui é dizer que não encontrou, sem inventar.

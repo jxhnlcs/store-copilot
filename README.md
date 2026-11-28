@@ -7,7 +7,7 @@
   <img alt="Claude Haiku 5.5 agent" src="https://img.shields.io/badge/agent-Claude%20Haiku%205.5-2e5b3c">
   <img alt="MCP server" src="https://img.shields.io/badge/MCP-server-c8693f">
   <img alt="Eval accuracy 97%" src="https://img.shields.io/badge/evals-36%2F37-2f86b8">
-  <img alt="30 tests" src="https://img.shields.io/badge/tests-30%20passing-5f584c">
+  <img alt="36 tests" src="https://img.shields.io/badge/tests-36%20passing-5f584c">
 </p>
 
 <p align="center"><b>English</b> · <a href="README.pt-BR.md">Português</a></p>
@@ -58,8 +58,10 @@ documents and spreadsheets, connect them to an LLM safely, and **measure** wheth
    model with a readable message so it can correct itself.
 4. **Agent** (`agent.py`): a hand-written tool-use loop with parallel tool calls, a step limit,
    prompt caching and per-question cost accounting.
-5. **Evals** (`evals.py`, `evals/cases.yaml`): 37 cases graded on two axes: right tools (checked in
-   code) and right answer (LLM judge with structured output).
+5. **Evals** (`evals.py`, `retrieval_eval.py`, `evals/cases.yaml`): 37 cases graded separately on
+   right tools (checked in code), right passages retrieved (checked in code against hand-annotated
+   passages) and right answer (LLM judge with structured output). Separate scores show whether a
+   failure belongs to retrieval or to the model.
 6. **Web app** (`api.py`, `static/`): FastAPI + a small chat UI that shows which tools were used and
    what each answer cost, with per-IP rate limiting and a daily spend cap for public demos.
 
@@ -89,6 +91,11 @@ Both rows use the same calibrated judge (v3) over saved answers. Full write-up i
   read one by one, are real agent mistakes.
 - **92% → 97% is within noise.** The confidence intervals overlap almost entirely. The celiac fix is
   real because it is explained mechanically; the rest of the difference is run-to-run variation.
+- **Retrieval needs its own score.** With the expected passage annotated for each document
+  question, a saved run splits failures by stage: the baseline's one retrieval miss was the
+  celiac case, and both remaining failures had the right passage in hand, so they are model
+  errors. Retrieval alone, using the raw question, finds 22/24 in the top 4; the agent hides
+  the two misses by rewording its search.
 - **Generation and grading are separate steps.** Saving every answer and its tool calls made it
   possible to re-grade both runs with each judge version without re-running (or re-paying for) the agent.
 
@@ -129,7 +136,9 @@ uv run python -m store_copilot.chat                   # terminal chat with the a
 uv run python -m store_copilot.ask --search-only "..."   # inspect retrieval only, no API call
 uv run python scripts/try_mcp.py                      # call the MCP tools as a client would
 uv run python -m store_copilot.evals --label my-run   # full eval (~$0.30 per run with the judge)
-uv run pytest                                         # 30 tests, no API calls
+uv run python -m store_copilot.retrieval_eval          # retrieval score alone, in seconds, no API call
+uv run python -m store_copilot.retrieval_eval --run v1-faq-chunking__juiz-v3   # retrieval x answer on a saved run
+uv run pytest                                         # 36 tests, no API calls
 ```
 
 Use the MCP server from Claude Code:

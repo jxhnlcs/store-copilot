@@ -7,7 +7,7 @@
   <img alt="Agente Claude Haiku 5.5" src="https://img.shields.io/badge/agente-Claude%20Haiku%205.5-2e5b3c">
   <img alt="Servidor MCP" src="https://img.shields.io/badge/MCP-servidor-c8693f">
   <img alt="Evals 36 de 37" src="https://img.shields.io/badge/evals-36%2F37-2f86b8">
-  <img alt="30 testes" src="https://img.shields.io/badge/testes-30%20passando-5f584c">
+  <img alt="36 testes" src="https://img.shields.io/badge/testes-36%20passando-5f584c">
 </p>
 
 <p align="center"><a href="README.md">English</a> · <b>Português</b></p>
@@ -58,8 +58,10 @@ planilhas bagunçados de um cliente, ligar tudo a um LLM com segurança e **medi
    de validação voltam ao modelo com uma mensagem legível, para ele se corrigir.
 4. **Agente** (`agent.py`): um loop de tool use escrito à mão, com chamadas em paralelo, limite de
    passos, cache de prompt e custo por pergunta.
-5. **Evals** (`evals.py`, `evals/cases.yaml`): 37 casos corrigidos em dois eixos: ferramentas certas
-   (conferido por código) e resposta certa (juiz LLM com saída estruturada).
+5. **Evals** (`evals.py`, `retrieval_eval.py`, `evals/cases.yaml`): 37 casos com notas separadas
+   para ferramentas certas (conferido por código), trechos certos na busca (conferido por código
+   contra trechos anotados à mão) e resposta certa (juiz LLM com saída estruturada). Com notas
+   separadas, dá para ver se a falha é da busca ou do modelo.
 6. **App web** (`api.py`, `static/`): FastAPI e uma tela de chat que mostra as ferramentas usadas e
    o custo de cada resposta, com limite de perguntas por IP e teto de gasto diário para demos públicas.
 
@@ -89,6 +91,11 @@ As duas linhas usam o mesmo juiz calibrado (v3) sobre as respostas salvas. Relat
   uma, são erros reais do agente.
 - **92% → 97% está dentro do ruído.** Os intervalos de confiança quase se sobrepõem. A correção da
   celíaca é real porque tem uma explicação mecânica; o resto da diferença é variação entre rodadas.
+- **A busca precisa de nota própria.** Com o trecho esperado anotado em cada pergunta de
+  documento, uma rodada salva separa as falhas por etapa: a única falha de busca do baseline
+  era a da celíaca, e as duas falhas que sobraram tinham o trecho certo em mãos, então são
+  erros do modelo. Só a busca, com a pergunta original, acha 22/24 no top 4; o agente esconde
+  os dois erros reescrevendo a busca.
 - **Gerar e corrigir são etapas separadas.** Guardar cada resposta e as consultas feitas permitiu
   reavaliar as duas rodadas com cada versão do juiz sem rodar (nem pagar) o agente de novo.
 
@@ -129,7 +136,9 @@ uv run python -m store_copilot.chat                   # chat com o agente no ter
 uv run python -m store_copilot.ask --search-only "..."   # só a busca, sem chamar a API
 uv run python scripts/try_mcp.py                      # chama as ferramentas MCP como um cliente
 uv run python -m store_copilot.evals --label minha-rodada   # eval completo (~US$ 0,30 com o juiz)
-uv run pytest                                         # 30 testes, sem chamar a API
+uv run python -m store_copilot.retrieval_eval          # só a nota da busca, em segundos, sem API
+uv run python -m store_copilot.retrieval_eval --run v1-faq-chunking__juiz-v3   # busca x resposta numa rodada salva
+uv run pytest                                         # 36 testes, sem chamar a API
 ```
 
 Usar o servidor MCP no Claude Code:
